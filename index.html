@@ -22,13 +22,15 @@ a{color:var(--acc)}h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
 #back{z-index:1}#fore{z-index:5}
 .lf{position:absolute;left:0;top:0;will-change:transform}
 .lf img{display:block;width:100%;transform-origin:12% 92%;animation:sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
-.l-back img{filter:brightness(.55) saturate(.9)}
+.l-back img.still{animation:none}
 .l-mid img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .l-front img{filter:blur(4px) brightness(.8);opacity:.85}
 @keyframes sway{from{transform:rotate(calc(var(--a,3deg)*-1))}to{transform:rotate(var(--a,3deg))}}
 .fall{position:absolute;left:0;top:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 20px}
-.sheet{background:var(--panel);border-inline:1px solid var(--line);padding:0 clamp(20px,5vw,56px)}
+@media(max-width:600px){main{padding:0 12px}}
+@media(min-width:1800px){main{max-width:840px}body{font-size:18px}}
+.sheet{background:var(--panel);border-inline:1px solid var(--line);box-shadow:0 0 70px 10px rgba(0,0,0,.55);padding:0 clamp(20px,5vw,56px)}
 header.top{position:sticky;top:0;z-index:10;background:rgba(12,27,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 header.top div{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 header.top b{font-size:18px;margin-right:auto}
@@ -45,7 +47,7 @@ header.top a:hover{color:var(--acc)}
 <div class="sheet">
 
 <style>
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+.hero{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
 .hero h1{font-size:clamp(40px,8vw,64px)}
 .hero p.lead{font-size:clamp(19px,2.6vw,23px);color:var(--acc);font-weight:600;margin:0 0 1em}
 .hero p{color:var(--soft);max-width:60ch}
@@ -202,37 +204,44 @@ let wall=[];
 function buildWall(){
   back.innerHTML='';wall=[];
   let seed=rnd;rnd=97;                         // elke keer hetzelfde patroon
-  const gut=Math.max(0,W/2-Math.min(720,W)/2)+60;
-  const cell=Math.max(70,Math.min(150,Math.max(gut,140)*.5));
-  const rows=Math.ceil(H*1.4/cell)+1, cols=Math.ceil(gut/cell)+1;
+  const colW=Math.min(MAXW,W)/2;
+  const gut=Math.max(0,W/2-colW)+60;           // rand + een stukje onder het tekstvlak
+  const area=gut*HS*1.4;
+  const cell=Math.max(70,Math.sqrt(area/34));  // hooguit ~34 bladeren per kant
+  const rows=Math.ceil(HS*1.4/cell)+1, cols=Math.max(1,Math.ceil(gut/cell));
   [-1,1].forEach(side=>{for(let c=0;c<cols;c++)for(let k=0;k<rows;k++){
     const d=document.createElement('div');d.className='lf l-back';
-    const img=new Image();img.src=`leaves/l${pick()}.webp`;img.alt='';
+    const img=new Image();img.src=`leaves/d${pick()}.webp`;img.alt='';
+    if(r()<.6) img.className='still';           // niet alles hoeft te wiegen: rustiger en lichter
     img.style.setProperty('--d',(4+r()*3).toFixed(2)+'s');img.style.setProperty('--dl',(-r()*6).toFixed(2)+'s');
     img.style.setProperty('--a',(1+r()*2).toFixed(1)+'deg');
     d.appendChild(img);back.appendChild(d);
     const w=cell*(1.5+r()*.5);d.style.width=w+'px';
     const x=(c+.5)*cell+(r()-.5)*cell*.7;
-    wall.push({el:d,w,x:side<0?x:W-x,y:-H*.15+(k+(c%2)*.5)*cell+(r()-.5)*cell*.6,rot:r()*360,depth:.5+r()*.5});
+    wall.push({el:d,w,x:side<0?x:W-x,y:-HS*.15+(k+(c%2)*.5)*cell+(r()-.5)*cell*.6,rot:r()*360,depth:.5+r()*.5});
   }});
   rnd=seed;
 }
-let W,H,open=reduce?1:0,mx=0,my=0;
+let W,H,HS=0,lastW=0,open=reduce?1:0,mx=0,my=0;
+const MAXW=matchMedia('(min-width:1800px)').matches?840:720;
 function layout(){
   W=innerWidth;H=innerHeight;
-  const base=Math.max(140,Math.min(W,H)*.3);
+  // op telefoons verandert de hoogte bij het scrollen (adresbalk): alleen opnieuw opbouwen als de breedte verandert
+  const grew=H>HS+80; HS=Math.max(HS,H);
+  const base=Math.max(130,Math.min(W,HS)*.3);
   leaves.forEach(l=>{l.w=base*l.size;l.el.style.width=l.w+'px'});
-  buildWall();
+  if(W!==lastW||grew){lastW=W;buildWall()}
 }
 function frame(){
   const sc=Math.min(scrollY/(H*.9),1);
   wall.forEach(b=>{b.el.style.transform=`translate(${b.x-b.w/2-mx*10*b.depth}px,${b.y-b.w/2-sc*H*.12*b.depth+my*8*b.depth}px) rotate(${b.rot}deg)`});
-  const col=Math.min(720,W)/2, gut=W/2-col, narrow=W<820;
+  const col=Math.min(MAXW,W)/2, gut=W/2-col, narrow=W<820;
   leaves.forEach(l=>{
     const e=1-Math.pow(1-Math.min(1,open*l.speed),3);
     const cx=W/2+(l.sx-.5)*W*.95;
     let ex;
-    if(narrow) ex=l.side<0? -l.w*(.33+l.L.out*.4) : W+l.w*(.33+l.L.out*.4);
+    if(narrow){ex=l.side<0? -l.w*(.33+l.L.out*.4) : W+l.w*(.33+l.L.out*.4);
+      if(l.L.name==='mid'&&l.ey<.3) ex+=l.side*-l.w*.22;}   // een paar bladeren blijven in de bovenhoeken piepen
     else{
       // achter: dicht tegen de tekst; midden: in de rand; voor: half buiten beeld
       const g=gut*(1-l.L.out)+(l.depth-.5)*gut*.5;
@@ -258,7 +267,7 @@ layout();frame();
 let falling=0;
 function drop(){
   if(document.hidden||falling>=3){return}
-  const col=Math.min(720,W)/2, gut=W/2-col, narrow=W<820;
+  const col=Math.min(MAXW,W)/2, gut=W/2-col, narrow=W<820;
   const side=r()<.5?-1:1;
   const x0=narrow? (side<0? r()*40 : W-40-r()*40) : (side<0? r()*Math.max(40,gut-80) : W-gut+40+r()*Math.max(40,gut-80));
   const sz=50+r()*45, img=new Image();
