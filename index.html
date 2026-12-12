@@ -1,25 +1,281 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
-	<title>Timo Oudenaarde</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timo Oudenaarde — websites, posters en menu's</title>
+<meta name="description" content="Timo Oudenaarde maakt websites, posters en menu's voor lokale ondernemers en verenigingen. Werkt in jouw eigen WordPress-site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#10231a;--panel:#0c1b14;--ink:#eef3ea;--soft:#b9c8bb;--acc:#c6e05a;--line:#2a4535}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-	<!-- header element -->
-	<header>Timo Oudenaarde</header>
+<style>
+.lv{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#back{z-index:1}#fore{z-index:5}
+.lf{position:absolute;left:0;top:0;will-change:transform}
+.lf img{display:block;width:100%;transform-origin:12% 92%;animation:sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
+.l-back img{filter:brightness(.55) saturate(.9)}
+.l-mid img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.l-front img{filter:blur(4px) brightness(.8);opacity:.85}
+@keyframes sway{from{transform:rotate(calc(var(--a,3deg)*-1))}to{transform:rotate(var(--a,3deg))}}
+.fall{position:absolute;left:0;top:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 20px}
+.sheet{background:var(--panel);border-inline:1px solid var(--line);padding:0 clamp(20px,5vw,56px)}
+header.top{position:sticky;top:0;z-index:10;background:rgba(12,27,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top div{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header.top b{font-size:18px;margin-right:auto}
+header.top a{color:var(--soft);text-decoration:none;font-size:15px}
+header.top a:hover{color:var(--acc)}
+@media(max-width:520px){header.top a:not(:last-child){display:none}}
+</style>
+<header class="top"><div><b>Timo Oudenaarde</b><a href="#werk">Werk</a><a href="#samen">Samenwerken</a><a href="#contact">Contact</a></div></header>
 
-	<!-- main element -->
-	<main>
-		<img src="img/mezelf.jpg">
-		<h2>Over mij</h2>
-		<p>Dit ben ik en ik ben dit, dit verhaaltje gaat verder nergens over. Lalallalalalallalalalalaalla</p>
-		<h3>Steekwoorden</h3>
-		<ul>
-			<li>A</li>
-			<li>B</li>
-			<li>C</li>
-		</ul>
-	</main>
+<div id="back" class="lv" aria-hidden="true"></div>
+<div id="fore" class="lv" aria-hidden="true"></div>
 
+<main>
+<div class="sheet">
+
+<style>
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+.hero h1{font-size:clamp(40px,8vw,64px)}
+.hero p.lead{font-size:clamp(19px,2.6vw,23px);color:var(--acc);font-weight:600;margin:0 0 1em}
+.hero p{color:var(--soft);max-width:60ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--acc)}
+.btn.main{background:var(--acc);color:#10231a}.btn.alt{color:var(--acc)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{margin-top:48px;font-size:14px;color:var(--soft)}
+</style>
+<section class="hero">
+<h1>Timo Oudenaarde</h1>
+<p class="lead">Websites, posters en menu's voor lokale ondernemers en verenigingen</p>
+<p>Ik maak heldere, goed verzorgde websites en drukwerk. Dit doe ik naast mijn andere werk, en ik neem daarom maar een paar projecten tegelijk aan. Zo krijgt elk project de aandacht die het verdient. Ik ben geen groot bureau. Wel heb ik genoeg ervaring om iets neer te zetten dat er goed uitziet en gewoon werkt.</p>
+<div class="btns"><a class="btn main" href="#contact">Vraag een prijsvoorstel</a><a class="btn alt" href="#werk">Bekijk mijn werk</a></div>
+<p class="hint">Scroll naar beneden ↓</p>
+</section>
+
+<style>
+section.blk{padding:56px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:clamp(30px,5vw,42px)}
+.offer{display:grid;gap:22px}
+.offer h3{font-size:21px;margin:0 0 .25em}.offer h3 small{color:var(--acc);font-weight:600;font-size:14px;margin-left:8px}
+.offer p{margin:0;color:var(--soft)}
+</style>
+<section class="blk">
+<h2>Wat ik maak</h2>
+<div class="offer">
+<div><h3>Websites <small>mijn specialiteit</small></h3><p>Ik bouw of vernieuw je website in jouw eigen WordPress-omgeving, van één pagina tot een complete site. Na de oplevering kan ik je site ook bijhouden en verbeteren.</p></div>
+<div><h3>Posters</h3><p>Opvallend en duidelijk, voor in de winkel, bij een evenement of online. Je krijgt drukklare bestanden.</p></div>
+<div><h3>Menu's</h3><p>Een menukaart die past bij je zaak en makkelijk te lezen is. Ook drukklaar aangeleverd.</p></div>
+</div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#13281e}
+.win{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0c1b14;font-size:12px;color:var(--soft)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#2f4a3b}.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view{height:340px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;outline:none}
+.view:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.view img{display:block;width:100%;height:auto}
+.ph{height:1500px;background:repeating-linear-gradient(135deg,#183326 0 14px,#152d21 14px 28px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;color:var(--soft);font-size:13px}
+.card div.t{padding:14px 16px}
+.card h3{font-size:18px;margin:0 0 4px}.card p{margin:0;font-size:15px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+<section class="blk" id="werk">
+<h2>Eerder werk</h2>
+<div class="work" id="work"></div>
+<p class="note">Scroll in een venster om de hele homepage te bekijken.</p>
+</section>
+
+<style>
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:4px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#10231a;font-weight:800;display:grid;place-items:center}
+ol.steps b{display:block}ol.steps span{color:var(--soft)}
+</style>
+<section class="blk" id="samen">
+<h2>Zo werken we samen</h2>
+<ol class="steps" id="steps"></ol>
+</section>
+
+<style>
+ul.promise{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+ul.promise li{padding:14px 16px;border-radius:12px;background:#13281e;border-left:4px solid var(--acc)}
+.blk p.soft{color:var(--soft)}
+</style>
+<section class="blk">
+<h2>Wat je van mij kunt verwachten</h2>
+<ul class="promise">
+<li>Ik reageer <b>binnen 24 uur</b></li>
+<li>Ik ben flexibel en denk mee</li>
+<li>Ik ben eerlijk over wat ik wel en niet kan</li>
+<li>Ik lever pas op als ik er zelf tevreden over ben</li>
+</ul>
+<p class="soft"><b style="color:var(--ink)">Ik werk op afstand.</b> Op dit moment werk ik vanuit Schotland. Alles gaat online, via videobellen, mail en WhatsApp. Je ziet tussendoor steeds wat ik gemaakt heb.</p>
+<p class="soft"><b style="color:var(--ink)">Werkwijze:</b> ik werk met WordPress en Canva en gebruik AI-tools zoals Claude. Zo werk ik sneller en blijft het voor jou betaalbaar.</p>
+</section>
+
+<section class="blk">
+<h2>Wat kost het?</h2>
+<p class="soft">Elke opdracht is anders. Stuur me een mail of WhatsApp-bericht met wat je zoekt, en je krijgt binnen 24 uur een vrijblijvend prijsvoorstel.</p>
+<ul class="promise">
+<li>Ik werk in jouw WordPress-site. Heb je die nog niet? Dan zetten we hem samen klaar in een kort videogesprek. Domeinnaam en hosting staan altijd op jouw naam, dus je site blijft van jou</li>
+<li>Jij levert teksten en foto's aan; hulp met teksten kan in overleg</li>
+<li>De helft bij de start, de rest bij de oplevering</li>
+</ul>
+</section>
+
+<style>
+#contact{padding-bottom:80px}
+#contact p{color:var(--soft)}
+</style>
+<section class="blk" id="contact">
+<h2>Contact</h2>
+<p>Mail naar <b style="color:var(--ink)">timooudenaarde@gmail.com</b> of app naar <b style="color:var(--ink)">+31 6 14590223</b>. Ik reageer binnen 24 uur.</p>
+<div class="btns"><a class="btn main" href="https://wa.me/31614590223">Stuur een WhatsApp</a><a class="btn alt" href="mailto:timooudenaarde@gmail.com">Stuur een mail</a></div>
+</section>
+
+</div>
+</main>
+
+<script>
+{
+const work=[
+ ['RUIT Stroopwafels','Website, menukaart en posters','ruitstroopwafels.nl','shots/ruit.webp'],
+ ['Scouting BSO Vlaardingen','Website','scoutingbsovlaardingen.nl','shots/bso.webp'],
+ ['Intocht van Maassluis','Website (vrijwillig)','intochtvanmaassluis.nl','shots/intocht.webp'],
+ ['Scouting Paulusgroep Maassluis','Website — binnenkort online','paulusscout.nl','shots/paulus.webp']
+];
+/* Vierde veld: pad naar een screenshot van de hele pagina, bv. 'shots/ruit.webp' */
+const ph='<div class="ph"><span>bovenkant homepage</span><span>scroll verder ↓</span><span>midden</span><span>scroll verder ↓</span><span>onderkant / footer</span></div>';
+document.getElementById('work').innerHTML=work.map(([n,w,u,img])=>`<article class="card">
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>${u}</span></div>
+ <div class="view" tabindex="0" aria-label="Homepage van ${n}, scroll om alles te zien">${img?`<img src="${img}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
+ <div class="t"><h3>${n}</h3><p>${w}${u&&!w.includes('binnenkort')?` · <a href="https://${u}">bekijk live</a>`:''}</p></div></article>`).join('');
+
+const steps=[
+ ['Contact','Stuur een mail of WhatsApp-bericht met wat je nodig hebt. Bellen of videobellen kan ook.'],
+ ['Prijsvoorstel','Binnen 24 uur krijg je een duidelijk voorstel: wat ik maak, wanneer en wat het kost.'],
+ ['Toegang','Akkoord? Dan maak je een account voor me aan in je WordPress. Zo werk ik direct in jouw site.'],
+ ['Eerste ontwerp','Ik ga aan de slag en laat je een eerste versie zien.'],
+ ['Feedback','Er zitten 2 feedbackrondes in de prijs. Jij zegt wat beter kan, ik pas het aan.'],
+ ['Oplevering','Je krijgt het eindresultaat. Omdat ik in jouw WordPress werk, staat je site meteen live.'],
+ ['Daarna (optioneel)','Ik houd je website bij en blijf hem verbeteren.']
+];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+
+/* ---------- bladeren: drie lagen diepte + wind ---------- */
+const back=document.getElementById('back'),fore=document.getElementById('fore');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pool=[0,1,3,6,7,8,9,10,12,13,14,15,16,17,18];   // alleen de donkergroene bladeren
+let rnd=11;const r=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+const pick=()=>pool[Math.floor(r()*pool.length)];
+// laag: aantal, grootte, hoe ver ze bewegen bij scrollen, waar ze eindigen
+const layers=[
+ {name:'mid',  box:fore,n:13,size:1.05,par:.7,out:.45},
+ {name:'front',box:fore,n:4, size:1.35,par:1.1,out:.95}
+];
+const leaves=[];
+layers.forEach(L=>{for(let i=0;i<L.n;i++){
+  const d=document.createElement('div');d.className='lf l-'+L.name;
+  const img=new Image();img.src=`leaves/l${pick()}.webp`;img.alt='';
+  img.style.setProperty('--d',(3.5+r()*3).toFixed(2)+'s');
+  img.style.setProperty('--dl',(-r()*6).toFixed(2)+'s');
+  img.style.setProperty('--a',(L.name==='front'?1.5:2+r()*3).toFixed(1)+'deg');
+  d.appendChild(img);L.box.appendChild(d);
+  leaves.push({el:d,L,side:i%2?1:-1,sx:r(),sy:r(),ey:r(),rot0:r()*360,rot1:(r()-.5)*70,size:L.size*(.8+r()*.4),speed:1+r()*.5,depth:r()});
+}});
+/* achtergrond: de zijkanten helemaal vol bladeren (achter het tekstvlak) */
+let wall=[];
+function buildWall(){
+  back.innerHTML='';wall=[];
+  let seed=rnd;rnd=97;                         // elke keer hetzelfde patroon
+  const gut=Math.max(0,W/2-Math.min(720,W)/2)+60;
+  const cell=Math.max(70,Math.min(150,Math.max(gut,140)*.5));
+  const rows=Math.ceil(H*1.4/cell)+1, cols=Math.ceil(gut/cell)+1;
+  [-1,1].forEach(side=>{for(let c=0;c<cols;c++)for(let k=0;k<rows;k++){
+    const d=document.createElement('div');d.className='lf l-back';
+    const img=new Image();img.src=`leaves/l${pick()}.webp`;img.alt='';
+    img.style.setProperty('--d',(4+r()*3).toFixed(2)+'s');img.style.setProperty('--dl',(-r()*6).toFixed(2)+'s');
+    img.style.setProperty('--a',(1+r()*2).toFixed(1)+'deg');
+    d.appendChild(img);back.appendChild(d);
+    const w=cell*(1.5+r()*.5);d.style.width=w+'px';
+    const x=(c+.5)*cell+(r()-.5)*cell*.7;
+    wall.push({el:d,w,x:side<0?x:W-x,y:-H*.15+(k+(c%2)*.5)*cell+(r()-.5)*cell*.6,rot:r()*360,depth:.5+r()*.5});
+  }});
+  rnd=seed;
+}
+let W,H,open=reduce?1:0,mx=0,my=0;
+function layout(){
+  W=innerWidth;H=innerHeight;
+  const base=Math.max(140,Math.min(W,H)*.3);
+  leaves.forEach(l=>{l.w=base*l.size;l.el.style.width=l.w+'px'});
+  buildWall();
+}
+function frame(){
+  const sc=Math.min(scrollY/(H*.9),1);
+  wall.forEach(b=>{b.el.style.transform=`translate(${b.x-b.w/2-mx*10*b.depth}px,${b.y-b.w/2-sc*H*.12*b.depth+my*8*b.depth}px) rotate(${b.rot}deg)`});
+  const col=Math.min(720,W)/2, gut=W/2-col, narrow=W<820;
+  leaves.forEach(l=>{
+    const e=1-Math.pow(1-Math.min(1,open*l.speed),3);
+    const cx=W/2+(l.sx-.5)*W*.95;
+    let ex;
+    if(narrow) ex=l.side<0? -l.w*(.33+l.L.out*.4) : W+l.w*(.33+l.L.out*.4);
+    else{
+      // achter: dicht tegen de tekst; midden: in de rand; voor: half buiten beeld
+      const g=gut*(1-l.L.out)+(l.depth-.5)*gut*.5;
+      ex=l.side<0? Math.min(g, l.L.name==='back'?gut-l.w*.1:gut-l.w*.55) : Math.max(W-g, l.L.name==='back'?W-gut+l.w*.1:W-gut+l.w*.55);
+    }
+    const push=sc*(30+l.depth*100)*l.side*l.L.par;
+    const x=cx+(ex-cx)*e+push-l.w/2-mx*24*l.L.par*l.side;
+    const sy=(l.sy*1.15-.1)*H, ey=(l.ey*1.15-.1)*H;
+    const y=sy+(ey-sy)*e-l.w/2-sc*H*.18*l.L.par+my*14*l.L.par;
+    l.el.style.transform=`translate(${x}px,${y}px) rotate(${l.rot0+l.rot1*e}deg)`;
+    if(l.L.name==='front') l.el.style.opacity=narrow? 1-e : 1;   // op mobiel verdwijnen de wazige voorste bladeren
+  });
+}
+let raf=0;const tick=()=>{raf=0;frame()};const ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+addEventListener('resize',()=>{layout();ask()});
+addEventListener('scroll',ask,{passive:true});
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;ask()});
+}
+layout();frame();
+
+/* af en toe dwarrelt er een blad naar beneden */
+let falling=0;
+function drop(){
+  if(document.hidden||falling>=3){return}
+  const col=Math.min(720,W)/2, gut=W/2-col, narrow=W<820;
+  const side=r()<.5?-1:1;
+  const x0=narrow? (side<0? r()*40 : W-40-r()*40) : (side<0? r()*Math.max(40,gut-80) : W-gut+40+r()*Math.max(40,gut-80));
+  const sz=50+r()*45, img=new Image();
+  img.src=`leaves/l${pick()}.webp`;img.alt='';img.className='fall';img.style.width=sz+'px';
+  fore.appendChild(img);falling++;
+  const dur=9000+r()*6000, amp=30+r()*50, rot=r()*360, spin=(r()-.5)*540, frames=[];
+  for(let k=0;k<=8;k++){const t=k/8;
+    frames.push({transform:`translate(${x0+Math.sin(t*Math.PI*3)*amp}px,${-120+t*(H+240)}px) rotate(${rot+spin*t}deg) rotateX(${Math.sin(t*Math.PI*4)*50}deg)`,opacity:t>.85?(1-t)/.15:1});}
+  img.animate(frames,{duration:dur,easing:'linear'}).onfinish=()=>{img.remove();falling--};
+}
+if(!reduce){
+  const t0=performance.now()+350, dur=1600;
+  const run=now=>{open=Math.max(0,Math.min(1,(now-t0)/dur));frame();if(open<1)requestAnimationFrame(run)};
+  requestAnimationFrame(run);
+  setTimeout(function loop(){drop();setTimeout(loop,3500+r()*4000)},3000);
+}
+}
+</script>
 </body>
 </html>
