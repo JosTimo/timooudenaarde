@@ -186,7 +186,7 @@ let rnd=11;const r=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
 const pick=()=>pool[Math.floor(r()*pool.length)];
 // laag: aantal, grootte, hoe ver ze bewegen bij scrollen, waar ze eindigen
 const layers=[
- {name:'mid',  box:fore,n:13,size:1.05,par:.7,out:.45},
+ {name:'mid',  box:fore,n:14,size:1.05,par:.7,out:.45},
  {name:'front',box:fore,n:4, size:1.35,par:1.1,out:.95}
 ];
 const leaves=[];
@@ -222,6 +222,12 @@ function buildWall(){
   }});
   rnd=seed;
 }
+// verdeel de bladeren per kant gelijkmatig over de hoogte, zodat links en rechts even vol zijn
+layers.forEach(L=>[-1,1].forEach(side=>{
+  const g=leaves.filter(l=>l.L===L&&l.side===side), n=g.length;
+  const shift=L.name==='front'?(side<0?.55:0):(side<0?0:.5/n);   // wazige bladeren links en rechts op een andere hoogte
+  g.forEach((l,j)=>{l.ey=((j+.5)/n+shift+(r()-.5)*.5/n)%1*1.05-.02});
+}));
 let W,H,HS=0,lastW=0,open=reduce?1:0,mx=0,my=0;
 const MAXW=matchMedia('(min-width:1800px)').matches?840:720;
 function layout(){
