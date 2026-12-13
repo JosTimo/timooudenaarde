@@ -155,6 +155,7 @@ ul.promise li{padding:14px 16px;border-radius:12px;background:#13281e;border-lef
 
 <script>
 {
+const V=6;   // verhoog dit getal als je screenshots vervangt, dan laden browsers de nieuwe versie
 const work=[
  ['RUIT Stroopwafels','Website, menukaart en posters','ruitstroopwafels.nl','shots/ruit.webp'],
  ['Scouting BSO Vlaardingen','Website','scoutingbsovlaardingen.nl','shots/bso.webp','shots/bso-bg.webp'],
@@ -165,7 +166,7 @@ const work=[
 const ph='<div class="ph"><span>bovenkant homepage</span><span>scroll verder ↓</span><span>midden</span><span>scroll verder ↓</span><span>onderkant / footer</span></div>';
 document.getElementById('work').innerHTML=work.map(([n,w,u,img,bg])=>`<article class="card">
  <div class="win"><div class="bar"><i></i><i></i><i></i><span>${u}</span></div>
- <div class="view"${bg?` style="background:url(${bg}) top/100% auto repeat-y"`:''} tabindex="0" aria-label="Homepage van ${n}, scroll om alles te zien">${img?`<img src="${img}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
+ <div class="view"${bg?` style="background:url(${bg}?v=${V}) top/100% auto repeat-y"`:''} tabindex="0" aria-label="Homepage van ${n}, scroll om alles te zien">${img?`<img src="${img}?v=${V}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
  <div class="t"><h3>${n}</h3><p>${w}${u&&!w.includes('binnenkort')?` · <a href="https://${u}">bekijk live</a>`:''}</p></div></article>`).join('');
 
 const steps=[
