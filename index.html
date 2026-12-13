@@ -82,14 +82,14 @@ section.blk h2{font-size:clamp(30px,5vw,42px)}
 </section>
 
 <style>
-.work{display:grid;grid-template-columns:1fr;gap:20px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#13281e}
 .win{border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0c1b14;font-size:12px;color:var(--soft)}
 .bar i{width:9px;height:9px;border-radius:50%;background:#2f4a3b}.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.view{aspect-ratio:1901/870;overflow:hidden;background-color:#0c1b14;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;outline:none}
+.view{aspect-ratio:1901/870;overflow-y:auto;overscroll-behavior:contain;background-color:#0c1b14;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;outline:none}
 .view:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.view img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.view img{display:block;width:100%;height:auto}
 .ph{height:1500px;background:repeating-linear-gradient(135deg,#183326 0 14px,#152d21 14px 28px);display:flex;flex-direction:column;justify-content:space-around;align-items:center;color:var(--soft);font-size:13px}
 .card div.t{padding:14px 16px}
 .card h3{font-size:18px;margin:0 0 4px}.card p{margin:0;font-size:15px;color:var(--soft)}
@@ -98,7 +98,7 @@ section.blk h2{font-size:clamp(30px,5vw,42px)}
 <section class="blk" id="werk">
 <h2>Eerder werk</h2>
 <div class="work" id="work"></div>
-
+<p class="note">Scroll in een venster om de hele homepage te bekijken.</p>
 </section>
 
 <style>
@@ -156,15 +156,15 @@ ul.promise li{padding:14px 16px;border-radius:12px;background:#13281e;border-lef
 {
 const work=[
  ['RUIT Stroopwafels','Website, menukaart en posters','ruitstroopwafels.nl','shots/ruit.webp'],
- ['Scouting BSO Vlaardingen','Website','scoutingbsovlaardingen.nl','shots/bso.webp'],
+ ['Scouting BSO Vlaardingen','Website','scoutingbsovlaardingen.nl','shots/bso.webp','shots/bso-bg.webp'],
  ['Intocht van Maassluis','Website (vrijwillig)','intochtvanmaassluis.nl','shots/intocht.webp'],
  ['Scouting Paulusgroep Maassluis','Website — binnenkort online','paulusscout.nl','shots/paulus.webp']
 ];
-/* Vierde veld: screenshot van het eerste scherm van de homepage */
+/* Vierde veld: screenshot van de hele pagina. Vijfde veld (optioneel): achtergrond die blijft staan terwijl de pagina eroverheen schuift */
 const ph='<div class="ph"><span>bovenkant homepage</span><span>scroll verder ↓</span><span>midden</span><span>scroll verder ↓</span><span>onderkant / footer</span></div>';
-document.getElementById('work').innerHTML=work.map(([n,w,u,img])=>`<article class="card">
+document.getElementById('work').innerHTML=work.map(([n,w,u,img,bg])=>`<article class="card">
  <div class="win"><div class="bar"><i></i><i></i><i></i><span>${u}</span></div>
- <div class="view">${img?`<img src="${img}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
+ <div class="view"${bg?` style="background:url(${bg}) top/100% auto repeat-y"`:''} tabindex="0" aria-label="Homepage van ${n}, scroll om alles te zien">${img?`<img src="${img}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
  <div class="t"><h3>${n}</h3><p>${w}${u&&!w.includes('binnenkort')?` · <a href="https://${u}">bekijk live</a>`:''}</p></div></article>`).join('');
 
 const steps=[
