@@ -27,9 +27,10 @@ a{color:var(--acc)}h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
 .l-front img{filter:blur(4px) brightness(.8);opacity:.85}
 @keyframes sway{from{transform:rotate(calc(var(--a,3deg)*-1))}to{transform:rotate(var(--a,3deg))}}
 .fall{position:absolute;left:0;top:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
-main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:0 20px}
-@media(max-width:600px){main{padding:0 12px}}
-@media(min-width:1800px){main{max-width:840px}body{font-size:18px}}
+/* het tekstvlak laat op elk scherm een rand vrij voor de bladeren */
+main{position:relative;z-index:2;--mw:680px;width:min(var(--mw),calc(100% - 2*clamp(16px,8vw,160px)));margin:0 auto}
+@media(min-width:1800px){main{--mw:800px}body{font-size:18px}}
+@media(max-width:600px){.sheet{padding-inline:18px}}
 .sheet{background:var(--panel);border-inline:1px solid var(--line);box-shadow:0 0 70px 10px rgba(0,0,0,.55);padding:0 clamp(20px,5vw,56px)}
 header.top{position:sticky;top:0;z-index:10;background:rgba(12,27,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 header.top div{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
@@ -204,7 +205,7 @@ let wall=[];
 function buildWall(){
   back.innerHTML='';wall=[];
   let seed=rnd;rnd=97;                         // elke keer hetzelfde patroon
-  const colW=Math.min(MAXW,W)/2;
+  const colW=sheetW()/2;
   const gut=Math.max(0,W/2-colW)+60;           // rand + een stukje onder het tekstvlak
   const area=gut*HS*1.4;
   const cell=Math.max(70,Math.sqrt(area/34));  // hooguit ~34 bladeren per kant
@@ -228,6 +229,7 @@ layers.forEach(L=>[-1,1].forEach(side=>{
   const shift=L.name==='front'?(side<0?.55:0):(side<0?0:.5/n);   // wazige bladeren links en rechts op een andere hoogte
   g.forEach((l,j)=>{l.ey=((j+.5)/n+shift+(r()-.5)*.5/n)%1*1.05-.02});
 }));
+const sheetEl=document.querySelector('.sheet'), sheetW=()=>sheetEl.getBoundingClientRect().width;
 let W,H,HS=0,lastW=0,open=reduce?1:0,mx=0,my=0;
 const MAXW=matchMedia('(min-width:1800px)').matches?840:720;
 function layout(){
@@ -241,7 +243,7 @@ function layout(){
 function frame(){
   const sc=Math.min(scrollY/(H*.9),1);
   wall.forEach(b=>{b.el.style.transform=`translate(${b.x-b.w/2-mx*10*b.depth}px,${b.y-b.w/2-sc*H*.12*b.depth+my*8*b.depth}px) rotate(${b.rot}deg)`});
-  const col=Math.min(MAXW,W)/2, gut=W/2-col, narrow=W<820;
+  const col=sheetW()/2, gut=W/2-col, narrow=gut<50;
   leaves.forEach(l=>{
     const e=1-Math.pow(1-Math.min(1,open*l.speed),3);
     const cx=W/2+(l.sx-.5)*W*.95;
@@ -251,7 +253,8 @@ function frame(){
     else{
       // achter: dicht tegen de tekst; midden: in de rand; voor: half buiten beeld
       const g=gut*(1-l.L.out)+(l.depth-.5)*gut*.5;
-      ex=l.side<0? Math.min(g, l.L.name==='back'?gut-l.w*.1:gut-l.w*.55) : Math.max(W-g, l.L.name==='back'?W-gut+l.w*.1:W-gut+l.w*.55);
+      const m=gut<200?.47:.55;   // smalle rand: bladeren iets verder in beeld
+      ex=l.side<0? Math.min(g, gut-l.w*m) : Math.max(W-g, W-gut+l.w*m);
     }
     const push=sc*(30+l.depth*100)*l.side*l.L.par;
     const x=cx+(ex-cx)*e+push-l.w/2-mx*24*l.L.par*l.side;
@@ -273,7 +276,7 @@ layout();frame();
 let falling=0;
 function drop(){
   if(document.hidden||falling>=3){return}
-  const col=Math.min(MAXW,W)/2, gut=W/2-col, narrow=W<820;
+  const col=sheetW()/2, gut=W/2-col, narrow=gut<50;
   const side=r()<.5?-1:1;
   const x0=narrow? (side<0? r()*40 : W-40-r()*40) : (side<0? r()*Math.max(40,gut-80) : W-gut+40+r()*Math.max(40,gut-80));
   const sz=50+r()*45, img=new Image();
