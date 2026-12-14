@@ -95,11 +95,31 @@ section.blk h2{font-size:clamp(30px,5vw,42px)}
 .card div.t{padding:14px 16px}
 .card h3{font-size:18px;margin:0 0 4px}.card p{margin:0;font-size:15px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
+/* drukwerk: menukaarten en posters */
+.print{margin-top:48px}
+.print h3.sub{font-size:22px;margin:0 0 6px}
+.print p.intro{color:var(--soft);margin:0 0 18px}
+.prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.pr{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#13281e}
+.pr a,.pr .ph2{display:block;aspect-ratio:1/1.414;background:#0c1b14}
+.pr img{display:block;width:100%;height:100%;object-fit:contain}
+.pr a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ph2{background:repeating-linear-gradient(135deg,#183326 0 14px,#152d21 14px 28px)!important;display:grid!important;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:12px}
+.pr figcaption{padding:12px 14px;font-size:15px}
+.pr figcaption b{display:block;font-size:17px}
+.pr figcaption span{color:var(--soft)}
 </style>
 <section class="blk" id="werk">
 <h2>Eerder werk</h2>
 <div class="work" id="work"></div>
 <p class="note">Scroll in een venster om de hele homepage te bekijken.</p>
+
+<div class="print">
+<h3 class="sub">Drukwerk voor RUIT Stroopwafels</h3>
+<p class="intro">Menukaarten en posters in de huisstijl van RUIT, drukklaar aangeleverd.</p>
+<div class="prints" id="prints"></div>
+<p class="note">Klik op een kaart of poster om hem groot te bekijken.</p>
+</div>
 </section>
 
 <style>
@@ -168,6 +188,18 @@ document.getElementById('work').innerHTML=work.map(([n,w,u,img,bg])=>`<article c
  <div class="win"><div class="bar"><i></i><i></i><i></i><span>${u}</span></div>
  <div class="view"${bg?` style="background:url(${bg}?v=${V}) top/100% auto repeat-y"`:''} tabindex="0" aria-label="Homepage van ${n}, scroll om alles te zien">${img?`<img src="${img}?v=${V}" alt="Homepage van ${n}" loading="lazy">`:ph}</div></div>
  <div class="t"><h3>${n}</h3><p>${w}${u&&!w.includes('binnenkort')?` · <a href="https://${u}">bekijk live</a>`:''}</p></div></article>`).join('');
+
+/* Drukwerk: [titel, korte uitleg, afbeelding]. Zet de afbeeldingen in de map drukwerk/ (PNG of WebP).
+   Zolang er geen afbeelding is (leeg veld), staat er een gestreepte plek. */
+const prints=[
+ ['Menukaart','Voorkant',''],
+ ['Menukaart','Binnenkant',''],
+ ['Poster','',''],
+ ['Poster','','']
+];
+document.getElementById('prints').innerHTML=prints.map(([t,d,img])=>`<figure class="pr">
+ ${img?`<a href="${img}?v=${V}" target="_blank" rel="noopener" aria-label="${t}${d?' ('+d+')':''} groot bekijken"><img src="${img}?v=${V}" alt="${t} voor RUIT Stroopwafels${d?', '+d.toLowerCase():''}" loading="lazy"></a>`:`<div class="ph2">${t.toLowerCase()} volgt</div>`}
+ <figcaption><b>${t}</b>${d?`<span>${d}</span>`:''}</figcaption></figure>`).join('');
 
 const steps=[
  ['Contact','Stuur een mail of WhatsApp-bericht met wat je nodig hebt. Bellen of videobellen kan ook.'],
