@@ -9,7 +9,7 @@
 <meta name="description" content="Voorbeeld van een homepage voor EDDIE Custom Tattoos in Maassluis, gemaakt door Timo Oudenaarde.">
 <link rel="icon" href="img/karikatuur.webp">
 <link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="stijl.css?v=2">
 <script>
 // De adelaar tekent zichzelf alleen op een groot scherm, en niet als iemand bewegingen uit heeft staan
 document.documentElement.classList.add("js");
@@ -52,6 +52,7 @@ if (matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)")
         <img src="img/adelaar-vlak.webp" width="582" height="1320" alt="">
         <img class="inkt" id="inkt" src="img/adelaar-inkt.webp" width="582" height="1320" alt="">
         <canvas id="doek" width="582" height="1320"></canvas>
+        <img class="arm" id="arm" src="img/arm.webp" width="735" height="1181" alt="">
       </div>
     </div>
   </div>
@@ -191,7 +192,7 @@ if (matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)")
 </dialog>
 
 <script src="lijnen.js"></script>
-<script src="tekening.js"></script>
+<script src="tekening.js?v=2"></script>
 <script src="site.js"></script>
 </body>
 </html>
