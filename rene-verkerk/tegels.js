@@ -4,7 +4,7 @@
    Een paar tegels aan de rand blijven zitten. */
 
 /* ---- Dit kun je zelf aanpassen ---- */
-const FOTO_TIJD   = 10;   // seconden dat een foto te zien is
+const FOTO_TIJD   = 7;    // seconden dat een foto te zien is
 const WISSEL_TIJD = 4;    // seconden voor de hele wissel: omhoog, dicht en weer omlaag
 const DICHT_TIJD  = 0.4;  // hoe lang de wand daarvan helemaal dicht is
 
@@ -24,7 +24,9 @@ const FOTOS = [
   const img = vak.querySelector("img");
   const rustig = matchMedia("(prefers-reduced-motion: reduce)");
   const TINTEN = ["#e9ddc9", "#e4d7c1", "#eee4d3", "#e7dac5"];
-  const VLUCHT = 0.8; // seconden dat één tegel onderweg is
+  const VLUCHT = [0.6, 0.95]; // kortste en langste tijd dat één tegel onderweg is
+  const DRAAI = 16;           // hoeveel graden een tegel hooguit scheef hangt onderweg
+  const tussen = (a, b) => a + Math.random() * (b - a);
   let kol, rij, tegels = [], nu = 0, gepauzeerd = false, inBeeld = true, bezig = false;
 
   const maten = () => {
@@ -65,13 +67,15 @@ const FOTOS = [
   // laat tegels vallen tot onder de rand van het scherm, of omgekeerd terugkomen
   async function beweeg(lijst, omlaag) {
     const duur = (WISSEL_TIJD - DICHT_TIJD) / 2;
-    const stap = Math.max(duur - VLUCHT, 0) / Math.max(lijst.length - 1, 1);
+    // elke rij heeft een eigen beurt; binnen die beurt begint elke tegel op een willekeurig moment
+    const rijen = [...new Set(lijst.map(t => t.r))];
+    const beurt = Math.max(duur - VLUCHT[1], 0) / (rijen.length + 0.5);
     const maat = vak.getBoundingClientRect();
     const hoogte = maat.height / rij;
-    await Promise.all(lijst.map(async ({ el, r }, i) => {
-      const weg = `translateY(${Math.max(innerHeight - maat.top - r * hoogte, hoogte * (rij - r)) + 20}px)`;
+    await Promise.all(lijst.map(async ({ el, r }) => {
+      const weg = `translateY(${Math.max(innerHeight - maat.top - r * hoogte, hoogte * (rij - r)) + hoogte * 0.3}px) rotate(${tussen(-DRAAI, DRAAI)}deg)`;
       const a = el.animate({ transform: omlaag ? ["none", weg] : [weg, "none"] }, {
-        duration: VLUCHT * 1000, delay: i * stap * 1000, fill: "both",
+        duration: tussen(...VLUCHT) * 1000, delay: (rijen.indexOf(r) + tussen(0, 1.5)) * beurt * 1000, fill: "both",
         easing: omlaag ? "cubic-bezier(.5,0,.9,.6)" : "cubic-bezier(.1,.4,.5,1)",
       });
       el.classList.add("op");
