@@ -64,13 +64,12 @@ a{color:inherit}
 .tegel{position:absolute;left:calc(var(--c)*var(--p));top:calc(var(--r)*var(--p));width:calc(var(--p) - var(--voegmaat));height:calc(var(--p) - var(--voegmaat));background:var(--k);box-shadow:0 0 0 var(--voegmaat) var(--voeg);visibility:hidden;pointer-events:none}
 .tegel.op{visibility:visible}
 
-.pauze{position:absolute;right:var(--voegmaat);bottom:calc(var(--p)*-.5 - 22px);height:44px;padding:0 16px;border:0;background:var(--wit);color:var(--petrol);font:600 17px/1 "DM Sans",sans-serif;cursor:pointer}
-.pauze:hover{background:#fff}
-
 /* tegels die onder de wand uitlopen */
 .rand{position:relative;height:var(--p);width:calc(var(--p)*13 - var(--voegmaat));margin-inline:auto}
 .rand i{position:absolute;top:0;left:calc(var(--c)*var(--p));width:calc(var(--p) - var(--voegmaat));height:calc(var(--p) - var(--voegmaat));background:#eee4d3;box-shadow:0 0 0 var(--voegmaat) var(--voeg)}
 .rand i:nth-child(3n){background:#e4d7c1}.rand i:nth-child(3n+1){background:var(--zand)}
+
+.kort,.op-telefoon{display:none}
 
 /* blokken */
 section:not(.wand){padding-block:clamp(64px,7.5vw,100px)}
@@ -134,16 +133,35 @@ footer{background:var(--zand);padding:32px 0;font-size:18px;line-height:1.7}
   .rand i:nth-child(n+6){display:none}
   .vier{grid-template-columns:1fr 1fr}
 }
+/* telefoon: eerst de foto met tegels, dan de tekst */
 @media(max-width:640px){
-  :root{--kol:5;--rij:6;--p:calc((100vw - 24px)/5)}
-  .menu{padding:16px 20px}
+  :root{--kol:5;--rij:4;--p:calc((100vw - 24px)/5)}
+  .menu{padding:16px 20px 12px;gap:8px}
   .menu .naam{font-size:23px}
-  .menu .knop{display:none}
-  .menu nav{gap:2px 18px}.menu nav a{font-size:17px}
+  .menu .knop,.lang{display:none}
+  .kort{display:inline}
+  .menu nav{justify-content:space-between;gap:4px 8px}.menu nav a{font-size:clamp(15px,4.4vw,17px)}
+  .raster{display:flex;flex-direction:column-reverse}
+  .wand{padding:calc(var(--p)*.4) 0 0;background:var(--wit)}
+  .foto{margin-bottom:calc(var(--p) + var(--voegmaat))}
+  .foto::before{top:calc(var(--p)*-.4)}
+  .tekst{padding-block:0 8px;margin-bottom:0;gap:20px;align-self:flex-start}
+  .tekst h1{font-size:clamp(40px,12.2vw,54px)}
   .knoppen .knop{width:100%}
-  .rand i:nth-child(4){display:none}
-  .drie,.twee,.bedrijven .breed,.contact .breed{grid-template-columns:1fr}
-  .drie{gap:32px}.drie img{aspect-ratio:4/5}figcaption{padding-top:12px}
+  .rand{display:none}
+  .rand.op-telefoon{display:block;height:calc(var(--p)*.9);margin:0 0 8px calc(14px - clamp(20px,5.8vw,80px))}
+  section:not(.wand){padding-block:52px}
+  section.badkamers{padding-block:44px 20px}
+  .badkamers .groot{margin-top:0}
+  .intro{margin:16px 0 24px}
+  .twee,.bedrijven .breed,.contact .breed{grid-template-columns:1fr}
+  .drie{grid-template-columns:1fr 1fr;gap:24px 12px}
+  .drie figure:first-child{grid-column:1/-1}
+  .drie img{aspect-ratio:3/4}.drie figure:first-child img{aspect-ratio:1}
+  figcaption{font-size:19px;padding-top:10px}
   .vier{gap:12px}.vier h3{font-size:22px;margin:18px 14px 8px}.vier p{font-size:18px;margin:0 14px}
+  .twee{margin-bottom:36px}.leeg{min-height:150px}
+  dd{margin-bottom:24px}
 }
+@media(max-width:350px){.menu nav a{font-size:14px}.menu nav{gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -20,14 +20,13 @@ const FOTOS = [
 
 (() => {
   const vak = document.getElementById("tegelfoto");
-  const knop = document.getElementById("pauze");
   const img = vak.querySelector("img");
   const rustig = matchMedia("(prefers-reduced-motion: reduce)");
   const TINTEN = ["#e9ddc9", "#e4d7c1", "#eee4d3", "#e7dac5"];
   const VLUCHT = [0.6, 0.95]; // kortste en langste tijd dat één tegel onderweg is
   const DRAAI = 16;           // hoeveel graden een tegel hooguit scheef hangt onderweg
   const tussen = (a, b) => a + Math.random() * (b - a);
-  let kol, rij, tegels = [], nu = 0, gepauzeerd = false, inBeeld = true, bezig = false;
+  let kol, rij, tegels = [], nu = 0, inBeeld = true, bezig = false;
 
   const maten = () => {
     const s = getComputedStyle(document.documentElement);
@@ -56,11 +55,11 @@ const FOTOS = [
 
   const wacht = s => new Promise(ok => setTimeout(ok, s * 1000));
 
-  // telt alleen door zolang de foto in beeld is en er niet gepauzeerd is
+  // telt alleen door zolang de foto in beeld is
   async function toon(seconden) {
     for (let t = 0; t < seconden;) {
       await wacht(0.25);
-      if (!gepauzeerd && inBeeld && !document.hidden && !rustig.matches) t += 0.25;
+      if (inBeeld && !document.hidden && !rustig.matches) t += 0.25;
     }
   }
 
@@ -79,7 +78,6 @@ const FOTOS = [
         easing: omlaag ? "cubic-bezier(.5,0,.9,.6)" : "cubic-bezier(.1,.4,.5,1)",
       });
       el.classList.add("op");
-      if (gepauzeerd) a.pause();
       await a.finished;
       el.classList.toggle("op", !omlaag);
       a.cancel();
@@ -102,18 +100,11 @@ const FOTOS = [
   addEventListener("resize", pasAan);
   new IntersectionObserver(([e]) => { inBeeld = e.isIntersecting; }, { threshold: 0.25 }).observe(vak);
 
-  knop.addEventListener("click", () => {
-    gepauzeerd = !gepauzeerd;
-    knop.textContent = gepauzeerd ? "Speel af" : "Pauzeer";
-    tegels.forEach(t => t.el.getAnimations().forEach(a => gepauzeerd ? a.pause() : a.play()));
-  });
-
   async function start() {
     // wie op het apparaat "minder beweging" aan heeft staan, ziet één foto die stilstaat
     if (rustig.matches) { bouw(false); return; }
     bezig = true;
     bouw(true);
-    knop.hidden = false;
     await laad(0).catch(() => {});
     await wacht(0.8);
     await omlaag();
