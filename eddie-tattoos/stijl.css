@@ -45,21 +45,23 @@ button,input,textarea{font:inherit;color:inherit}
 .menu nav a:not(.knop):hover{color:var(--creme)}
 .menu nav .knop{font-weight:400;font-size:22px;padding:9px 18px 7px;border-color:var(--creme)}
 .menuknop{display:none}
-.druip{position:absolute;z-index:2;top:-1px;right:0;width:100%;height:150px;pointer-events:none;fill:var(--inkt)}
+.druip{position:absolute;z-index:2;top:-1px;right:0;width:1440px;height:150px;pointer-events:none;fill:var(--inkt)}
 
 /* Opening */
 .opening{position:relative;overflow:hidden}
 .opening .breed{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(860px,100svh - 110px)}
 .opening .tekst{position:relative;z-index:1;padding-block:48px}
-.opening .tekst p{font-size:23px;line-height:1.45;max-width:30em;margin:28px 0 32px}
+.opening .tekst p{font-size:23px;line-height:1.45;max-width:24em;margin:28px 0 32px}
 .knoppen{display:flex;flex-wrap:wrap;gap:14px}
 .vel{position:relative;align-self:stretch;display:grid;place-items:center}
 .verf{position:absolute;left:50%;top:50%;width:min(132%,980px);max-width:none;translate:-50% -50%}
 .vogel{position:relative;height:min(760px,100svh - 150px);aspect-ratio:582/1320;rotate:6deg}
 .vogel>*{position:absolute;inset:0;width:100%;height:100%}
-#doek{display:none}
+#doek,.vogel .arm{display:none}
 .teken #doek{display:block}
+.teken .vogel .arm{display:block;inset:0 auto auto 0;width:105%;max-width:none;height:auto;opacity:0;transform-origin:45.97% 33.68%;will-change:transform}
 .teken .inkt{opacity:0}
+.teken .inkt.af{opacity:1;transition:opacity .4s}
 .teken .verf{opacity:0;scale:.82}
 .teken .verf.nat{opacity:1;scale:1;transition:opacity 1.6s ease-out,scale 2.2s cubic-bezier(.1,.8,.2,1)}
 
