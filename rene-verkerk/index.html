@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Dit is een voorbeeld, dus niet in Google. Haal deze regel weg als de site echt online gaat. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Voorbeeld: Klusbedrijf René Verkerk, Vlaardingen</title>
+<meta name="description" content="Voorbeeld van een nieuwe homepage voor Klusbedrijf René Verkerk, gemaakt door Timo Oudenaarde.">
+<link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+<p class="voorbeeld">Voorbeeld, gemaakt door Timo Oudenaarde</p>
+
+<header class="menu">
+  <a class="naam" href="#inhoud">Klusbedrijf René Verkerk</a>
+  <nav aria-label="Menu">
+    <a href="#badkamers">Badkamers</a>
+    <a href="#klussen">Andere klussen</a>
+    <a href="#over">Over René</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="knop zand" href="#contact">Offerte aanvragen</a>
+</header>
+
+<main id="inhoud">
+
+<section class="wand">
+  <div class="raster">
+    <div class="tekst">
+      <h1>Uw badkamer, met zorg vernieuwd.</h1>
+      <p>Van complete badkamer tot kleine klus. Klusbedrijf René Verkerk uit Vlaardingen, voor particulieren en bedrijven.</p>
+      <div class="knoppen">
+        <a class="knop petrol" href="#contact">Vraag een offerte aan</a>
+        <a class="knop zand" href="tel:+31642117551">Bel 06 42 11 75 51</a>
+      </div>
+      <p class="ook"><a href="#klussen">Ook voor keukens, deuren en kozijnen, onderhoud buiten en meer</a></p>
+    </div>
+    <!-- De foto's en tegels worden geregeld in tegels.js -->
+    <div class="foto" id="tegelfoto">
+      <img src="img/badkamer-1.webp" width="1000" height="1333" alt="Lichte badkamer met beige tegels, ligbad en wastafelmeubel" fetchpriority="high">
+    </div>
+    <button class="pauze" id="pauze" type="button" hidden>Pauzeer</button>
+  </div>
+</section>
+
+<section class="badkamers" id="badkamers">
+  <div class="rand" aria-hidden="true"><i style="--c:-1"></i><i style="--c:0"></i><i style="--c:3"></i><i style="--c:6"></i><i style="--c:8"></i><i style="--c:9"></i><i style="--c:10"></i><i style="--c:12"></i></div>
+  <div class="breed">
+    <h2 class="groot">Badkamers en toiletten</h2>
+    <p class="intro">Van sloop tot afwerking. Met tegels of met onderhoudsvriendelijke wandpanelen.</p>
+    <div class="drie">
+      <figure><img src="img/douchehoek.webp" width="900" height="1200" loading="lazy" alt="Douche met glazen wand, regendouche en een rood verlicht paneel"><figcaption>Douche met nis en verlicht paneel</figcaption></figure>
+      <figure><img src="img/ligbad.webp" width="900" height="1200" loading="lazy" alt="Badkamer met ligbad, zwarte radiator en zwarte douchewand"><figcaption>Badkamer met ligbad en zwarte details</figcaption></figure>
+      <figure><img src="img/wastafel.webp" width="900" height="1200" loading="lazy" alt="Wastafel onder een ronde spiegel met verlichting"><figcaption>Wastafel met verlichte spiegel</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="klussen">
+  <div class="breed">
+    <h2>Ook voor deze klussen</h2>
+    <div class="vier">
+      <article><img src="img/keuken.webp" width="900" height="675" loading="lazy" alt="Donkere keuken met houten werkblad en gasfornuis"><h3>Keukens</h3><p>Plaatsen, stellen en leidingwerk voorbereiden.</p></article>
+      <article><img src="img/deur.webp" width="700" height="933" loading="lazy" alt="Nieuwe rode voordeur met kozijn"><h3>Deuren en kozijnen</h3><p>Plaatsen, afhangen en schilderen.</p></article>
+      <article><img src="img/buiten.webp" width="700" height="933" loading="lazy" alt="Groene kunststof panelen aan de zijkant van een dakkapel"><h3>Onderhoud buiten</h3><p>Zoals kunststof panelen en schuttingen.</p></article>
+      <article><img src="img/washok.webp" width="540" height="720" loading="lazy" alt="Washok met wasmachine en droger op werkhoogte"><h3>Inbouw en washok</h3><p>Alles op een fijne werkhoogte.</p></article>
+    </div>
+    <p class="extra">Ook elektra, vloeren, behangen en schilderwerk.</p>
+  </div>
+</section>
+
+<section class="bedrijven">
+  <div class="breed">
+    <h2>Voor bedrijven</h2>
+    <p>Onderhoud aan uw pand of technische ondersteuning. Eenmalig, per week of per maand. René heeft een VCA-certificaat.</p>
+  </div>
+</section>
+
+<section id="over">
+  <div class="breed">
+    <h2 class="groot">Over René</h2>
+    <div class="twee">
+      <img src="img/klusbus.webp" width="1000" height="750" loading="lazy" alt="De witte klusbus van René">
+      <!-- Vervang dit vak door een foto: <img src="img/rene.webp" alt="René aan het werk"> -->
+      <div class="leeg">Hier komt een foto van René aan het werk</div>
+    </div>
+    <h3>Met zorg, vakmanschap en oog voor detail.</h3>
+    <p class="smal">René heeft jarenlange ervaring en denkt graag met u mee. Groot of klein, elke klus is welkom.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="breed">
+    <div>
+      <h2>Vertel over uw klus</h2>
+      <p>Vraag vrijblijvend advies of een offerte aan.</p>
+      <form id="formulier" autocomplete="off">
+        <label><span>Naam</span><input type="text" placeholder="Naam"></label>
+        <label><span>E-mail</span><input type="email" placeholder="E-mail"></label>
+        <label><span>Telefoonnummer</span><input type="tel" placeholder="Telefoonnummer"></label>
+        <label><span>Wat wilt u laten doen?</span><textarea rows="4" placeholder="Wat wilt u laten doen?"></textarea></label>
+        <button class="knop wit" id="verstuur" type="button">Offerte aanvragen</button>
+        <p class="melding" id="melding" role="status"></p>
+      </form>
+    </div>
+    <dl>
+      <dt>Mobiel</dt><dd><a href="tel:+31642117551">06 42 11 75 51</a></dd>
+      <dt>Telefoon</dt><dd><a href="tel:+31104600304">010 460 03 04</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:info@reneverkerk.com">info@reneverkerk.com</a></dd>
+      <dt>Adres</dt><dd>Narcisstraat 40<br>3135 HR Vlaardingen</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="breed">Klusbedrijf René Verkerk · KvK 24415228 · <a href="https://www.reneverkerk.com/privacybeleid/">Privacybeleid</a><br>Voorbeeldpagina, gemaakt door <a href="../">Timo Oudenaarde</a></div>
+</footer>
+
+<script src="tegels.js"></script>
+</body>
+</html>
