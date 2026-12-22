@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Dit is een voorbeeld, dus niet in Google. Haal deze regel weg als de site echt online gaat. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Voorbeeld: EDDIE Custom Tattoos, Maassluis</title>
+<meta name="description" content="Voorbeeld van een homepage voor EDDIE Custom Tattoos in Maassluis, gemaakt door Timo Oudenaarde.">
+<link rel="icon" href="img/karikatuur.webp">
+<link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+<script>
+// De adelaar tekent zichzelf alleen op een groot scherm, en niet als iemand bewegingen uit heeft staan
+document.documentElement.classList.add("js");
+if (matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("teken");
+</script>
+</head>
+<body>
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+<p class="voorbeeld">Voorbeeld, gemaakt door Timo Oudenaarde</p>
+
+<header class="menu">
+  <a class="merk" href="#inhoud"><img src="img/logo-klein.svg" width="1162" height="350" alt="EDDIE Custom Tattoos"></a>
+  <button class="menuknop" id="menuknop" type="button" aria-expanded="false" aria-controls="navigatie"><i aria-hidden="true"></i><span>Menu</span></button>
+  <nav id="navigatie" aria-label="Menu">
+    <a href="#werk">Werk</a>
+    <a href="#ontwerp">Jouw ontwerp</a>
+    <a href="#eddie">Over Eddie</a>
+    <a href="#nazorg">Nazorg</a>
+    <a class="knop rood" href="#idee">Vertel je idee</a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<section class="opening">
+  <svg class="druip" viewBox="0 0 1440 150" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M0 0H1440V60C1432 60 1428 74 1428 92C1428 116 1404 116 1404 92C1404 62 1396 44 1380 44C1362 44 1362 66 1362 88C1362 140 1330 140 1330 88C1330 52 1322 30 1300 30C1282 30 1284 46 1284 56C1284 76 1262 76 1262 56C1262 34 1250 14 1222 12C1160 8 1120 0 1080 0H0Z"/></svg>
+  <div class="breed">
+    <div class="tekst">
+      <h1>Een tattoo die alleen jij hebt</h1>
+      <p>Jij komt met een idee. Samen met Eddie maak je er een uniek ontwerp van. In zijn shop aan de Zuidvliet in Maassluis.</p>
+      <div class="knoppen">
+        <a class="knop rood" href="#idee">Vertel je idee</a>
+        <a class="knop lijn" href="#werk">Bekijk het werk</a>
+      </div>
+    </div>
+    <!-- De adelaar is een tekening van een tattoo van Eddie. Het tekenen zelf staat in tekening.js -->
+    <div class="vel" id="vel" role="img" aria-label="Inkttekening van een adelaar, naar een tattoo van Eddie">
+      <img class="verf" src="img/verf.webp" width="1400" height="1400" alt="">
+      <div class="vogel">
+        <img src="img/adelaar-vlak.webp" width="582" height="1320" alt="">
+        <img class="inkt" id="inkt" src="img/adelaar-inkt.webp" width="582" height="1320" alt="">
+        <canvas id="doek" width="582" height="1320"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="werk" id="werk">
+  <div class="kop">
+    <h2>Gezet door Eddie</h2>
+    <div class="filters" role="group" aria-label="Kies een soort tattoo">
+      <button type="button" data-f="" aria-pressed="true">Alles</button>
+      <button type="button" data-f="dier" aria-pressed="false">Dieren</button>
+      <button type="button" data-f="natuur" aria-pressed="false">Bloemen en natuur</button>
+      <button type="button" data-f="zwart" aria-pressed="false">Zwart-grijs</button>
+      <button type="button" data-f="kleur" aria-pressed="false">Kleur</button>
+    </div>
+  </div>
+  <!-- Nieuwe foto toevoegen: kopieer een regel, zet de foto in de map img en kies de soorten bij data-s -->
+  <div class="muur" id="muur">
+    <button type="button" class="groot" data-s="dier zwart"><img src="img/brul.webp" width="710" height="905" alt="Brullende leeuw met blauwe ogen op een bovenarm"></button>
+    <button type="button" data-s="dier kleur"><img src="img/hoofdtooi.webp" width="605" height="905" alt="Leeuw met een verentooi, met rode details"></button>
+    <button type="button" data-s="natuur kleur"><img src="img/orchidee.webp" width="540" height="720" alt="Paarse orchideeën op een been"></button>
+    <button type="button" data-s="dier zwart"><img src="img/adelaar.webp" width="653" height="905" alt="Landende adelaar op een bovenarm"></button>
+    <button type="button" data-s="kleur"><img src="img/casino.webp" width="550" height="875" loading="lazy" alt="Dobbelstenen, kaarten en een roulettewiel op een onderarm"></button>
+    <button type="button" data-s="dier natuur zwart"><img src="img/leeuwin.webp" width="800" height="905" loading="lazy" alt="Leeuwin tussen bloemen op een onderarm"></button>
+    <button type="button" data-s="dier kleur"><img src="img/feniks.webp" width="550" height="885" loading="lazy" alt="Feniks in zwart en rood op een kuit"></button>
+    <button type="button" data-s="natuur zwart"><img src="img/boom.webp" width="680" height="900" loading="lazy" alt="Oude boom boven een huisje met een ronde deur"></button>
+    <button type="button" data-s="dier kleur"><img src="img/hooglander.webp" width="580" height="905" loading="lazy" alt="Hooglander met een zonnebloem en rode driehoeken"></button>
+    <button type="button" data-s="natuur zwart"><img src="img/klaver.webp" width="605" height="905" loading="lazy" alt="Klavertjes vier op een onderarm"></button>
+    <button type="button" data-s="dier kleur"><img src="img/katten.webp" width="426" height="868" loading="lazy" alt="Oranje kat met een bril en een grijze kat"></button>
+    <button type="button" data-s="dier zwart"><img src="img/leeuw.webp" width="620" height="880" loading="lazy" alt="Leeuwenkop, de lijnen van het ontwerp zijn nog te zien"></button>
+    <div class="leeg">Hier past nog een foto. Welke tattoo is Eddie's favoriet?</div>
+  </div>
+</section>
+
+<section class="ontwerp" id="ontwerp">
+  <div class="breed">
+    <div class="tekst">
+      <h2>Van papier naar huid</h2>
+      <ol>
+        <li><h3>Vertel wat je wilt</h3><p>Een foto, een verhaal of een half idee. Alles is een goed begin.</p></li>
+        <li><h3>Samen in gesprek</h3><p>Eddie denkt mee tot duidelijk is wat de beste tattoo is voor jou.</p></li>
+        <li><h3>Jouw eigen ontwerp</h3><p>Altijd uniek. Nooit gekopieerd van een plaatje of van een andere tattoo.</p></li>
+      </ol>
+    </div>
+    <figure>
+      <div class="schuif" id="schuif">
+        <img src="img/leeuwin.webp" width="800" height="905" loading="lazy" alt="De leeuwin als tattoo op een onderarm">
+        <div class="papier"><img src="img/leeuwin-inkt.webp" width="1280" height="1448" loading="lazy" alt="Dezelfde leeuwin als inkttekening op papier"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen tekening en tattoo">
+        <span class="greep" aria-hidden="true"></span>
+      </div>
+      <figcaption>Schuif heen en weer. De tekening is voor dit voorbeeld van de foto gemaakt. Hier kan een echte schets van Eddie komen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="eddie" id="eddie">
+  <div class="foto"><img src="img/eddie.webp" width="906" height="905" loading="lazy" alt="Eddie werkt aan een grote tijger op een rug"></div>
+  <div class="tekst">
+    <img class="sticker" src="img/karikatuur.webp" width="360" height="360" loading="lazy" alt="Getekend portret van Eddie, met groen gezicht en baard">
+    <h2>Dit is Eddie</h2>
+    <p>In zijn shop in Maassluis zet Eddie van alles: van een oranje kat met een bril tot een tijger over een hele rug. In zwart-grijs of in kleur, strak of met een knipoog.</p>
+    <p>Eerst praten, dan pas prikken. Zo weet je zeker dat het klopt.</p>
+    <p class="leeg">Hier komt Eddie's eigen verhaal. Hoe is hij begonnen, en wat tekent hij het liefst?</p>
+    <div class="jamie">
+      <img src="img/beer.webp" width="660" height="860" loading="lazy" alt="Beer en vos, een tattoo van Jamie Fischer">
+      <div><h3>Ook in de shop: Jamie Fischer</h3><p>Deze beer en vos zijn van Jamie. Een afspraak maak je via Instagram.</p><a href="https://www.instagram.com/jamiefischertattoos/" rel="noopener">@jamiefischertattoos</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="breed">
+    <div class="score"><strong>100%</strong><p>beveelt Eddie aan<br>52 reviews op Facebook</p></div>
+    <blockquote><p>Eddie heeft oog voor detail.</p><cite>Kelsey, via Facebook</cite></blockquote>
+    <p class="leeg">Hier komt nog een review die Eddie zelf uitkiest</p>
+  </div>
+</section>
+
+<section class="nazorg" id="nazorg">
+  <div class="breed">
+    <div class="intro">
+      <h2>Goed voor je tattoo zorgen</h2>
+      <p>Een nieuwe tattoo is een wond. Genezen kan tot zes weken duren.</p>
+      <p>Volg altijd wat Eddie je vertelt. Is je huid erg rood, dik of pijnlijk, of blijft het bloeden? Bel dan je huisarts.</p>
+      <p class="bron">Bron: <a href="https://www.rivm.nl/documenten/lchv/nazorginstructie-tatoeage" rel="noopener">nazorginstructie van het RIVM</a></p>
+    </div>
+    <div class="lijsten">
+      <div><h3>Wel doen</h3><ul class="wel"><li>Twee keer per dag wassen met milde zeep zonder parfum</li><li>Droog deppen met een schone handdoek</li><li>De zalf gebruiken die Eddie aanraadt</li><li>Eerst je handen wassen</li></ul></div>
+      <div><h3>Even niet</h3><ul class="niet"><li>Krabben of aan korstjes zitten</li><li>In bad, zwemmen of naar de sauna</li><li>In de zon of onder de zonnebank</li><li>Strakke kleding eroverheen</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="idee" id="idee">
+  <div class="breed">
+    <form id="formulier" autocomplete="off">
+      <h2>Vertel je idee</h2>
+      <label for="wat">Wat wil je laten zetten?</label>
+      <textarea id="wat" rows="4" placeholder="Bijvoorbeeld: een uil, voor mijn opa"></textarea>
+      <fieldset><legend>Waar op je lichaam?</legend>
+        <label><input type="radio" name="plek" checked><span>Arm</span></label><label><input type="radio" name="plek"><span>Been</span></label><label><input type="radio" name="plek"><span>Rug</span></label><label><input type="radio" name="plek"><span>Borst</span></label><label><input type="radio" name="plek"><span>Ergens anders</span></label></fieldset>
+      <fieldset><legend>Hoe groot ongeveer?</legend>
+        <label><input type="radio" name="maat"><span>Munt</span></label><label><input type="radio" name="maat" checked><span>Hand</span></label><label><input type="radio" name="maat"><span>Onderarm</span></label><label><input type="radio" name="maat"><span>Groter</span></label></fieldset>
+      <div class="naast">
+        <div><label for="naam">Je naam</label><input id="naam" type="text"></div>
+        <div><label for="bereik">Telefoon of e-mail</label><input id="bereik" type="text"></div>
+      </div>
+      <button class="knop rood" id="verstuur" type="button">Stuur naar Eddie</button>
+      <p class="melding" id="melding" role="status"></p>
+    </form>
+    <div class="gegevens">
+      <img src="img/logo.svg" width="1162" height="482" loading="lazy" alt="EDDIE Custom Tattoos">
+      <h3>Liever meteen appen?</h3>
+      <a class="knop groen" href="https://wa.me/31634428832" rel="noopener">WhatsApp 06 34 42 88 32</a>
+      <dl>
+        <dt>Shop</dt><dd>Zuidvliet 2, Maassluis<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Zuidvliet+2+Maassluis" rel="noopener">Bekijk de route</a></dd>
+        <dt>Open</dt><dd>Dinsdag t/m zaterdag, 12.00 tot 18.00 uur<br><small>Tijden nog controleren bij Eddie</small></dd>
+        <dt>Mail</dt><dd><a href="mailto:eddiecustomtattoos@hotmail.com"><span>eddiecustomtattoos</span><wbr>@hotmail.com</a></dd>
+        <dt>Volg</dt><dd><a href="https://www.instagram.com/eddie_custom_tattoos/" rel="noopener">Instagram</a> en <a href="https://www.facebook.com/eddiecustomtattoos" rel="noopener">Facebook</a></dd>
+        <dt>Cadeau</dt><dd>Er zijn ook cadeaubonnen. Vraag ernaar in de shop.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>EDDIE Custom Tattoos, Maassluis<br>Voorbeeldpagina, gemaakt door <a href="../">Timo Oudenaarde</a></footer>
+
+<dialog id="kijker" aria-label="Foto van een tattoo">
+  <img id="kijkfoto" alt="">
+  <p id="kijktekst"></p>
+  <button type="button" class="dicht" id="dicht">Sluiten</button>
+  <button type="button" class="pijl vorige" id="vorige" aria-label="Vorige foto">‹</button>
+  <button type="button" class="pijl volgende" id="volgende" aria-label="Volgende foto">›</button>
+</dialog>
+
+<script src="lijnen.js"></script>
+<script src="tekening.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
