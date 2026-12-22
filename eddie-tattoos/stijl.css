@@ -1,0 +1,217 @@
+@font-face{font-family:Bangers;src:url(fonts/bangers.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-700.woff2) format("woff2");font-display:swap}
+
+/* Kleuren uit het logo van Eddie */
+:root{
+  --inkt:#0d0b10;
+  --papier:#f3efe4;
+  --rood:#c91f27;
+  --creme:#f7e8a8;
+  --groen:#08705f;
+}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--papier);color:var(--inkt);font:500 19px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,7.4vw,120px);line-height:.95}
+h2{font-size:clamp(46px,5.4vw,84px)}
+h3{font-size:30px}
+p{margin:0 0 1em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #1aa58f;outline-offset:3px}
+.breed{width:min(1280px,100% - 48px);margin-inline:auto}
+.naar-inhoud{position:absolute;left:-999px}
+.naar-inhoud:focus{left:12px;top:12px;z-index:99;background:#fff;padding:12px}
+.voorbeeld{margin:0;background:var(--creme);text-align:center;font-size:15px;padding:5px 16px}
+
+/* Leeg vak met een hint voor Eddie */
+.leeg{border:3px dashed currentColor;padding:20px;display:grid;place-items:center;text-align:center;font-size:18px;line-height:1.4;margin:0}
+
+.knop{display:inline-block;border:3px solid var(--inkt);padding:12px 24px 10px;font:400 25px/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .15s}
+.knop:hover{transform:translateY(-3px)}
+.knop.rood{background:var(--rood);color:#fff}
+.knop.groen{background:var(--groen);color:#fff;border-color:var(--creme)}
+.knop.lijn:hover{background:var(--inkt);color:var(--papier)}
+
+/* Menu */
+.menu{position:sticky;top:0;z-index:20;background:var(--inkt);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px max(24px,(100vw - 1280px)/2);height:76px}
+.merk img{height:56px;width:auto}
+.menu nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
+.menu nav a{text-decoration:none;font-weight:700}
+.menu nav a:not(.knop):hover{color:var(--creme)}
+.menu nav .knop{font-weight:400;font-size:22px;padding:9px 18px 7px;border-color:var(--creme)}
+.menuknop{display:none}
+.druip{position:absolute;z-index:2;top:-1px;right:0;width:100%;height:150px;pointer-events:none;fill:var(--inkt)}
+
+/* Opening */
+.opening{position:relative;overflow:hidden}
+.opening .breed{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(860px,100svh - 110px)}
+.opening .tekst{position:relative;z-index:1;padding-block:48px}
+.opening .tekst p{font-size:23px;line-height:1.45;max-width:30em;margin:28px 0 32px}
+.knoppen{display:flex;flex-wrap:wrap;gap:14px}
+.vel{position:relative;align-self:stretch;display:grid;place-items:center}
+.verf{position:absolute;left:50%;top:50%;width:min(132%,980px);max-width:none;translate:-50% -50%}
+.vogel{position:relative;height:min(760px,100svh - 150px);aspect-ratio:582/1320;rotate:6deg}
+.vogel>*{position:absolute;inset:0;width:100%;height:100%}
+#doek{display:none}
+.teken #doek{display:block}
+.teken .inkt{opacity:0}
+.teken .verf{opacity:0;scale:.82}
+.teken .verf.nat{opacity:1;scale:1;transition:opacity 1.6s ease-out,scale 2.2s cubic-bezier(.1,.8,.2,1)}
+
+/* Werk */
+.werk{background:var(--inkt);color:#fff;padding-top:88px}
+.kop{width:min(1280px,100% - 48px);margin:0 auto 36px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:none;border:2px solid #fff;padding:9px 16px;font-weight:700;font-size:18px;cursor:pointer}
+.filters button:hover{border-color:var(--creme);color:var(--creme)}
+.filters [aria-pressed=true]{background:var(--creme);border-color:var(--creme);color:var(--inkt)!important}
+.muur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:6px;padding:0 6px 6px}
+.muur button{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;aspect-ratio:4/5}
+.muur .groot{grid-area:span 2/span 2;aspect-ratio:auto}
+.muur img{width:100%;height:100%;object-fit:cover;transition:scale .4s}
+.muur button:hover img{scale:1.04}
+.muur button:focus-visible{outline-offset:-6px}
+.muur .leeg{margin:14px;color:var(--creme)}
+.muur.gekozen .groot{grid-area:auto;aspect-ratio:4/5}
+.muur [hidden]{display:none}
+
+/* Van papier naar huid */
+.ontwerp{padding-block:110px}
+.ontwerp .breed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.ontwerp ol{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:30px}
+.ontwerp li h3{color:var(--rood);margin-bottom:6px;font-size:34px}
+.ontwerp li p{margin:0;font-size:20px;max-width:26em}
+figure{margin:0}
+figcaption{font-size:16px;margin-top:14px}
+.schuif{--p:50%;position:relative;border:3px solid var(--inkt);touch-action:pan-y}
+.schuif img{width:100%}
+.papier{position:absolute;inset:0;background:#fbf8f0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.schuif input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.greep{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:var(--rood);pointer-events:none}
+.greep::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:var(--rood);border:3px solid var(--creme);color:#fff;display:grid;place-items:center;font:700 26px/1 Barlow,Arial,sans-serif}
+.schuif:has(:focus-visible){outline:4px solid #1aa58f;outline-offset:3px}
+
+/* Eddie */
+.eddie{background:var(--groen);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.eddie .foto img{width:100%;height:100%;object-fit:cover}
+.eddie .tekst{padding:80px max(24px,(100vw - 1280px)/2) 80px clamp(28px,5vw,80px);position:relative}
+.eddie .tekst>p{font-size:21px}
+.eddie h2{margin:0 0 24px;padding-right:180px}
+.sticker{position:absolute;top:-56px;right:max(24px,(100vw - 1280px)/2);width:170px;border-radius:50%;border:6px solid #fff;rotate:8deg}
+.eddie .leeg{color:var(--creme);margin:28px 0}
+.jamie{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.jamie img{width:120px;height:150px;object-fit:cover}
+.jamie p{margin:6px 0}
+
+/* Reviews */
+.reviews{background:var(--creme);padding-block:56px}
+.reviews .breed{display:grid;grid-template-columns:auto 1fr minmax(0,300px);gap:56px;align-items:center}
+.score{display:flex;align-items:center;gap:18px}
+.score strong{font:400 92px/1 Bangers,Impact,sans-serif;color:var(--rood)}
+.score p{margin:0;line-height:1.35}
+blockquote{margin:0}
+blockquote p{font:400 40px/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0 0 8px}
+cite{font-style:normal}
+
+/* Nazorg */
+.nazorg{padding-block:110px}
+.nazorg .breed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:72px}
+.nazorg h2{margin-bottom:24px}
+.bron{font-size:16px}
+.lijsten{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lijsten h3{font-size:36px;margin-bottom:12px}
+.lijsten ul{list-style:none;margin:0;padding:0}
+.lijsten li{padding:14px 0 14px 40px;border-top:3px solid var(--inkt);position:relative;line-height:1.4}
+.lijsten li::before{position:absolute;left:2px;top:9px;font-size:26px;font-weight:700}
+.wel li::before{content:"✓";color:var(--groen)}
+.niet li::before{content:"✕";color:var(--rood)}
+
+/* Idee insturen */
+.idee{background:var(--inkt);color:#fff;padding-block:100px}
+.idee .breed{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px;align-items:start}
+form{background:var(--papier);color:var(--inkt);padding:clamp(24px,4vw,52px)}
+form h2{margin-bottom:28px}
+form label,legend{font-weight:700;display:block;margin-bottom:6px;padding:0}
+textarea,input[type=text]{width:100%;border:3px solid var(--inkt);background:#fff;padding:12px 14px;border-radius:0}
+fieldset{border:0;margin:24px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{width:100%}
+fieldset label{margin:0;position:relative}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;border:3px solid var(--inkt);padding:7px 16px}
+fieldset :checked+span{background:var(--inkt);color:#fff}
+fieldset :focus-visible+span{outline:4px solid #1aa58f;outline-offset:2px}
+.naast{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.melding{margin:16px 0 0;font-weight:700}
+.melding:empty{display:none}
+.gegevens h3{margin:40px 0 16px;font-size:34px}
+dl{margin:36px 0 0;display:grid;grid-template-columns:auto 1fr;gap:16px 24px}
+dt{font:400 25px/1.2 Bangers,Impact,sans-serif;color:var(--creme);letter-spacing:.03em}
+dd{margin:0;line-height:1.45;overflow-wrap:anywhere}
+small{font-size:16px;color:var(--creme)}
+
+footer{background:var(--inkt);color:#fff;text-align:center;font-size:16px;padding:0 24px 40px}
+
+/* Grote foto */
+dialog{border:0;padding:0;background:none;color:#fff;margin:auto;max-width:none;max-height:none;text-align:center}
+dialog::backdrop{background:rgba(8,6,10,.94)}
+dialog img{max-width:min(92vw,900px);max-height:78vh;width:auto;margin:auto}
+dialog p{margin:14px 16px}
+.dicht{background:var(--creme);color:var(--inkt);border:0;padding:10px 22px;font-weight:700;cursor:pointer}
+.pijl{position:fixed;top:50%;translate:0 -50%;width:60px;height:60px;border:0;border-radius:50%;background:var(--rood);color:#fff;font-size:38px;line-height:1;cursor:pointer}
+.vorige{left:16px}.volgende{right:16px}
+
+@media(max-width:1100px){
+  .muur{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .muur .leeg{grid-column:1/-1}
+  .ontwerp .breed,.nazorg .breed,.idee .breed{gap:44px}
+  .reviews .breed{grid-template-columns:1fr 1fr}
+  .reviews .leeg{grid-column:1/-1}
+}
+
+/* Telefoon en smalle tablet: menuknop, rustig, geen tekenanimatie */
+@media(max-width:860px){
+  body{font-size:18px}
+  .breed,.kop{width:calc(100% - 40px)}
+  .menu{padding-inline:20px;height:68px}
+  .merk img{height:46px}
+  .druip{width:720px;height:75px}
+  .js .menuknop{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font-weight:700;padding:10px 0;cursor:pointer}
+  .menuknop i{width:26px;height:16px;border-block:3px solid;position:relative}
+  .menuknop i::after{content:"";position:absolute;inset:4px 0 auto;height:3px;background:currentColor}
+  .menu nav{position:absolute;inset:100% 0 auto;background:var(--inkt);flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;z-index:1}
+  .js .menu nav:not(.open){display:none}
+  .menu nav a:not(.knop){padding:14px 0;border-bottom:1px solid #4a4650;font-size:21px}
+  .menu nav .knop{margin-top:20px;text-align:center}
+  html:not(.js) .menu{position:static;height:auto;display:block}
+  html:not(.js) .menu nav{position:static}
+  .opening .breed{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}
+  .opening .tekst{padding:72px 0 0}
+  .opening .tekst p{font-size:20px;margin:20px 0 26px}
+  .vel{height:520px;margin-top:16px}
+  .vogel{height:430px}
+  .verf{width:560px}
+  .werk{padding-top:56px}
+  .muur{grid-template-columns:1fr 1fr;gap:4px;padding:0 4px 4px}
+  .muur .leeg{grid-column:auto;margin:8px;padding:12px;font-size:16px;aspect-ratio:auto}
+  .filters button{font-size:17px;padding:8px 13px}
+  .ontwerp,.nazorg,.idee{padding-block:64px}
+  .ontwerp .breed,.nazorg .breed,.idee .breed,.eddie{grid-template-columns:minmax(0,1fr)}
+  .eddie .tekst{padding:44px 20px 56px}
+  .eddie h2{padding-right:120px}
+  .sticker{width:116px;top:-40px;right:20px}
+  .reviews .breed{grid-template-columns:minmax(0,1fr);gap:28px}
+  blockquote p{font-size:34px}
+  .score strong{font-size:76px}
+}
+@media(max-width:520px){
+  .lijsten,.naast{grid-template-columns:minmax(0,1fr)}
+  .idee .breed{width:100%}
+  .gegevens{padding-inline:20px}
+  .pijl{top:auto;bottom:12px;translate:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
