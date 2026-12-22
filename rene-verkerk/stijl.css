@@ -141,7 +141,7 @@ footer{background:var(--zand);padding:32px 0;font-size:18px;line-height:1.7}
   .rand i:nth-child(n+6){display:none}
   .vier{grid-template-columns:1fr 1fr}
 }
-/* telefoon: menu achter een knop, en geen hoofdfoto maar één rij tegels onder de tekst */
+/* telefoon: menu achter een knop, en geen hoofdfoto of tegels */
 @media(max-width:640px){
   :root{--kol:5;--rij:4;--p:calc((100vw - 24px)/5)}
   .menu{padding:12px 20px;gap:0 12px}
@@ -152,10 +152,9 @@ footer{background:var(--zand);padding:32px 0;font-size:18px;line-height:1.7}
   .menu nav{flex-direction:column;flex-wrap:nowrap;gap:0;margin-top:12px}
   .menu nav a{font-size:21px;padding:14px 0;border-top:1px solid #ffffff38}
   .menu .knop{order:4;width:100%;margin:10px 0 8px}
-  .foto{display:none}
+  .foto,.rand{display:none}
   .wand{padding:0;background:var(--wit)}
-  .wand::after{content:"";display:block;height:calc(var(--p) + var(--voegmaat));background:var(--tegels) 14px bottom/calc(var(--p)*4) calc(var(--p)*4)}
-  .tekst{margin-bottom:0;padding-block:40px 44px;gap:20px}
+  .tekst{margin-bottom:0;padding-block:40px 20px;gap:20px}
   .tekst h1{font-size:clamp(40px,12.2vw,54px)}
   .knoppen .knop{width:100%}
   section:not(.wand){padding-block:52px}
