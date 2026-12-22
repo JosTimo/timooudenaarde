@@ -83,7 +83,15 @@
   <div class="breed">
     <h2 class="groot">Over René</h2>
     <div class="twee">
-      <img src="img/klusbus.webp" width="1000" height="750" loading="lazy" alt="De witte klusbus van René">
+      <!-- De bus rijdt het beeld in zodra dit vak te zien is, zie bus.js -->
+      <div class="bus" id="bus">
+        <img src="img/bus-achtergrond.webp" width="1400" height="1049" alt="De witte klusbus van René">
+        <div class="auto">
+          <img src="img/bus.webp" width="1400" height="1049" alt="">
+          <img class="wiel voor" src="img/wiel.webp" width="200" height="200" alt="">
+          <img class="wiel achter" src="img/wiel.webp" width="200" height="200" alt="">
+        </div>
+      </div>
       <!-- Vervang dit vak door een foto: <img src="img/rene.webp" alt="René aan het werk"> -->
       <div class="leeg">Hier komt een foto van René aan het werk</div>
     </div>
@@ -122,5 +130,6 @@
 </footer>
 
 <script src="tegels.js"></script>
+<script src="bus.js"></script>
 </body>
 </html>
