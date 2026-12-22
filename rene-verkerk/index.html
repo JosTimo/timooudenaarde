@@ -9,16 +9,18 @@
 <meta name="description" content="Voorbeeld van een nieuwe homepage voor Klusbedrijf René Verkerk, gemaakt door Timo Oudenaarde.">
 <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stijl.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
 <p class="voorbeeld">Voorbeeld, gemaakt door Timo Oudenaarde</p>
 
 <header class="menu">
-  <a class="naam" href="#inhoud">Klusbedrijf René Verkerk</a>
-  <nav aria-label="Menu">
+  <a class="naam" href="#inhoud">Klusbedrijf René&nbsp;Verkerk</a>
+  <button class="menuknop" id="menuknop" type="button" aria-expanded="false" aria-controls="navigatie"><i aria-hidden="true"></i><span>Menu</span></button>
+  <nav id="navigatie" aria-label="Menu">
     <a href="#badkamers">Badkamers</a>
-    <a href="#klussen"><span class="lang">Andere klussen</span><span class="kort">Klussen</span></a>
+    <a href="#klussen">Andere klussen</a>
     <a href="#over">Over René</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -30,7 +32,6 @@
 <section class="wand">
   <div class="raster">
     <div class="tekst">
-      <div class="rand op-telefoon" aria-hidden="true"><i style="--c:0"></i><i style="--c:3"></i><i style="--c:4"></i></div>
       <h1>Uw badkamer, met zorg vernieuwd.</h1>
       <p>Van complete badkamer tot kleine klus. Klusbedrijf René Verkerk uit Vlaardingen, voor particulieren en bedrijven.</p>
       <div class="knoppen">
@@ -129,6 +130,7 @@
   <div class="breed">Klusbedrijf René Verkerk · KvK 24415228 · <a href="https://www.reneverkerk.com/privacybeleid/">Privacybeleid</a><br>Voorbeeldpagina, gemaakt door <a href="../">Timo Oudenaarde</a></div>
 </footer>
 
+<script src="menu.js"></script>
 <script src="tegels.js"></script>
 <script src="bus.js"></script>
 </body>
