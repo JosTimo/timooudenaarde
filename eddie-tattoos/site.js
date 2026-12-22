@@ -56,5 +56,5 @@ const fotos = [...document.querySelectorAll("#muur button")];
 
 // Het formulier verstuurt niets, want dit is een voorbeeld
 $("verstuur").addEventListener("click", () => {
-  $("melding").textContent = "Dit is een voorbeeld, er is niets verstuurd. Op de echte site komt je idee bij Eddie binnen.";
+  $("melding").textContent = "Dit is een voorbeeld, er is niets verstuurd. Eddie, op de echte site komt dit bericht bij jou binnen.";
 });
