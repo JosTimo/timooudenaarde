@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Dit is een voorbeeld, dus niet in Google. Haal deze regel weg als de site echt online gaat. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Voorbeeld: WINZO IJssalon, Vlaardingen</title>
+<meta name="description" content="Voorbeeld van een nieuwe homepage voor WINZO IJssalon in Vlaardingen, gemaakt door Timo Oudenaarde.">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
+<p class="voorbeeld">Voorbeeld, gemaakt door Timo Oudenaarde</p>
+
+<header class="menu">
+  <a class="naam" href="#inhoud">Winzo IJssalon</a>
+  <button id="menuknop" type="button" aria-expanded="false" aria-controls="navigatie">Menu</button>
+  <nav id="navigatie" aria-label="Menu">
+    <a href="#smaken">Smaken</a>
+    <a href="#zelfgemaakt">Zelfgemaakt</a>
+    <a href="#verhaal">Ons verhaal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="inhoud">
+
+<section class="opening">
+  <div class="tekst">
+    <img class="logo" src="img/logo.webp" width="342" height="500" alt="Logo van Winzo IJssalon">
+    <div>
+      <h1>Al sinds 1919 ijs van de familie Van der Windt</h1>
+      <p>Vier generaties, één recept. Aan het Van Schravendijkplein in Vlaardingen.</p>
+    </div>
+  </div>
+  <img class="bekers" src="img/bekers.webp" width="705" height="705" alt="Stapels ijsbekers van Winzo in roze, rood en groen">
+</section>
+
+<section class="seizoen" aria-label="Zijn we open?">
+  <p class="groot">Nu dicht. Medio maart zijn we er weer!</p>
+  <p><span id="weken"></span>Hou ondertussen <a href="https://www.facebook.com/winzoijssalon">Facebook</a> en <a href="https://www.instagram.com/winzoijssalon">Instagram</a> in de gaten.</p>
+</section>
+
+<section class="smaken" id="smaken">
+  <div class="kop">
+    <h2>In de vitrine</h2>
+    <p>Klik op een smaak voor de allergenen.</p>
+  </div>
+  <!-- LET OP: de allergenen hieronder zijn voorbeelden, geen gegevens van Winzo. Vervang ze door de echte lijst voordat de site gebruikt wordt. -->
+  <ul class="vitrine">
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk, Ei"><img src="img/vanille.webp" width="480" height="320" alt=""><span>Vanille</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk, Soja"><img src="img/chocolade.webp" width="480" height="320" alt=""><span>Chocolade</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk"><img src="img/bosbes.webp" width="480" height="320" alt=""><span>Bosbes</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk, Noten (pistache)"><img src="img/pistache.webp" width="480" height="320" alt=""><span>Pistache</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk, Noten (hazelnoot)"><img src="img/hazelnoot.webp" width="480" height="320" alt=""><span>Hazelnoot</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk"><img src="img/karamel.webp" width="480" height="320" alt=""><span>Karamel</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen=""><img src="img/framboos.webp" width="480" height="320" alt=""><span>Sorbet framboos</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen=""><img src="img/citroen.webp" width="480" height="320" alt=""><span>Citroen</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk"><img src="img/limoncello.webp" width="480" height="320" alt=""><span>Limoncello</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk"><img src="img/bubblegum.webp" width="480" height="320" alt=""><span>Bubblegum</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk"><img src="img/yoghurt.webp" width="480" height="320" alt=""><span>Yoghurt</span></button></li>
+    <li><button type="button" aria-expanded="false" data-allergenen="Melk, Pinda, Soja, Ei"><img src="img/snickers.webp" width="480" height="320" alt=""><span>Snickers</span></button></li>
+  </ul>
+  <p class="hint">Dit is een voorbeeldsite. De foto's van het ijs en de allergenen zijn niet van Winzo zelf.</p>
+</section>
+
+<section class="zelf" id="zelfgemaakt">
+  <div class="foto"><span>Foto: een ijstaart, of de ijsmakerij achter de zaak</span></div>
+  <div class="tekst">
+    <h2>Gemaakt achter de zaak</h2>
+    <p>In de ijsfabriek achter de winkel maken we nog altijd ons eigen ijs.</p>
+    <ul>
+      <li>IJstaarten</li>
+      <li>IJsbonbons</li>
+      <li>Waterijsjes</li>
+      <li>Karamelsaus</li>
+    </ul>
+    <a class="knop" href="mailto:info@winzo.nl?subject=IJstaart">Vraag naar een ijstaart</a>
+  </div>
+</section>
+
+<section class="verhaal" id="verhaal">
+  <h2>Van ijskar tot ijssalon</h2>
+  <ol>
+    <li><b>1919</b><p>De familie Van der Windt begint met ijs maken in een pakhuis in Vlaardingen.</p></li>
+    <li><b>1924</b><p>We verhuizen naar het Van Schravendijkplein. Achter het huis komt een ijsfabriek.</p></li>
+    <li><b>1953</b><p>Het woonhuis wordt een ijssalon. Daarvoor verkochten we ons ijs uit karren.</p></li>
+    <li><b>Nu</b><p>Rick en Mable van der Windt staan in de zaak. Rick is de vierde generatie.</p></li>
+  </ol>
+</section>
+
+<section class="contact" id="contact">
+  <div class="tekst">
+    <h2>Tot in de zaak</h2>
+    <address>Van Schravendijkplein 12<br>3131 GW Vlaardingen</address>
+    <p><a href="tel:+31104342230">010 434 2230</a><br><a href="mailto:info@winzo.nl">info@winzo.nl</a></p>
+    <a class="knop" href="https://www.google.com/maps/search/?api=1&amp;query=Winzo+IJssalon+Van+Schravendijkplein+12+Vlaardingen">Plan je route</a>
+    <p class="hint">De openingstijden van het nieuwe seizoen volgen nog.</p>
+  </div>
+  <div class="foto"><span>Foto: de zaak op een zomerse dag</span></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Winzo IJssalon, Vlaardingen</p>
+  <p><a href="https://www.facebook.com/winzoijssalon">Facebook</a> <a href="https://www.instagram.com/winzoijssalon">Instagram</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
