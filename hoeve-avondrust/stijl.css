@@ -1,0 +1,86 @@
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Franklin;src:url(fonts/franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Groen van de geschilderde borden in de winkel, oranje en zwart uit het logo, de lichte wand achter de planken */
+:root{--groen:#23502F;--oranje:#E9520E;--wand:#EFE8DA;--inkt:#1D1B20;--zacht:#5B554C;--rand:max(clamp(1.25rem,5vw,5rem),calc((100vw - 1180px)/2));--lucht:3rem}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.4rem;-webkit-text-size-adjust:100%}
+body{font:400 1.2rem/1.55 Franklin,system-ui,sans-serif;color:var(--inkt);background:#fff;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,3vw,2.9rem)}
+h2{font-size:clamp(1.8rem,2.4vw,2.35rem)}
+h3{font-size:1.45rem;margin-bottom:.6rem}
+p{text-wrap:pretty}ul{list-style:none}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:4px}
+.naar-inhoud{position:absolute;left:-999px}.naar-inhoud:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.8rem 1rem}
+.voorbeeld{background:var(--inkt);color:#fff;text-align:center;font-size:.95rem;padding:.2rem 1rem}
+.menu{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:.45rem var(--rand)}
+.merk img{height:56px;width:auto}
+.menu nav{font-size:1.15rem;display:flex;gap:clamp(1.4rem,3vw,3rem)}
+.menu nav a{text-decoration:none;padding:.5rem 0}.menu nav a:hover{text-decoration:underline;text-decoration-color:var(--oranje);text-decoration-thickness:3px}
+.menuknop{display:none}
+
+.kast{width:100%;height:clamp(240px,calc(100vh - 335px),480px);object-fit:cover;object-position:50% 23%}
+.intro{background:var(--groen);color:#fff;padding:2.2rem var(--rand) 2.4rem;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1.6rem clamp(2rem,6vw,7rem)}
+.intro p+p{margin-top:1.1rem}
+.knop{display:inline-block;background:#fff;color:var(--groen);font-weight:600;font-size:1.15rem;text-decoration:none;padding:.65rem 1.2rem}.knop:hover{text-decoration:underline}
+
+.kop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1.4rem clamp(2rem,6vw,7rem);align-items:end}
+.winkel{overflow:hidden;background:var(--wand);padding:var(--lucht) 0}
+.winkel .kop{padding:0 var(--rand)}
+.planken{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:2.2rem;padding:0 calc(var(--rand) - 1rem);position:relative;
+--hoog:clamp(180px,15vw,215px)}
+.planken li{position:relative;display:grid;grid-template-rows:var(--hoog) auto;justify-items:center}
+.pot{align-self:end;width:calc(var(--hoog)*var(--b));position:relative;z-index:2;margin-bottom:-4px}
+.pot img{position:relative;width:100%;filter:drop-shadow(7px 3px 10px rgb(70 48 20/.22))}
+.pot:before{content:"";position:absolute;left:5%;right:1%;bottom:-5px;height:13px;background:#241002;filter:blur(4px);opacity:.75;border-radius:50%}
+/* de plank komt uit de foto van hun eigen kast */
+.planken li:after{display:none;content:"";position:absolute;top:calc(var(--hoog) - 9px);left:-50vw;width:200vw;height:46px;background:url(img/plank.webp) 0 0/2500px 46px}
+.planken li:first-child:after{display:block}
+.planken p{padding:3.3rem .6rem 0;text-align:center;font-size:1.05rem;line-height:1.4;color:var(--zacht)}
+.planken strong{display:block;font:500 1.22rem/1.25 Besley,serif;color:var(--inkt);letter-spacing:-.015em;margin-bottom:.25rem;overflow-wrap:break-word}
+
+.soorten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--groen);color:#fff}
+.soorten>img{width:100%;height:100%;min-height:0;max-height:460px;object-fit:cover;object-position:84% 50%}
+.soorten>div{align-self:center;padding:2.4rem var(--rand) 2.4rem clamp(2rem,4vw,3.5rem)}
+.soorten ul{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin:1.2rem 0;font:500 1.35rem/1.2 Besley,serif}
+.soorten li:last-child{grid-column:1/-1}
+.soorten li{padding:.45rem 0;border-bottom:1px solid rgb(255 255 255/.32)}
+
+.seizoen{padding:var(--lucht) var(--rand)}
+.oogst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin-top:2rem}
+.oogst figure{display:flex;flex-direction:column}
+.oogst img{width:100%;height:clamp(200px,19vw,270px);object-fit:cover}
+figcaption{margin-top:.7rem;font-size:1.1rem;line-height:1.45}figcaption strong{font:500 1.3rem/1.2 Besley,serif;display:block;margin-bottom:.2rem}
+
+.over{background:var(--wand);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:3rem clamp(2rem,5vw,4.5rem);align-items:center;padding:var(--lucht) var(--rand)}
+.over>img{width:100%}
+.tekst p{margin-top:1rem;max-width:34em}
+.leeg{border:2px solid var(--groen);padding:1rem 1.3rem;margin-top:1.5rem;max-width:38rem}.leeg p{margin:0}.leeg strong{display:block;font-weight:600}
+
+.bezoek{padding:var(--lucht) var(--rand)}
+.raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,4vw,4rem);margin-top:1.8rem}
+.raster p+p{margin-top:.9rem}.raster a{overflow-wrap:anywhere}
+.voet{font-size:1.05rem;background:var(--inkt);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;padding:1.6rem var(--rand)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1150px){.planken{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8rem 0;--hoog:clamp(180px,24vw,230px)}
+.planken li:nth-child(4):after{display:block}}
+@media (max-width:900px){
+body{font-size:1.15rem}
+.menuknop{display:block;font:600 1.15rem Franklin,sans-serif;color:var(--inkt);background:none;border:2px solid var(--inkt);padding:.45rem .9rem;cursor:pointer}
+.merk img{height:50px}
+.menu nav{display:none;position:absolute;inset:100% 0 auto;background:#fff;flex-direction:column;gap:0;padding:.3rem var(--rand) 1.2rem;border-top:1px solid #ccc}
+.menu nav.open{display:flex}.menu nav a{font-size:1.25rem;padding:.65rem 0}
+.kast{height:32svh;min-height:200px;object-position:22% 40%}
+.intro,.kop,.soorten,.over,.raster{grid-template-columns:minmax(0,1fr)}
+.soorten>img{min-height:0;height:auto;aspect-ratio:4/3}
+.soorten>div{padding:2.4rem var(--rand) 2.8rem}
+.oogst{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem;margin-top:1.6rem}.oogst img{height:auto;aspect-ratio:1}
+.over{gap:1.8rem}.over>img{max-width:240px}
+.raster{gap:1.8rem;margin-top:1.4rem}
+}
+@media (max-width:600px){.planken{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 0;margin-top:1.6rem;padding:0 .5rem;--hoog:44vw}
+.planken li:nth-child(4):after{display:none}.planken li:nth-child(2n+1):after{display:block}
+.planken p{padding:3.2rem .4rem 0;font-size:1.05rem}.planken strong{font-size:1.18rem}}
