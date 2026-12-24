@@ -106,7 +106,7 @@ figcaption{font-size:16px;margin-top:14px}
 .eddie h2{margin:0 0 24px;padding-right:180px}
 .sticker{position:absolute;top:-56px;right:max(24px,(100vw - 1280px)/2);width:170px;border-radius:50%;border:6px solid #fff;rotate:8deg}
 .eddie .leeg{color:var(--creme);margin:28px 0}
-.jamie{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.jamie{display:grid;grid-template-columns:120px minmax(0,1fr);overflow-wrap:anywhere;gap:20px;align-items:center}
 .jamie img{width:120px;height:150px;object-fit:cover}
 .jamie p{margin:6px 0}
 

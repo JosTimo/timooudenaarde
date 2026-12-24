@@ -78,8 +78,9 @@ nav a:hover{text-decoration:underline}
 address{font-style:normal;font-size:22px;line-height:1.35;margin:16px 0 10px}
 .contact p a{display:inline-block;padding:4px 0;font-size:19px}
 .contact .knop{margin-top:14px}
-footer{background:var(--inkt);color:#fff;padding:28px var(--rand);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-footer a{display:inline-block;padding:8px 0;margin-right:20px}
+footer{background:var(--inkt);color:#fff;padding:28px var(--rand);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center}
+footer a{display:inline-block;padding:8px 0}
+footer a+a{margin-left:20px}
 
 @media(max-width:1000px){
   .opening .tekst{grid-template-columns:1fr;align-content:center}
