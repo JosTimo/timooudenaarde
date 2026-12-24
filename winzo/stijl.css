@@ -1,0 +1,111 @@
+@font-face{font-family:Yanone;src:url(fonts/yanone.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:Cabin;src:url(fonts/cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--magenta:#9b055a;--blauw:#0776ad;--inkt:#2b2f2e;--wit:#fff;--rand:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 18px/1.5 Cabin,"Segoe UI",sans-serif;color:var(--inkt);background:var(--wit);overflow-x:clip}
+h1,h2,.groot,.naam,.verhaal b,.zelf li{font-family:Yanone,"Arial Narrow",sans-serif;font-weight:700;line-height:1}
+h1{font-size:clamp(38px,4vw,58px);text-wrap:balance}
+h2{font-size:clamp(34px,3.2vw,46px);text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em}
+img{display:block;max-width:100%}
+ul,ol{list-style:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.naar-inhoud{position:absolute;left:-999px}
+.naar-inhoud:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+.voorbeeld{background:var(--inkt);color:#fff;font-size:16px;text-align:center;padding:6px 16px}
+
+.menu{position:sticky;top:0;z-index:5;background:var(--wit);display:flex;align-items:center;justify-content:space-between;padding:0 var(--rand);min-height:60px}
+.naam{font-size:30px;text-decoration:none}
+nav{display:flex;gap:32px}
+nav a{text-decoration:none;font-weight:600;padding:12px 0}
+nav a:hover{text-decoration:underline}
+#menuknop{display:none}
+
+.opening{background:var(--magenta);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.opening .tekst{padding:clamp(28px,3vw,44px) clamp(24px,4vw,64px) clamp(28px,3vw,44px) var(--rand);display:grid;grid-template-columns:clamp(120px,11vw,165px) 1fr;gap:clamp(24px,3.5vw,56px);align-items:center}
+.logo{width:100%;height:auto;filter:brightness(0) invert(1)}
+.opening p{font-size:20px;line-height:1.4;margin-top:14px;max-width:24em}
+.bekers{width:100%;height:100%;min-height:0;max-height:400px;object-fit:cover}
+
+/* de golfrand komt van hun ijsbekers */
+.seizoen{position:relative;background:var(--blauw);color:#fff;padding:36px var(--rand) 30px;text-align:center}
+.seizoen::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 50% 100%,var(--blauw) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
+.groot{font-size:clamp(32px,3.2vw,46px);text-wrap:balance}
+.seizoen p+p{font-size:18px;margin-top:8px}
+
+.smaken,.verhaal{padding:clamp(40px,4vw,60px) var(--rand)}
+.kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px;margin-bottom:22px}
+.kop p{font-size:19px}
+.vitrine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:#d5dada;padding:10px;border-radius:8px}
+.vitrine button{display:block;width:100%;padding:0;border:0;color:inherit;cursor:pointer;position:relative;height:135px;border-radius:4px;overflow:hidden;background:var(--inkt)}
+.vitrine img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .35s}
+/* zwarte bordjes, zoals in de echte vitrine */
+.vitrine button span{position:absolute;left:0;right:0;bottom:0;background:var(--inkt);color:#fff;text-align:center;font:700 24px/1 Yanone,"Arial Narrow",sans-serif;padding:8px 6px 10px;transition:background .2s}
+.vitrine button:hover img{transform:scale(1.12)}
+.vitrine button:hover span{background:var(--magenta)}
+/* uitgeklapt: het vak met de allergenen komt onder de rij */
+.vitrine [aria-expanded=true] span{background:var(--magenta)}
+.vitrine :focus-visible{outline:3px solid var(--inkt);outline-offset:-3px}
+.vitrine .open{grid-column:1/-1;background:#fff;border-top:5px solid var(--magenta);border-radius:4px;padding:12px 18px 14px;animation:open .25s}
+.open div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.open b{font:700 26px/1 Yanone,"Arial Narrow",sans-serif;margin-right:8px}
+.open em{font-style:normal;font-weight:600;background:var(--magenta);color:#fff;border-radius:99px;padding:3px 14px}
+.open p{font-size:17px;margin-top:8px}
+.open small{font-size:15px;font-weight:700;border:2px dashed #555c5b;border-radius:4px;padding:2px 10px}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+.hint{font-size:17px;color:#555c5b;margin-top:18px;max-width:46em}
+
+.zelf{background:var(--magenta);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.zelf .tekst{padding:clamp(40px,4vw,60px) var(--rand) clamp(40px,4vw,60px) clamp(24px,5vw,88px)}
+.zelf .tekst p{font-size:19px;margin-top:12px;max-width:24em}
+.zelf ul{margin:18px 0 24px;columns:2;column-gap:32px}
+.zelf li{font-size:30px;padding:5px 0;break-inside:avoid}
+.foto{background:#dfe5e4;color:#4a5150;min-height:320px;display:grid;place-items:center;text-align:center;padding:24px}
+.foto span{max-width:16em}
+.knop{display:inline-block;background:var(--magenta);color:#fff;text-decoration:none;font:700 18px/1.4 Cabin,sans-serif;border:0;cursor:pointer;padding:11px 22px;border-radius:6px}
+.knop:hover{background:#70003a}
+.zelf .knop{background:#fff;color:var(--magenta)}
+.zelf .knop:hover{background:#f6dcea}
+
+.verhaal{background:var(--blauw);color:#fff}
+.verhaal ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:28px}
+.verhaal b{display:block;font-size:clamp(48px,4.6vw,68px);line-height:.9}
+.verhaal p{margin-top:12px;max-width:17em}
+
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.contact .tekst{padding:clamp(40px,4vw,60px) 32px clamp(40px,4vw,60px) var(--rand)}
+address{font-style:normal;font-size:22px;line-height:1.35;margin:16px 0 10px}
+.contact p a{display:inline-block;padding:4px 0;font-size:19px}
+.contact .knop{margin-top:14px}
+footer{background:var(--inkt);color:#fff;padding:28px var(--rand);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{display:inline-block;padding:8px 0;margin-right:20px}
+
+@media(max-width:1000px){
+  .opening .tekst{grid-template-columns:1fr;align-content:center}
+  .logo{width:110px}
+  .vitrine{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .verhaal ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #menuknop{display:block;font:700 18px Cabin,sans-serif;color:inherit;background:none;border:2px solid;border-radius:6px;padding:9px 16px;min-height:44px}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:8px var(--rand) 20px;box-shadow:0 12px 16px #0002}
+  nav.open{display:flex}
+  nav a{font-size:24px}
+  .opening,.zelf,.contact{grid-template-columns:minmax(0,1fr)}
+  .opening .tekst{padding:24px var(--rand) 28px}
+  .opening p{font-size:19px}
+  .bekers{aspect-ratio:1.7;min-height:0;height:auto}
+  .zelf .tekst,.contact .tekst{padding:40px var(--rand)}
+  .foto{min-height:180px}
+  .vitrine{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px}
+}
+@media(max-width:480px){
+  .vitrine button{height:100px}
+  .vitrine button span{font-size:20px;padding:6px 4px 8px}
+  .verhaal ol{gap:28px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.smaken{padding-block:28px}
+.kop{margin-bottom:16px}
+.smaken .hint{margin-top:12px;font-size:16px;max-width:none}
