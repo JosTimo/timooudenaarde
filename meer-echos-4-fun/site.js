@@ -58,7 +58,8 @@ else{
 }
 
 // Een gekozen echo komt vast in het formulier
-const kies=naam=>{$("welke").value=naam;$("afspraak").scrollIntoView();$("welke").focus({preventScroll:true})};
+// Op de telefoon staat het formulier onder de adresgegevens, dus dan meteen naar het formulier zelf
+const kies=naam=>{$("welke").value=naam;$(matchMedia("(max-width:820px)").matches?"formulier":"afspraak").scrollIntoView();$("welke").focus({preventScroll:true})};
 document.querySelectorAll("button[data-echo]").forEach(b=>b.addEventListener("click",()=>kies(b.dataset.echo)));
 
 // Het formulier verstuurt niets: dit is een voorbeeld
