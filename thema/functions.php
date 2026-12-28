@@ -239,10 +239,12 @@ add_action( 'customize_register', function ( $wpc ) {
 		'ideal'         => array( 'iDEAL-betaallink', 'De link waarmee mensen met iDEAL betalen, bijvoorbeeld van een betaalverzoek of Tikkie. Leeg = geen iDEAL.' ),
 		'rekening'      => array( 'Rekeningnummer voor vooraf overmaken', 'Leeg laten als je dit niet op de site wilt' ),
 		'mail'          => array( 'Bestellingen ook mailen naar', 'Bijvoorbeeld: scoutingviolen@gmail.com. Leeg = het beheerdersadres van de site' ),
+		'sheet'         => array( 'Google Sheet: webadres van de koppeling', 'Plak hier het adres dat eindigt op /exec (stap 5 van het stappenplan). Leeg = geen Google Sheet.' ),
+		'sheetcode'     => array( 'Google Sheet: geheime code', 'Staat in de Sheet op het tabblad Instellingen.' ),
 	);
 	foreach ( $velden as $n => $v ) {
-		$wpc->add_setting( 'pg_violen_' . $n, array( 'default' => '', 'sanitize_callback' => 'ideal' === $n ? 'esc_url_raw' : 'sanitize_text_field' ) );
-		$wpc->add_control( 'pg_violen_' . $n, array( 'label' => $v[0], 'description' => $v[1], 'section' => 'pg_violen', 'type' => 'ideal' === $n ? 'url' : 'text' ) );
+		$wpc->add_setting( 'pg_violen_' . $n, array( 'default' => '', 'sanitize_callback' => in_array( $n, array( 'ideal', 'sheet' ), true ) ? 'esc_url_raw' : 'sanitize_text_field' ) );
+		$wpc->add_control( 'pg_violen_' . $n, array( 'label' => $v[0], 'description' => $v[1], 'section' => 'pg_violen', 'type' => in_array( $n, array( 'ideal', 'sheet' ), true ) ? 'url' : 'text' ) );
 	}
 	for ( $i = 1; $i <= 4; $i++ ) {
 		$id = 'pg_violen_foto_' . $i;
@@ -281,13 +283,13 @@ function pg_violen_regels( $id ) {
 	);
 }
 add_filter( 'manage_pg_bestelling_posts_columns', function () {
-	return array( 'cb' => '<input type="checkbox">', 'pg_nr' => 'Kenmerk', 'title' => 'Naam', 'pg_wat' => 'Bestelling', 'pg_wijze' => 'Afhalen of bezorgen', 'pg_contact' => 'Telefoon en e-mail', 'pg_lid' => 'Verkocht door', 'pg_totaal' => 'Totaal', 'pg_betaald' => 'Betaald?', 'date' => 'Besteld op' );
+	return array( 'cb' => '<input type="checkbox">', 'pg_nr' => 'Kenmerk', 'title' => 'Naam', 'pg_wat' => 'Bestelling', 'pg_wijze' => 'Afhalen of bezorgen', 'pg_contact' => 'E-mail', 'pg_lid' => 'Verkocht door', 'pg_totaal' => 'Totaal', 'pg_betaald' => 'Betaald?', 'date' => 'Besteld op' );
 } );
 add_action( 'manage_pg_bestelling_posts_custom_column', function ( $kol, $id ) {
 	$r = pg_violen_regels( $id );
 	if ( 'pg_wat' === $kol ) { echo esc_html( $r['producten'] ); if ( $r['opmerking'] ) { echo '<br><em>' . esc_html( $r['opmerking'] ) . '</em>'; } }
 	if ( 'pg_wijze' === $kol ) { echo esc_html( $r['wijze'] ); if ( 'Bezorgen' === $r['wijze'] ) { echo '<br>' . esc_html( $r['adres'] ); } echo '<br><small>' . esc_html( $r['betalen'] ) . '</small>'; }
-	if ( 'pg_contact' === $kol ) { echo esc_html( $r['telefoon'] ) . '<br>' . esc_html( $r['email'] ); }
+	if ( 'pg_contact' === $kol ) { echo esc_html( $r['email'] ? $r['email'] : $r['telefoon'] ); }
 	if ( 'pg_lid' === $kol ) { echo esc_html( $r['lid'] ); }
 	if ( 'pg_totaal' === $kol ) { echo esc_html( $r['totaal'] ); }
 	if ( 'pg_nr' === $kol ) { echo '<strong>' . esc_html( $r['kenmerk'] ) . '</strong>'; }
@@ -311,7 +313,7 @@ add_action( 'pre_get_posts', function ( $q ) {
 add_action( 'add_meta_boxes_pg_bestelling', function () {
 	add_meta_box( 'pg_bestelling_info', 'Bestelling', function ( $post ) {
 		$r = pg_violen_regels( $post->ID );
-		$namen = array( 'kenmerk' => 'Kenmerk', 'betaald' => 'Betaald?', 'naam' => 'Naam', 'telefoon' => 'Telefoon', 'email' => 'E-mail', 'wijze' => 'Afhalen of bezorgen', 'adres' => 'Adres', 'betalen' => 'Betalen', 'producten' => 'Bestelling', 'totaal' => 'Totaal', 'lid' => 'Verkocht door', 'opmerking' => 'Opmerking' );
+		$namen = array( 'kenmerk' => 'Kenmerk', 'betaald' => 'Betaald?', 'naam' => 'Naam', 'email' => 'E-mail', 'wijze' => 'Afhalen of bezorgen', 'adres' => 'Adres', 'betalen' => 'Betalen', 'producten' => 'Bestelling', 'totaal' => 'Totaal', 'lid' => 'Verkocht door', 'opmerking' => 'Opmerking' );
 		echo '<table class="widefat striped">';
 		foreach ( $namen as $k => $l ) { echo '<tr><th style="width:180px">' . esc_html( $l ) . '</th><td>' . esc_html( $r[ $k ] ) . '</td></tr>'; }
 		echo '</table>';
@@ -342,7 +344,10 @@ add_action( 'admin_notices', function () {
 add_action( 'manage_posts_extra_tablenav', function ( $waar ) {
 	if ( 'top' !== $waar || 'pg_bestelling' !== get_current_screen()->post_type ) { return; }
 	$url = wp_nonce_url( admin_url( 'admin-post.php?action=pg_violen_csv' ), 'pg_violen_csv' );
-	echo '<div class="alignleft actions"><a class="button button-primary" href="' . esc_url( $url ) . '">Download alle bestellingen (Excel)</a></div>';
+	echo '<div class="alignleft actions"><a class="button button-primary" href="' . esc_url( $url ) . '">Download alle bestellingen (Excel)</a>';
+	if ( pg_violen_veld( 'sheet' ) ) { echo ' <a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=pg_violen_sheet' ), 'pg_violen_sheet' ) ) . '">Alles opnieuw naar de Google Sheet sturen</a>'; }
+	if ( isset( $_GET['pg_sheet'] ) ) { $d = explode( '-', sanitize_text_field( wp_unslash( $_GET['pg_sheet'] ) ) ); echo ' <strong style="line-height:30px">' . (int) $d[0] . ' bestellingen naar de Sheet gestuurd' . ( ! empty( $d[1] ) ? ', ' . (int) $d[1] . ' mislukt' : '' ) . '.</strong>'; }
+	echo '</div>';
 } );
 add_action( 'admin_post_pg_violen_csv', function () {
 	if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'pg_violen_csv' ) ) { wp_die( 'Geen toegang' ); }
@@ -350,18 +355,45 @@ add_action( 'admin_post_pg_violen_csv', function () {
 	header( 'Content-Disposition: attachment; filename=violenbestellingen-' . wp_date( 'Y-m-d' ) . '.csv' );
 	$f = fopen( 'php://output', 'w' );
 	fwrite( $f, "\xEF\xBB\xBF" );
-	$kop = array( 'Kenmerk', 'Betaald', 'Besteld op', 'Naam', 'Telefoon', 'E-mail', 'Afhalen of bezorgen', 'Adres', 'Betalen' );
+	$kop = array( 'Kenmerk', 'Betaald', 'Besteld op', 'Naam', 'E-mail', 'Afhalen of bezorgen', 'Adres', 'Betalen' );
 	foreach ( pg_violen_producten() as $p ) { $kop[] = $p[0]; }
 	array_push( $kop, 'Totaal', 'Verkocht door', 'Opmerking' );
 	fputcsv( $f, $kop, ';' );
 	foreach ( get_posts( array( 'post_type' => 'pg_bestelling', 'numberposts' => -1, 'post_status' => 'private', 'orderby' => 'date', 'order' => 'ASC' ) ) as $b ) {
 		$r = pg_violen_regels( $b->ID );
-		$rij = array( $r['kenmerk'], $r['betaald'], get_the_date( 'd-m-Y H:i', $b ), $r['naam'], $r['telefoon'], $r['email'], $r['wijze'], $r['adres'], $r['betalen'] );
+		$rij = array( $r['kenmerk'], $r['betaald'], get_the_date( 'd-m-Y H:i', $b ), $r['naam'], $r['email'], $r['wijze'], $r['adres'], $r['betalen'] );
 		foreach ( array_keys( pg_violen_producten() ) as $k ) { $rij[] = (int) get_post_meta( $b->ID, 'aantal_' . $k, true ); }
 		array_push( $rij, $r['totaal'], $r['lid'], $r['opmerking'] );
 		fputcsv( $f, $rij, ';' );
 	}
 	exit;
+} );
+
+/* Bestelling naar de Google Sheet sturen */
+function pg_violen_naar_sheet( $id ) {
+	$url = pg_violen_veld( 'sheet' );
+	if ( ! $url || 'pg_bestelling' !== get_post_type( $id ) ) { return false; }
+	$m = function ( $k ) use ( $id ) { return (string) get_post_meta( $id, $k, true ); };
+	$korte = array( 'vooraf' => 'Vooraf overmaken', 'pin' => 'Bij afhalen (contant of pin)', 'contant' => 'Contant bij bezorgen', 'ideal' => 'iDEAL' );
+	$straat = $m( 'straat' ); $huisnr = $m( 'huisnr' );
+	if ( 'bezorgen' === $m( 'wijze' ) && ! $straat && $m( 'adres' ) && preg_match( '/^(.*?)\s+(\d+\S*)$/', $m( 'adres' ), $d ) ) { $straat = $d[1]; $huisnr = $d[2]; }
+	$data = array(
+		'code' => pg_violen_veld( 'sheetcode' ), 'nr' => (int) $id, 'datum' => get_the_date( 'Y-m-d H:i', $id ), 'bron' => 'Website',
+		'naam' => $m( 'naam' ), 'email' => $m( 'email' ), 'wijze' => 'bezorgen' === $m( 'wijze' ) ? 'Bezorgen' : 'Afhalen', 'straat' => $straat, 'huisnr' => $huisnr,
+		'tray' => (int) $m( 'aantal_tray' ), 'paars' => (int) $m( 'aantal_paars' ), 'gemengd' => (int) $m( 'aantal_gemengd' ),
+		'betalen' => isset( $korte[ $m( 'betaalcode' ) ] ) ? $korte[ $m( 'betaalcode' ) ] : $m( 'betalen' ),
+		'lid' => $m( 'lid' ), 'speltak' => $m( 'lid_speltak' ), 'opmerking' => $m( 'opmerking' ),
+	);
+	$r = wp_remote_post( $url, array( 'body' => wp_json_encode( $data ), 'headers' => array( 'Content-Type' => 'application/json' ), 'timeout' => 15, 'redirection' => 0 ) );
+	$ok = ! is_wp_error( $r ) && in_array( (int) wp_remote_retrieve_response_code( $r ), array( 200, 302 ), true );
+	update_post_meta( $id, 'in_sheet', $ok ? wp_date( 'Y-m-d H:i' ) : '' );
+	return $ok;
+}
+add_action( 'admin_post_pg_violen_sheet', function () {
+	if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'pg_violen_sheet' ) ) { wp_die( 'Geen toegang' ); }
+	$ok = 0; $mis = 0;
+	foreach ( get_posts( array( 'post_type' => 'pg_bestelling', 'numberposts' => -1, 'post_status' => 'private', 'orderby' => 'date', 'order' => 'ASC', 'fields' => 'ids' ) ) as $id ) { pg_violen_naar_sheet( $id ) ? $ok++ : $mis++; }
+	wp_safe_redirect( add_query_arg( array( 'post_type' => 'pg_bestelling', 'pg_sheet' => $ok . '-' . $mis ), admin_url( 'edit.php' ) ) ); exit;
 } );
 
 /* Een bestelling ontvangen */
@@ -377,19 +409,20 @@ add_action( 'template_redirect', function () {
 		$b = pg_violen_bedrag( $p[2] ); if ( null === $b ) { $prijsbekend = false; } else { $totaal += $a * $b; }
 	}
 	$wijze = 'bezorgen' === $v( 'wijze' ) ? 'bezorgen' : 'afhalen';
-	$naam = $v( 'naam' ); $tel = $v( 'telefoon' ); $mail = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ); $adres = trim( $v( 'straat' ) . ' ' . $v( 'huisnr' ) );
-	if ( ! $naam || ! $iets || ( ! $tel && ! $mail ) || ( 'bezorgen' === $wijze && ( ! $v( 'straat' ) || ! $v( 'huisnr' ) ) ) ) { wp_safe_redirect( add_query_arg( 'fout', '1', $terug ) . '#bestellen' ); exit; }
+	$naam = $v( 'naam' ); $tel = ''; $mail = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) ); $adres = trim( $v( 'straat' ) . ' ' . $v( 'huisnr' ) );
+	if ( ! $naam || ! $iets || ! is_email( $mail ) || ( 'bezorgen' === $wijze && ( ! $v( 'straat' ) || ! $v( 'huisnr' ) ) ) ) { wp_safe_redirect( add_query_arg( 'fout', '1', $terug ) . '#bestellen' ); exit; }
 	$bw = pg_violen_betaalwijzen(); $bt = $v( 'betalen' );
 	if ( ! isset( $bw[ $bt ] ) || ( $bw[ $bt ][2] && $bw[ $bt ][2] !== $wijze ) ) { $bt = 'bezorgen' === $wijze ? 'contant' : 'pin'; }
 	$sp = $v( 'lid_speltak' ); if ( ! in_array( $sp, pg_violen_speltakken(), true ) ) { $sp = ''; }
 	$id = wp_insert_post( array( 'post_type' => 'pg_bestelling', 'post_status' => 'private', 'post_title' => $naam ) );
 	if ( ! $id || is_wp_error( $id ) ) { wp_safe_redirect( add_query_arg( 'fout', '2', $terug ) . '#bestellen' ); exit; }
 	$tot = $prijsbekend ? pg_violen_euro( $totaal ) : 'Prijs volgt';
-	$meta = array( 'naam' => $naam, 'telefoon' => $tel, 'email' => $mail, 'adres' => $adres, 'wijze' => $wijze, 'betalen' => $bw[ $bt ][0], 'betaalcode' => $bt, 'totaal' => $tot, 'lid' => $v( 'lid' ), 'lid_speltak' => $sp, 'opmerking' => sanitize_textarea_field( wp_unslash( $_POST['opmerking'] ?? '' ) ) );
+	$meta = array( 'naam' => $naam, 'email' => $mail, 'adres' => $adres, 'straat' => 'bezorgen' === $wijze ? $v( 'straat' ) : '', 'huisnr' => 'bezorgen' === $wijze ? $v( 'huisnr' ) : '', 'wijze' => $wijze, 'betalen' => $bw[ $bt ][0], 'betaalcode' => $bt, 'totaal' => $tot, 'lid' => $v( 'lid' ), 'lid_speltak' => $sp, 'opmerking' => sanitize_textarea_field( wp_unslash( $_POST['opmerking'] ?? '' ) ) );
 	foreach ( $aantal as $k => $a ) { $meta[ 'aantal_' . $k ] = $a; }
 	foreach ( $meta as $k => $w ) { update_post_meta( $id, $k, $w ); }
 	$r = pg_violen_regels( $id );
-	$tekst = "Nieuwe violenbestelling ({$r['kenmerk']})\n\nNaam: {$r['naam']}\nTelefoon: {$r['telefoon']}\nE-mail: {$r['email']}\n{$r['wijze']}" . ( 'bezorgen' === $wijze ? ": {$r['adres']}" : '' ) . "\nBetalen: {$r['betalen']}\n\nBestelling: {$r['producten']}\nTotaal: {$r['totaal']}\n" . ( $r['lid'] ? "Verkocht door: {$r['lid']}\n" : '' ) . ( $r['opmerking'] ? "\nOpmerking: {$r['opmerking']}\n" : '' );
+	$tekst = "Nieuwe violenbestelling ({$r['kenmerk']})\n\nNaam: {$r['naam']}\nE-mail: {$r['email']}\n{$r['wijze']}" . ( 'bezorgen' === $wijze ? ": {$r['adres']}" : '' ) . "\nBetalen: {$r['betalen']}\n\nBestelling: {$r['producten']}\nTotaal: {$r['totaal']}\n" . ( $r['lid'] ? "Verkocht door: {$r['lid']}\n" : '' ) . ( $r['opmerking'] ? "\nOpmerking: {$r['opmerking']}\n" : '' );
+	pg_violen_naar_sheet( $id );
 	wp_mail( pg_violen_mail(), 'Violenbestelling van ' . $naam, $tekst . "\nAlle bestellingen: " . admin_url( 'edit.php?post_type=pg_bestelling' ) );
 	if ( $mail ) {
 		$wanneer = 'bezorgen' === $wijze ? pg_violen_veld( 'bezorgen' ) : pg_violen_veld( 'afhalen' );
@@ -470,7 +503,7 @@ add_shortcode( 'pg_violen', function () {
         <p><small>Zet echt <strong><?php echo esc_html( $r['kenmerk'] ); ?></strong> in de omschrijving. Zo weten wij dat jij betaald hebt.</small></p>
       </div>
 <?php endif; ?>
-      <p>Heb je je e-mailadres ingevuld? Dan krijg je ook een mail met wat je hebt besteld.</p>
+      <p>Je krijgt ook een mail met wat je hebt besteld. Zie je hem niet? Kijk dan even bij je ongewenste mail.</p>
       <p><a href="<?php echo esc_url( remove_query_arg( 'besteld' ) ); ?>#bestellen">Nog een bestelling doen</a></p>
     </div>
 <?php else : ?>
@@ -479,13 +512,13 @@ add_shortcode( 'pg_violen', function () {
       <p>Kies wat je wilt, vul je gegevens in en klaar. <?php $bwz = pg_violen_betaalwijzen(); echo isset( $bwz['ideal'] ) ? 'Je kunt direct met iDEAL betalen, of bij het afhalen of bezorgen.' : ( isset( $bwz['vooraf'] ) ? 'Je kunt vooraf overmaken, of betalen bij het afhalen of bezorgen.' : 'Je betaalt pas bij het afhalen of bezorgen.' ); ?></p>
     </div>
 <?php if ( ! empty( $_GET['fout'] ) ) : ?>
-    <p class="violen-fout" role="alert">Er ging iets mis. Vul je naam in, je telefoonnummer of e-mailadres, en bij bezorgen je straatnaam en huisnummer. Kies ook minstens één product.</p>
+    <p class="violen-fout" role="alert">Er ging iets mis. Vul je naam en e-mailadres in, en bij bezorgen je straatnaam en huisnummer. Kies ook minstens één product.</p>
 <?php endif; ?>
     <form class="vb-form" id="vb-form" method="post" action="<?php echo esc_url( remove_query_arg( array( 'besteld', 'fout' ) ) ); ?>#bestellen">
       <input type="hidden" name="pg_violen_bestel" value="1"><input type="hidden" name="pg_t" value="<?php echo time(); ?>">
       <p class="vf-weg" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="vb-stappen">
-        <fieldset class="vb-stap"><legend><span class="vb-nr">1</span>Kies je violen</legend>
+        <fieldset class="vb-stap"><legend><span class="vb-nr">1</span>Kies je violen <b class="vb-ster" aria-hidden="true">*</b></legend>
           <div class="vb-producten">
 <?php foreach ( $prod as $k => $p ) : $b = pg_violen_bedrag( $p[2] ); $img = wp_get_attachment_image_url( $p[3], 'medium' ); ?>
             <div class="vb-product" data-naam="<?php echo esc_attr( $p[0] ); ?>">
@@ -508,16 +541,15 @@ add_shortcode( 'pg_violen', function () {
           </div>
           <div class="vb-velden vb-adres">
             <p class="vb-breed vb-hint">Waar mogen we de violen bezorgen?</p>
-            <label>Straatnaam <input type="text" name="straat" autocomplete="address-line1" placeholder="Bijvoorbeeld: Lange Boonestraat"></label>
-            <label>Huisnummer <input type="text" name="huisnr" autocomplete="address-line2" placeholder="12a"></label>
+            <label>Straatnaam <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="straat" autocomplete="address-line1" placeholder="Bijvoorbeeld: Lange Boonestraat"></label>
+            <label>Huisnummer <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="huisnr" autocomplete="address-line2" placeholder="12a"></label>
           </div>
         </fieldset>
         <fieldset class="vb-stap"><legend><span class="vb-nr">3</span>Je gegevens</legend>
           <div class="vb-velden">
-            <label class="vb-breed">Naam <input type="text" name="naam" required autocomplete="name"></label>
-            <label>Telefoonnummer <input type="tel" name="telefoon" autocomplete="tel"></label>
-            <label>E-mailadres <input type="email" name="email" autocomplete="email"></label>
-            <p class="vb-breed vb-hint">Vul je telefoonnummer of e-mailadres in, dan kunnen we je bereiken. Met je e-mailadres krijg je ook een bevestiging.</p>
+            <label>Naam <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="naam" required autocomplete="name"></label>
+            <label>E-mailadres <b class="vb-ster" aria-hidden="true">*</b><input type="email" name="email" required autocomplete="email"></label>
+            <p class="vb-breed vb-hint">Je krijgt een mail met je bestelling. Zo kunnen we je ook bereiken als er iets is. Velden met een <b class="vb-ster">*</b> moet je invullen.</p>
             <label class="vb-breed">Opmerking <em class="vb-mag">(mag je leeg laten)</em> <textarea name="opmerking" rows="2" placeholder="Bijvoorbeeld: zet ze achter het hek"></textarea></label>
           </div>
         </fieldset>
@@ -563,7 +595,7 @@ add_shortcode( 'pg_violen', function () {
       f.classList.toggle('heeft-iets',n>0);}
     f.addEventListener('input',bij);f.addEventListener('change',bij);bij();
     f.addEventListener('submit',function(e){var n=0;f.querySelectorAll('.vb-product input').forEach(function(i){n+=+i.value||0;});var m='';
-      if(!n)m='Kies eerst hoeveel violen je wilt.';else if(!f.naam.value.trim())m='Vul je naam in.';else if(!f.telefoon.value.trim()&&!f.email.value.trim())m='Vul je telefoonnummer of e-mailadres in, dan kunnen we je bereiken.';else if(f.classList.contains('bezorgen')&&(!f.straat.value.trim()||!f.huisnr.value.trim()))m='Vul je straatnaam en huisnummer in, dan weten we waar we de violen moeten bezorgen.';
+      if(!n)m='Kies eerst hoeveel violen je wilt.';else if(!f.naam.value.trim())m='Vul je naam in.';else if(!f.email.value.trim()||!f.email.checkValidity())m='Vul je e-mailadres in, dan krijg je een mail met je bestelling.';else if(f.classList.contains('bezorgen')&&(!f.straat.value.trim()||!f.huisnr.value.trim()))m='Vul je straatnaam en huisnummer in, dan weten we waar we de violen moeten bezorgen.';
       if(m){e.preventDefault();var p=f.querySelector('.vb-melding')||document.createElement('p');p.className='vb-melding violen-fout';p.setAttribute('role','alert');p.textContent=m;f.querySelector('.vb-mand').insertBefore(p,f.querySelector('.vb-verstuur'));}});})();
     </script>
 <?php endif; ?>
