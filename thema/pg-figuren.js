@@ -125,7 +125,7 @@
   }
 
   /* Vaste plekken (door Timo zelf neergezet met ?plaats op de pagina). a = blok (kop of sN), cx = afstand van het midden, y = van boven, h = hoogte */
-  var VAST={welpenjongens:{"jf-chikai":{"a":"s0","cx":424,"y":-203,"h":172,"z":3},"jf-chil":{"a":"s0","cx":292,"y":85,"h":172,"d":13,"sp":1},"jf-baloe":{"a":"s2","cx":353,"y":130,"h":172},"jf-tabaqui":{"a":"s4","cx":257,"y":218,"h":172},"jf-hathi":{"a":"s6","cx":145,"y":207,"h":228,"z":2}},welpenmeiden:{"jf-bagheera":{"a":"s0","cx":329,"y":-172,"h":164,"z":3,"d":19},"jf-sherekhan":{"a":"s1","cx":226,"y":-40,"h":163,"sp":1},"jf-malchi":{"a":"s2","cx":-51,"y":166,"h":155,"sp":1,"bij":".diashow","bx":-56,"by":-125,"staart":26},"jf-raksha":{"a":"s4","cx":225,"y":215,"h":172},"jf-leela":{"a":"s5","cx":-81,"y":277,"h":170,"z":-1}}};
+  var VAST={welpenjongens:{"jf-chikai":{"a":"s0","cx":424,"y":-203,"h":172,"z":3},"jf-chil":{"a":"s0","cx":292,"y":85,"h":172,"d":13,"sp":1},"jf-baloe":{"a":"s2","cx":353,"y":130,"h":172},"jf-tabaqui":{"a":"s4","cx":257,"y":218,"h":172},"jf-hathi":{"a":"s6","cx":145,"y":207,"h":228,"z":2}},welpenmeiden:{"jf-bagheera":{"a":"s0","cx":329,"y":-172,"h":164,"z":3,"d":19,"bij":".paginakop .embleem","ybij":".paginakop","bx":-264,"by":-86},"jf-sherekhan":{"a":"s1","cx":226,"y":-40,"h":163,"sp":1},"jf-malchi":{"a":"s2","cx":-51,"y":166,"h":155,"sp":1,"bij":".watdoen .diashow","bx":-56,"by":-125,"staart":26},"jf-raksha":{"a":"s4","cx":225,"y":215,"h":172},"jf-leela":{"a":"s5","cx":-81,"y":277,"h":170,"z":-1}}};
   var PLAATS=/[?&]plaats\b/.test(location.search);
   function ankers(p){ var l=[]; [].forEach.call(p.querySelectorAll('.tekst > section'),function(s,i){l.push({id:'s'+i,el:s});}); return l.filter(function(a){return a.el;}); }
   function anker(p,a){ var l=ankers(p); for(var i=0;i<l.length;i++) if(l[i].id===a) return l[i].el; return null; }
@@ -135,10 +135,12 @@
     var box=document.createElement('div'); box.className='fg-vast'; box.dataset.naam=naam; box.dataset.a=v.a;
     box.style.width=w+'px'; box.style.height=h+'px'; box.style.top=v.y+'px'; if(!v.bij) box.dataset.cx=v.cx;
     box.dataset.z=v.z||1; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
-    if(v.bij){ var bij=an.querySelector(v.bij); if(bij){ bij.style.position='relative'; bij.style.zIndex=(LAAG[box.dataset.z]||2)+1;
-      box.appendChild(el); var voor=box.cloneNode(true); voor.classList.add('fg-voorkant'); voor.style.zIndex=(LAAG[box.dataset.z]||2)+2; var m='linear-gradient(to bottom,transparent '+(v.staart||0)+'%,#000 '+(v.staart||0)+'%)'; voor.style.webkitMaskImage=m; voor.style.maskImage=m; voor.style.pointerEvents='none';
-      var zet=function(){ var l=bij.offsetLeft+v.bx, t=bij.offsetTop+bij.offsetHeight+v.by; [box,voor].forEach(function(x){x.style.left=l+'px'; x.style.top=t+'px';}); };
-      an.appendChild(box); an.appendChild(voor); zet(); window.addEventListener('resize',zet); zichtbaar(box); zichtbaar(voor); return true; } }
+    if(v.bij){ var bij=p.querySelector(v.bij), ybij=v.ybij?p.querySelector(v.ybij):bij; if(bij&&ybij){
+      box.appendChild(el); var lagen=[box];
+      if(v.staart){ bij.style.position='relative'; bij.style.zIndex=(LAAG[box.dataset.z]||2)+1;
+        var voor=box.cloneNode(true); voor.classList.add('fg-voorkant'); voor.style.zIndex=(LAAG[box.dataset.z]||2)+2; var m='linear-gradient(to bottom,transparent '+v.staart+'%,#000 '+v.staart+'%)'; voor.style.webkitMaskImage=m; voor.style.maskImage=m; voor.style.pointerEvents='none'; lagen.push(voor); }
+      var zet=function(){ var ar=an.getBoundingClientRect(), br=bij.getBoundingClientRect(), yr=ybij.getBoundingClientRect(); var l=br.left-ar.left+v.bx, t=yr.bottom-ar.top+v.by; lagen.forEach(function(x){x.style.left=l+'px'; x.style.top=t+'px';}); };
+      lagen.forEach(function(x){an.appendChild(x);}); zet(); window.addEventListener('resize',zet); lagen.forEach(zichtbaar); return true; } }
     box.appendChild(el); an.appendChild(box); stijl(box); if(box.dataset.cx) zetX(box); zichtbaar(box); return true;
   }
   var LAAG={'-1':-1,'1':2,'2':6,'3':45};
@@ -151,8 +153,11 @@
     b.style.left=l+'px';
     var z=document.querySelector('[data-pagina]:not([hidden]) .zijkant')||document.querySelector('.zijkant');
     var tk=document.querySelector('[data-pagina]:not([hidden]) .tekst');
-    if(z&&an&&tk){ var zr=z.getBoundingClientRect(), ar=an.getBoundingClientRect(), bot=ar.top+b.offsetTop+b.offsetHeight;
-      var zl=zr.left-ar.left; if(bot>tk.getBoundingClientRect().top+20 && l+w>zl-6) b.style.left=Math.max(-40,zl-6-w)+'px'; }
+    var ar=an&&an.getBoundingClientRect();
+    if(z&&ar&&tk){ var zr=z.getBoundingClientRect(), tr=tk.getBoundingClientRect(), bot=ar.top+b.offsetTop+b.offsetHeight;
+      var zl=zr.left-ar.left; if(zr.left>tr.right-10 && bot>tr.top+20 && l+w>zl-6) l=Math.max(-40,zl-6-w); }
+    if(ar){ var maxl=document.documentElement.clientWidth-ar.left-w-6; if(l>maxl) l=maxl; }
+    b.style.left=l+'px';
   }
   window.addEventListener('resize',function(){ [].forEach.call(document.querySelectorAll('.fg-vast[data-cx]'),zetX); });
   function stijl(b){ var z=b.dataset.z||1; b.style.zIndex=LAAG[z]||2; if(b.parentNode&&b.parentNode.classList) b.parentNode.classList.toggle('fg-iso',!!b.parentNode.querySelector('.fg-vast[data-z="-1"]')); var d=+b.dataset.d||0, sp=b.dataset.sp==='1'; b.style.transform=(d||sp)?'rotate('+d+'deg) scaleX('+(sp?-1:1)+')':''; }
