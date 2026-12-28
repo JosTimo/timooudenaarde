@@ -127,7 +127,7 @@
   /* Vaste plekken (door Timo zelf neergezet met ?plaats op de pagina). a = blok (kop of sN), cx = afstand van het midden, y = van boven, h = hoogte */
   var VAST={};
   var PLAATS=/[?&]plaats\b/.test(location.search);
-  function ankers(p){ var l=[{id:'kop',el:p.querySelector('.paginakop')}]; [].forEach.call(p.querySelectorAll('.tekst > section'),function(s,i){l.push({id:'s'+i,el:s});}); return l.filter(function(a){return a.el;}); }
+  function ankers(p){ var l=[]; [].forEach.call(p.querySelectorAll('.tekst > section'),function(s,i){l.push({id:'s'+i,el:s});}); return l.filter(function(a){return a.el;}); }
   function anker(p,a){ var l=ankers(p); for(var i=0;i<l.length;i++) if(l[i].id===a) return l[i].el; return null; }
   function zetVast(p,naam,v){
     var an=anker(p,v.a); if(!an) return false;
