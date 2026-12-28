@@ -125,7 +125,7 @@
   }
 
   /* Vaste plekken (door Timo zelf neergezet met ?plaats op de pagina). a = blok (kop of sN), cx = afstand van het midden, y = van boven, h = hoogte */
-  var VAST={welpenjongens:{"jf-chikai":{"a":"s0","cx":424,"y":-203,"h":172,"z":3},"jf-chil":{"a":"s0","cx":292,"y":85,"h":172,"d":13,"sp":1},"jf-baloe":{"a":"s2","cx":353,"y":130,"h":172},"jf-tabaqui":{"a":"s4","cx":257,"y":218,"h":172},"jf-hathi":{"a":"s6","cx":145,"y":207,"h":228,"z":2}},welpenmeiden:{"jf-bagheera":{"a":"s0","cx":329,"y":-172,"h":164,"z":3,"d":19},"jf-sherekhan":{"a":"s1","cx":226,"y":-40,"h":163,"sp":1},"jf-malchi":{"a":"s2","cx":-51,"y":166,"h":155,"sp":1,"onder":".diashow"},"jf-raksha":{"a":"s4","cx":225,"y":215,"h":172},"jf-leela":{"a":"s5","cx":-81,"y":277,"h":170,"z":-1}}};
+  var VAST={welpenjongens:{"jf-chikai":{"a":"s0","cx":424,"y":-203,"h":172,"z":3},"jf-chil":{"a":"s0","cx":292,"y":85,"h":172,"d":13,"sp":1},"jf-baloe":{"a":"s2","cx":353,"y":130,"h":172},"jf-tabaqui":{"a":"s4","cx":257,"y":218,"h":172},"jf-hathi":{"a":"s6","cx":145,"y":207,"h":228,"z":2}},welpenmeiden:{"jf-bagheera":{"a":"s0","cx":329,"y":-172,"h":164,"z":3,"d":19},"jf-sherekhan":{"a":"s1","cx":226,"y":-40,"h":163,"sp":1},"jf-malchi":{"a":"s2","cx":-51,"y":166,"h":155,"sp":1,"bij":".diashow","bx":-59,"by":-51,"staart":26},"jf-raksha":{"a":"s4","cx":225,"y":215,"h":172},"jf-leela":{"a":"s5","cx":-81,"y":277,"h":170,"z":-1}}};
   var PLAATS=/[?&]plaats\b/.test(location.search);
   function ankers(p){ var l=[]; [].forEach.call(p.querySelectorAll('.tekst > section'),function(s,i){l.push({id:'s'+i,el:s});}); return l.filter(function(a){return a.el;}); }
   function anker(p,a){ var l=ankers(p); for(var i=0;i<l.length;i++) if(l[i].id===a) return l[i].el; return null; }
@@ -135,7 +135,10 @@
     var box=document.createElement('div'); box.className='fg-vast'; box.dataset.naam=naam; box.dataset.a=v.a;
     box.style.width=w+'px'; box.style.height=h+'px'; box.style.left='calc(50% + '+v.cx+'px)'; box.style.top=v.y+'px';
     box.dataset.z=v.z||1; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
-    if(v.onder){ box.dataset.onder=v.onder; var on=an.querySelector(v.onder); if(on){ on.style.position='relative'; on.style.zIndex=(LAAG[box.dataset.z]||2)+1; } }
+    if(v.bij){ var bij=an.querySelector(v.bij); if(bij){ bij.style.position='relative'; bij.style.zIndex=(LAAG[box.dataset.z]||2)+1;
+      var voor=box.cloneNode(true); voor.classList.add('fg-voorkant'); voor.style.zIndex=(LAAG[box.dataset.z]||2)+2; var m='linear-gradient(to bottom,transparent '+(v.staart||0)+'%,#000 '+(v.staart||0)+'%)'; voor.style.webkitMaskImage=m; voor.style.maskImage=m; voor.style.pointerEvents='none';
+      var zet=function(){ var l=bij.offsetLeft+v.bx, t=bij.offsetTop+bij.offsetHeight+v.by; [box,voor].forEach(function(x){x.style.left=l+'px'; x.style.top=t+'px';}); };
+      an.appendChild(box); an.appendChild(voor); zet(); window.addEventListener('resize',zet); zichtbaar(box); zichtbaar(voor); return true; } }
     box.appendChild(el); an.appendChild(box); stijl(box); zichtbaar(box); return true;
   }
   var LAAG={'-1':-1,'1':2,'2':6,'3':45};
@@ -172,6 +175,7 @@
   /* Plaatsmodus: figuren slepen en groter/kleiner maken, daarna de plekken kopieren */
   function plaatsModus(p,id){
     if(window.innerWidth<960) return;
+    [].forEach.call(p.querySelectorAll('.fg-voorkant'),function(e){e.remove();});
     var boxen=[].slice.call(p.querySelectorAll('.fg-plek,.fg-kop,.fg-zij,.fg-lied,.fg-pp,.fg-vast'));
     boxen.forEach(function(b){ var f=b.querySelector('.fg'); if(!f) return; var n=(f.className.match(/fg-((?:jf|kar)-[a-z]+|[a-z]+-[a-z]+)/)||[])[1]; if(!b.dataset.naam) b.dataset.naam=n; herankeer(p,b); });
     [].forEach.call(p.querySelectorAll('.fg-parade'),function(e){ if(!e.querySelector('.fg-pp')) e.remove(); });
