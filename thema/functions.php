@@ -312,6 +312,8 @@ add_action( 'manage_posts_extra_tablenav', function ( $waar ) {
 	if ( 'top' !== $waar || 'pg_bestelling' !== get_current_screen()->post_type ) { return; }
 	echo '<div class="alignleft actions">';
 	if ( pg_violen_veld( 'sheet' ) ) { echo '<a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=pg_violen_sheet' ), 'pg_violen_sheet' ) ) . '">Alles opnieuw naar de Google Sheet sturen</a>'; }
+	echo ' <a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=pg_violen_testmail' ), 'pg_violen_testmail' ) ) . '">Stuur testmails naar mij</a>';
+	if ( isset( $_GET['pg_test'] ) ) { echo ' <strong style="line-height:30px">' . (int) $_GET['pg_test'] . ' testmails gestuurd naar ' . esc_html( wp_get_current_user()->user_email ) . '.</strong>'; }
 	if ( isset( $_GET['pg_sheet'] ) ) { $d = explode( '-', sanitize_text_field( wp_unslash( $_GET['pg_sheet'] ) ) ); echo ' <strong style="line-height:30px">' . (int) $d[0] . ' bestellingen naar de Sheet gestuurd' . ( ! empty( $d[1] ) ? ', ' . (int) $d[1] . ' mislukt' : '' ) . '.</strong>'; }
 	echo '</div>';
 } );
@@ -351,7 +353,7 @@ add_action( 'customize_save_after', function () {
 /* Weggegooid op de site: ook uit de Sheet. Teruggezet uit de prullenbak: weer erin. */
 function pg_violen_weg_uit_sheet( $id ) {
 	$url = pg_violen_veld( 'sheet' );
-	if ( ! $url || 'pg_bestelling' !== get_post_type( $id ) ) { return; }
+	if ( ! $url || 'pg_bestelling' !== get_post_type( $id ) || ! empty( $GLOBALS['pg_violen_test'] ) ) { return; }
 	wp_remote_post( $url, array( 'body' => wp_json_encode( array( 'code' => pg_violen_veld( 'sheetcode' ), 'actie' => 'weg', 'nr' => (int) $id ) ), 'headers' => array( 'Content-Type' => 'application/json' ), 'timeout' => 15, 'redirection' => 0 ) );
 }
 add_action( 'wp_trash_post', 'pg_violen_weg_uit_sheet' );
@@ -363,6 +365,31 @@ add_action( 'admin_post_pg_violen_sheet', function () {
 	$ok = 0; $mis = 0;
 	foreach ( get_posts( array( 'post_type' => 'pg_bestelling', 'numberposts' => -1, 'post_status' => 'private', 'orderby' => 'date', 'order' => 'ASC', 'fields' => 'ids' ) ) as $id ) { pg_violen_naar_sheet( $id ) ? $ok++ : $mis++; }
 	wp_safe_redirect( add_query_arg( array( 'post_type' => 'pg_bestelling', 'pg_sheet' => $ok . '-' . $mis ), admin_url( 'edit.php' ) ) ); exit;
+} );
+
+/* Testmails: alleen de mail aan de klant, niet in de Sheet en niet in de lijst */
+add_action( 'admin_post_pg_violen_testmail', function () {
+	if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'pg_violen_testmail' ) ) { wp_die( 'Geen toegang' ); }
+	$GLOBALS['pg_violen_test'] = true; $aan = wp_get_current_user()->user_email; $n = 0;
+	$p = pg_violen_producten(); $b = function ( $k ) use ( $p ) { $x = pg_violen_bedrag( $p[ $k ][2] ); return null === $x ? 0 : $x; };
+	$soorten = array(
+		array( 'afhalen', 'vooraf', array( 'tray' => 1, 'paars' => 1 ) ),
+		array( 'bezorgen', 'vooraf', array( 'tray' => 2, 'gemengd' => 1 ) ),
+		array( 'afhalen', 'pin', array( 'tray' => 1 ) ),
+		array( 'bezorgen', 'contant', array( 'paars' => 2 ) ),
+	);
+	$bw = pg_violen_betaalwijzen();
+	foreach ( $soorten as $s ) {
+		$id = wp_insert_post( array( 'post_type' => 'pg_bestelling', 'post_status' => 'draft', 'post_title' => 'Testmail' ) );
+		if ( ! $id || is_wp_error( $id ) ) { continue; }
+		$tot = 0; foreach ( $s[2] as $k => $a ) { $tot += $a * $b( $k ); update_post_meta( $id, 'aantal_' . $k, $a ); }
+		$meta = array( 'naam' => 'Test', 'email' => $aan, 'wijze' => $s[0], 'straat' => 'bezorgen' === $s[0] ? 'Voorbeeldstraat' : '', 'huisnr' => 'bezorgen' === $s[0] ? '1' : '', 'adres' => 'bezorgen' === $s[0] ? 'Voorbeeldstraat 1' : '', 'betaalcode' => $s[1], 'betalen' => isset( $bw[ $s[1] ] ) ? $bw[ $s[1] ][0] : $s[1], 'totaal' => pg_violen_euro( $tot ), 'lid' => '', 'opmerking' => '' );
+		foreach ( $meta as $k => $w ) { update_post_meta( $id, $k, $w ); }
+		$km = pg_violen_klantmail( $id );
+		if ( wp_mail( $aan, '[TEST ' . $s[0] . ' + ' . $s[1] . '] ' . $km['onderwerp'], $km['html'], array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . pg_violen_toonmail() ) ) ) { $n++; }
+		wp_delete_post( $id, true );
+	}
+	wp_safe_redirect( add_query_arg( array( 'post_type' => 'pg_bestelling', 'pg_test' => $n ), admin_url( 'edit.php' ) ) ); exit;
 } );
 
 /* Een bestelling ontvangen */
