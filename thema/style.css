@@ -1323,3 +1323,5 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 .violen-beheer{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--nacht);color:#fff;font-size:.95rem;padding:10px 0;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
 .violen-beheer a{color:#ffd76a;margin:0 2px}
 .violen-beheer a[aria-current]{color:#fff;font-weight:800;text-decoration-thickness:3px}
+.hoofdnav>ul>li>a,.sub-knop{white-space:nowrap}
+@media (min-width:961px) and (max-width:1279px){.nav-violen .nv-extra{display:none}}

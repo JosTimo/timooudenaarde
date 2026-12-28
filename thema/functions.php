@@ -305,10 +305,12 @@ add_action( 'admin_post_pg_violen_csv', function () {
 	exit;
 } );
 
+add_filter( 'display_post_states', function ( $st, $post ) { return 'pg_bestelling' === $post->post_type ? array() : $st; }, 10, 2 );
+
 /* Een bestelling ontvangen */
 add_action( 'template_redirect', function () {
 	if ( 'POST' !== $_SERVER['REQUEST_METHOD'] || empty( $_POST['pg_violen_bestel'] ) ) { return; }
-	$terug = remove_query_arg( array( 'besteld', 'fout' ), wp_get_referer() ? wp_get_referer() : home_url( '/violenactie/' ) );
+	$terug = remove_query_arg( array( 'besteld', 'fout' ), ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . wp_unslash( $_SERVER['REQUEST_URI'] ) );
 	if ( 'open' !== pg_violen_stand() && ! current_user_can( 'edit_pages' ) ) { wp_safe_redirect( $terug ); exit; }
 	if ( ! empty( $_POST['website'] ) || ( time() - (int) ( $_POST['pg_t'] ?? 0 ) ) < 4 ) { wp_safe_redirect( add_query_arg( 'besteld', '1', $terug ) . '#bestellen' ); exit; }
 	$v = function ( $k ) { return isset( $_POST[ $k ] ) ? sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) : ''; };
@@ -480,7 +482,7 @@ add_shortcode( 'pg_violen', function () {
 function pg_violen_menu( $html ) {
 	if ( ! pg_violen_zichtbaar() ) { return $html; }
 	$open = 'open' === pg_violen_stand();
-	$knop = '<li><a href="#/violenactie" class="nav-violen"><svg aria-hidden="true"><use href="#i-viool"/></svg>' . ( $open ? 'Violen bestellen' : 'Violenactie' ) . '</a></li>';
+	$knop = '<li><a href="#/violenactie" class="nav-violen"><svg aria-hidden="true"><use href="#i-viool"/></svg>' . ( $open ? 'Violen<span class="nv-extra"> bestellen</span>' : 'Violen<span class="nv-extra">actie</span>' ) . '</a></li>';
 	$html = preg_replace( '#<li><a href="\#/lid-worden" class="nav-lid">#', $knop . '$0', $html, 1 );
 	if ( is_front_page() ) {
 		$foto = pg_violen_foto( 1, 'medium_large' );
