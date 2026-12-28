@@ -1222,3 +1222,104 @@ html.pg-groot-open{overflow:hidden}
 .lk-dier.lk-foto img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
 .beweeg .fg-in:has(.fg-jf){opacity:1;transform:none;transition:none}
 .beweeg .fg.fg-jf:hover,.fg.fg-jf{transform:none;pointer-events:none}
+
+/* Leidingkaartjes: junglefiguren los in beeld, zonder cirkel */
+.lk:has(.lk-dier img)>.lk-foto{margin-left:max(6px,calc(50% - 82px))}
+.lk .lk-dier.lk-foto:has(img){display:block;border:0;border-radius:0;background:none;overflow:visible;width:84px;height:84px;margin:0;right:2px;bottom:60px;left:auto;top:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.lk .lk-dier.lk-foto:has(img) img{object-position:100% 100%}
+/* Leidingkaartjes: plek per junglefiguur, door Timo zelf neergezet (28-12) */
+.lk .lk-dier.lk-foto[data-fg]:has(img){z-index:1}
+.lk .lk-dier.lk-foto[data-fg]:has(img) img{width:auto;height:100%;object-fit:fill}
+.lk:has(.lk-dier img)>.lk-foto:not(.lk-dier){position:relative;z-index:0}
+.lk .lk-dier.lk-foto[data-fg="baloe"]:has(img){left:calc(max(6px,50% - 94px) + 100.3px);top:34px;right:auto;bottom:auto;width:60.7px;height:84px}
+.lk:has(.lk-dier[data-fg="baloe"] img)>.lk-foto:not(.lk-dier){translate:6px -1px}
+.lk .lk-dier.lk-foto[data-fg="hathi"]:has(img){left:calc(max(6px,50% - 94px) + 53px);top:20px;right:auto;bottom:auto;width:110px;height:96px}
+.lk .lk-dier.lk-foto[data-fg="hathi"]:has(img) img{clip-path:inset(0% 0% 0% 36%)}
+.lk:has(.lk-dier[data-fg="hathi"] img)>.lk-foto:not(.lk-dier){translate:-4px 0px;z-index:2}
+.lk .lk-dier.lk-foto[data-fg="chil"]:has(img){left:calc(max(6px,50% - 94px) + 12.3px);top:13px;right:auto;bottom:auto;width:70.7px;height:83px;transform:rotate(-25deg)}
+.lk:has(.lk-dier[data-fg="chil"] img)>.lk-foto:not(.lk-dier){translate:33px 1px;z-index:2}
+.lk .lk-dier.lk-foto[data-fg="tabaqui"]:has(img){left:calc(max(6px,50% - 94px) + 101.2px);top:32px;right:auto;bottom:auto;width:48.8px;height:84px}
+.lk:has(.lk-dier[data-fg="tabaqui"] img)>.lk-foto:not(.lk-dier){translate:4px -1px}
+.lk .lk-dier.lk-foto[data-fg="chikai"]:has(img){left:calc(max(6px,50% - 94px) + 23.5px);top:53px;right:auto;bottom:auto;width:68.5px;height:84px}
+.lk:has(.lk-dier[data-fg="chikai"] img)>.lk-foto:not(.lk-dier){translate:33px -1px}
+.lk:has(.lk-dier[data-fg="chikai"] img) h3{position:relative;z-index:3}
+.lk .lk-dier.lk-foto[data-fg="sherekhan"]:has(img){left:calc(max(6px,50% - 94px) + 2.2px);top:35px;right:auto;bottom:auto;width:83.8px;height:77px}
+.lk:has(.lk-dier[data-fg="sherekhan"] img)>.lk-foto:not(.lk-dier){translate:41px 0px;z-index:2}
+.lk .lk-dier.lk-foto[data-fg="bagheera"]:has(img){left:calc(max(6px,50% - 94px) + 40.7px);top:3px;right:auto;bottom:auto;width:83.3px;height:54px;transform:rotate(17deg)}
+.lk:has(.lk-dier[data-fg="bagheera"] img)>.lk-foto:not(.lk-dier){translate:25px 2px}
+.lk .lk-dier.lk-foto[data-fg="malchi"]:has(img){left:calc(max(6px,50% - 94px) + 68.4px);top:44px;right:auto;bottom:auto;width:83.6px;height:82px}
+.lk:has(.lk-dier[data-fg="malchi"] img)>.lk-foto:not(.lk-dier){translate:12px 0px;z-index:2}
+.lk:has(.lk-dier[data-fg="malchi"] img)::after{content:"";position:absolute;z-index:3;pointer-events:none;left:calc(max(6px,50% - 94px) + 68.4px);top:44px;width:83.6px;height:82px;background:url(/wp-content/uploads/2026/12/welpen-malchi.webp) 0 0/100% 100% no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 83.6 82' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-20 -20H103.6V102H-20Z M-44.4 22a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z'/%3E%3Cpath d='M-20 21L103.6 21V102H-20Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 83.6 82' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M-20 -20H103.6V102H-20Z M-44.4 22a48 48 0 1 0 96 0a48 48 0 1 0 -96 0Z'/%3E%3Cpath d='M-20 21L103.6 21V102H-20Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.lk .lk-dier.lk-foto[data-fg="raksha"]:has(img){left:calc(max(6px,50% - 94px) + 15.8px);top:35px;right:auto;bottom:auto;width:56.2px;height:84px}
+.lk:has(.lk-dier[data-fg="raksha"] img)>.lk-foto:not(.lk-dier){translate:37px 0px}
+.lk .lk-dier.lk-foto[data-fg="leela"]:has(img){left:calc(max(6px,50% - 94px) + 8.9px);top:35px;right:auto;bottom:auto;width:76.1px;height:84px}
+.lk:has(.lk-dier[data-fg="leela"] img)>.lk-foto:not(.lk-dier){translate:40px 2px;z-index:2}
+/* Vaste plekken voor de figuren (pg-figuren.js VAST) en de plaatsmodus (?plaats) */
+.fg-vast{position:absolute;z-index:2}
+@media (max-width:959px){.fg-vast{display:none!important}}
+.fg-vast.fg-kies{outline:2px dashed #f4b62a;outline-offset:3px}
+#fg-paneel{position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#17261f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;display:grid;gap:8px;font:15px/1.4 system-ui,sans-serif;width:260px}
+#fg-paneel button{font:600 14px system-ui,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #0f3b2c;background:#fff;color:#17261f;cursor:pointer}
+#fg-paneel button[data-k=kop]{background:#f4b62a;border-color:#f4b62a}
+#fg-paneel input{width:100%;accent-color:#0f3b2c}
+body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
+.fg-iso{isolation:isolate}
+
+/* Violenactie: menuknop, homepage-blok en pagina */
+:root{--viool:#4f2a86;--viool-l:#efe8f8}
+.hoofdnav>ul>li>a.nav-violen{background:var(--viool);color:#fff;margin-left:6px}
+.hoofdnav>ul>li>a.nav-violen:hover{background:#6a3fa8;color:#fff}
+.hoofdnav>ul>li>a.nav-violen svg{width:18px;height:18px;fill:#f5c6ea}
+.hoofdnav>ul>li:has(>a.nav-violen)+li>a.nav-lid{margin-left:4px}
+@media (max-width:960px){.hoofdnav>ul>li>a.nav-violen{margin:10px 0 0;justify-content:center}}
+.knop-viool{background:var(--viool);color:#fff}
+.knop-viool:hover{background:#6a3fa8;color:#fff}
+.violen-strook{background:var(--viool-l);padding:46px 0 40px}
+.violen-strook .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.violen-strook img,.violen-strook .vs-bloem{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 18px rgba(44,26,69,.18)}
+.violen-strook .vs-bloem{padding:18px;background:var(--viool);color:#fff;fill:none;stroke:currentColor;stroke-width:1.6}
+.violen-strook h2{margin:0 0 .2em;color:var(--viool);font-size:clamp(1.5rem,2.6vw,2rem)}
+.violen-strook p{margin:0;max-width:40em}
+.violen-strook .vs-label{font:800 .9rem/1 "Baloo 2",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--viool);opacity:.8;margin-bottom:6px}
+@media (max-width:760px){.violen-strook .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.violen-strook img,.violen-strook .vs-bloem{width:96px;height:96px}}
+.violen-kop{--k:var(--viool)}
+.volgt{font-style:italic;opacity:.75;font-weight:600}
+.violen-melding{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;background:var(--viool-l);border-radius:20px;padding:22px 24px;margin:0 0 28px}
+.violen-melding svg{width:64px;height:64px;fill:none;stroke:var(--viool);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.violen-melding h2{margin:0 0 .25em!important;font-size:1.5rem;color:var(--viool)}
+.violen-melding p{margin:0}
+.violen-aanbod{list-style:none;padding:0!important;display:grid;gap:12px;margin:16px 0 18px!important}
+.violen-aanbod li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--mist);border-left:6px solid var(--viool);border-radius:14px;padding:14px 18px;margin:0}
+.violen-aanbod li::marker{content:""}
+.violen-aanbod strong{font:700 1.15rem/1.2 "Baloo 2",sans-serif}
+.violen-aanbod span:not(.volgt){grid-column:1;color:var(--grijs);font-size:.98rem}
+.violen-aanbod .prijs{grid-column:2;grid-row:1/3;align-self:center;font:800 1.3rem/1 "Baloo 2",sans-serif;color:var(--viool)}
+.violen-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.violen-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+@media (max-width:620px){.violen-fotos{grid-template-columns:repeat(2,1fr)}}
+.violen-form{display:grid;gap:18px;margin-top:10px}
+.violen-form fieldset{border:0;margin:0;padding:20px 22px;background:var(--mist);border-radius:18px;display:grid;gap:12px}
+.violen-form legend{float:left;width:100%;font:700 1.25rem/1.2 "Baloo 2",sans-serif;margin:0 0 4px;padding:0}
+.violen-form label{display:grid;gap:5px;font-weight:600}
+.violen-form small{font-weight:400;color:var(--grijs)}
+.violen-form input[type=text],.violen-form input[type=tel],.violen-form input[type=email],.violen-form select,.violen-form textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid #c9d6ce;border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+.violen-form input:focus,.violen-form select:focus,.violen-form textarea:focus{outline:3px solid var(--goud);outline-offset:1px;border-color:var(--viool)}
+.vf-product{grid-template-columns:1fr 96px!important;align-items:center;background:#fff;border-radius:12px;padding:10px 12px}
+.vf-product span{display:grid;gap:2px}
+.vf-product input{font:700 1.2rem/1 "Baloo 2",sans-serif;text-align:center;padding:10px 6px;border:2px solid #c9d6ce;border-radius:12px;width:100%;box-sizing:border-box}
+.vf-totaal{margin:4px 0 0;font:800 1.25rem/1.2 "Baloo 2",sans-serif;color:var(--viool)}
+.vf-totaal:empty{display:none}
+.vf-keus{grid-template-columns:auto 1fr!important;column-gap:10px!important;align-items:start;background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer}
+.vf-keus input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--viool)}
+.vf-keus small{grid-column:2}
+.vf-adres,.vf-vooraf{display:none!important}
+.violen-form.bezorgen .vf-adres{display:grid!important}
+.violen-form:has(select option[value=vooraf]:checked) .vf-vooraf{display:block!important}
+.vf-weg{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.violen-form .knop{justify-self:start;font-size:1.2rem}
+.violen-bedankt{background:#e5f4e9;border-left:6px solid var(--teal);border-radius:16px;padding:20px 22px}
+.violen-bedankt h3{margin:0 0 .3em}
+.violen-fout{background:#fbe9e7;border-left:6px solid var(--tartan);border-radius:14px;padding:14px 18px;font-weight:600}
+.violen-beheer{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--nacht);color:#fff;font-size:.95rem;padding:10px 0;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.violen-beheer a{color:#ffd76a;margin:0 2px}
+.violen-beheer a[aria-current]{color:#fff;font-weight:800;text-decoration-thickness:3px}
