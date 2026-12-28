@@ -1274,7 +1274,7 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 @media (max-width:960px){.hoofdnav>ul>li>a.nav-violen{margin:10px 0 0;justify-content:center}}
 .knop-viool{background:var(--viool);color:#fff}
 .knop-viool:hover{background:#6a3fa8;color:#fff}
-.violen-strook{background:var(--viool-l);padding:46px 0 40px}
+.violen-strook{background:var(--viool-l);padding:118px 0 44px}
 .violen-strook .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
 .violen-strook img,.violen-strook .vs-bloem{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 18px rgba(44,26,69,.18)}
 .violen-strook .vs-bloem{padding:18px;background:var(--viool);color:#fff;fill:none;stroke:currentColor;stroke-width:1.6}
