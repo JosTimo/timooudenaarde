@@ -1451,3 +1451,6 @@ html.vb-open .vb-zijknop{display:none}
 @media (max-width:560px){.vb-geenfoto{width:64px;height:64px}.vb-geenfoto svg{width:26px;height:26px}}
 .vb-ster{color:#c0392b;font-weight:800;margin-left:2px}
 .vb-stap legend .vb-ster{margin-left:-4px}
+
+/* Violen: tray-foto iets lager uitsnijden (bovenin staat de schuur) */
+img[src*="violen-tray"]{object-position:50% 90%}
