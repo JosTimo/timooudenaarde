@@ -392,6 +392,16 @@ function pg_violen_naar_sheet( $id ) {
 	update_post_meta( $id, 'in_sheet', $ok ? wp_date( 'Y-m-d H:i' ) : '' );
 	return $ok;
 }
+/* Weggegooid op de site: ook uit de Sheet. Teruggezet uit de prullenbak: weer erin. */
+function pg_violen_weg_uit_sheet( $id ) {
+	$url = pg_violen_veld( 'sheet' );
+	if ( ! $url || 'pg_bestelling' !== get_post_type( $id ) ) { return; }
+	wp_remote_post( $url, array( 'body' => wp_json_encode( array( 'code' => pg_violen_veld( 'sheetcode' ), 'actie' => 'weg', 'nr' => (int) $id ) ), 'headers' => array( 'Content-Type' => 'application/json' ), 'timeout' => 15, 'redirection' => 0 ) );
+}
+add_action( 'wp_trash_post', 'pg_violen_weg_uit_sheet' );
+add_action( 'before_delete_post', function ( $id ) { if ( 'trash' !== get_post_status( $id ) ) { pg_violen_weg_uit_sheet( $id ); } } );
+add_action( 'untrashed_post', function ( $id ) { if ( 'pg_bestelling' === get_post_type( $id ) ) { pg_violen_naar_sheet( $id ); } } );
+add_filter( 'wp_untrash_post_status', function ( $st, $id, $oud ) { return 'pg_bestelling' === get_post_type( $id ) ? 'private' : $st; }, 10, 3 );
 add_action( 'admin_post_pg_violen_sheet', function () {
 	if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'pg_violen_sheet' ) ) { wp_die( 'Geen toegang' ); }
 	$ok = 0; $mis = 0;
