@@ -136,7 +136,7 @@
     box.style.width=w+'px'; box.style.height=h+'px'; box.style.left='calc(50% + '+v.cx+'px)'; box.style.top=v.y+'px';
     box.dataset.z=v.z||1; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
     if(v.bij){ var bij=an.querySelector(v.bij); if(bij){ bij.style.position='relative'; bij.style.zIndex=(LAAG[box.dataset.z]||2)+1;
-      var voor=box.cloneNode(true); voor.classList.add('fg-voorkant'); voor.style.zIndex=(LAAG[box.dataset.z]||2)+2; var m='linear-gradient(to bottom,transparent '+(v.staart||0)+'%,#000 '+(v.staart||0)+'%)'; voor.style.webkitMaskImage=m; voor.style.maskImage=m; voor.style.pointerEvents='none';
+      box.appendChild(el); var voor=box.cloneNode(true); voor.classList.add('fg-voorkant'); voor.style.zIndex=(LAAG[box.dataset.z]||2)+2; var m='linear-gradient(to bottom,transparent '+(v.staart||0)+'%,#000 '+(v.staart||0)+'%)'; voor.style.webkitMaskImage=m; voor.style.maskImage=m; voor.style.pointerEvents='none';
       var zet=function(){ var l=bij.offsetLeft+v.bx, t=bij.offsetTop+bij.offsetHeight+v.by; [box,voor].forEach(function(x){x.style.left=l+'px'; x.style.top=t+'px';}); };
       an.appendChild(box); an.appendChild(voor); zet(); window.addEventListener('resize',zet); zichtbaar(box); zichtbaar(voor); return true; } }
     box.appendChild(el); an.appendChild(box); stijl(box); zichtbaar(box); return true;
