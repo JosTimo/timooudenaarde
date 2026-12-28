@@ -134,8 +134,10 @@
     var el=maak(naam), r=verhouding(naam), h=v.h, w=Math.round(h*r);
     var box=document.createElement('div'); box.className='fg-vast'; box.dataset.naam=naam; box.dataset.a=v.a;
     box.style.width=w+'px'; box.style.height=h+'px'; box.style.left='calc(50% + '+v.cx+'px)'; box.style.top=v.y+'px';
+    box.dataset.z=v.z||2; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
     box.appendChild(el); an.appendChild(box); zichtbaar(box); return true;
   }
+  function stijl(b){ b.style.zIndex=b.dataset.z||2; var d=+b.dataset.d||0, sp=b.dataset.sp==='1'; b.style.transform=(d||sp)?'rotate('+d+'deg) scaleX('+(sp?-1:1)+')':''; }
   function plaats(p,id){
     if(!p) return;
     var set=SETS[id]; if(!set) return;
@@ -174,29 +176,33 @@
     p.querySelectorAll('.heeft-fg').forEach(function(s){s.style.paddingRight='';s.style.minHeight='';});
     var pan=document.getElementById('fg-paneel');
     if(!pan){ pan=document.createElement('div'); pan.id='fg-paneel';
-      pan.innerHTML='<b>Figuren neerzetten</b><span class="fg-pn"></span><label>Grootte <input type="range" min="60" max="420" step="2"></label><div><button type="button" data-k="kop">Kopieer de plekken</button> <button type="button" data-k="wis">Alles terug</button></div><span class="fg-pm" role="status"></span>';
+      pan.innerHTML='<b>Figuren neerzetten</b><span class="fg-pn"></span><label>Grootte <input type="range" data-s="h" min="60" max="420" step="2"></label><label>Draaien <input type="range" data-s="d" min="-180" max="180" step="1"></label><div><button type="button" data-k="voor">Naar voren</button> <button type="button" data-k="achter">Naar achteren</button> <button type="button" data-k="sp">Spiegelen</button></div><span class="fg-pl"></span><div><button type="button" data-k="kop">Kopieer de plekken</button> <button type="button" data-k="wis">Alles terug</button></div><span class="fg-pm" role="status"></span>';
       document.body.appendChild(pan); }
-    var sel=null, sl=pan.querySelector('input');
-    function kies(b){ [].forEach.call(p.querySelectorAll('.fg-vast.fg-kies'),function(x){x.classList.remove('fg-kies');}); sel=b; if(b){b.classList.add('fg-kies'); sl.value=b.offsetHeight; pan.querySelector('.fg-pn').textContent=NAAM[b.dataset.naam]||b.dataset.naam;} }
+    var sel=null, sl=pan.querySelector('[data-s=h]'), sd=pan.querySelector('[data-s=d]');
+    function laag(){ if(!sel) return; var z=+sel.dataset.z; pan.querySelector('.fg-pl').textContent=z<0?'Staat achter de tekst':'Staat voor de tekst (laag '+z+')'; }
+    sd.oninput=function(){ if(!sel) return; sel.dataset.d=sd.value; stijl(sel); bewaar(); };
+    function kies(b){ [].forEach.call(p.querySelectorAll('.fg-vast.fg-kies'),function(x){x.classList.remove('fg-kies');}); sel=b; if(b){b.classList.add('fg-kies'); sl.value=b.offsetHeight; sd.value=b.dataset.d||0; pan.querySelector('.fg-pn').textContent=NAAM[b.dataset.naam]||b.dataset.naam; laag();} }
     function bewaar(){ var o={}; [].forEach.call(p.querySelectorAll('.fg-vast'),function(b){ o[b.dataset.naam]=lees(b); }); try{localStorage.setItem('pg-vast-'+id,JSON.stringify(o));}catch(e){} return o; }
     sl.oninput=function(){ if(!sel) return; var r=verhouding(sel.dataset.naam), h=+sl.value, bot=sel.offsetTop+sel.offsetHeight; sel.style.height=h+'px'; sel.style.width=Math.round(h*r)+'px'; sel.style.top=(bot-h)+'px'; bewaar(); };
     pan.onclick=function(e){ var k=e.target.getAttribute('data-k'); if(!k) return; var m=pan.querySelector('.fg-pm');
       if(k==='kop'){ var t='Figuren '+id+'\n'+JSON.stringify(bewaar()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='Gekopieerd. Plak het in de chat.';},function(){window.prompt('Kopieer deze tekst:',t);}); }
+      if(sel&&(k==='voor'||k==='achter')){ var z=+sel.dataset.z||2; z=k==='voor'?(z<0?1:Math.min(9,z+1)):(z<=1?-1:z-1); sel.dataset.z=z; stijl(sel); laag(); bewaar(); }
+      if(sel&&k==='sp'){ sel.dataset.sp=sel.dataset.sp==='1'?0:1; stijl(sel); bewaar(); }
       if(k==='wis'){ try{localStorage.removeItem('pg-vast-'+id);}catch(x){} location.reload(); } };
     var sleep=null;
-    p.addEventListener('pointerdown',function(e){ var b=e.target.closest('.fg-vast'); if(!b) return; e.preventDefault(); kies(b); var r=b.getBoundingClientRect(); sleep={b:b,dx:e.clientX-r.left,dy:e.clientY-r.top}; b.setPointerCapture(e.pointerId); });
-    p.addEventListener('pointermove',function(e){ if(!sleep) return; var b=sleep.b, an=b.parentNode.getBoundingClientRect(); b.style.left=(e.clientX-sleep.dx-an.left)+'px'; b.style.top=(e.clientY-sleep.dy-an.top)+'px'; });
+    p.addEventListener('pointerdown',function(e){ var b=e.target.closest('.fg-vast'); if(!b) return; e.preventDefault(); kies(b); sleep={b:b,x:e.clientX,y:e.clientY,l:b.offsetLeft,t:b.offsetTop}; b.setPointerCapture(e.pointerId); });
+    p.addEventListener('pointermove',function(e){ if(!sleep) return; var b=sleep.b; b.style.left=(sleep.l+e.clientX-sleep.x)+'px'; b.style.top=(sleep.t+e.clientY-sleep.y)+'px'; });
     function los(){ if(!sleep) return; herankeer(p,sleep.b); sleep=null; bewaar(); }
     p.addEventListener('pointerup',los); p.addEventListener('pointercancel',los);
     bewaar();
   }
-  function lees(b){ var an=b.parentNode.getBoundingClientRect(), r=b.getBoundingClientRect(); return {a:b.dataset.a,cx:Math.round(r.left-an.left-an.width/2),y:Math.round(r.top-an.top),h:Math.round(r.height)}; }
+  function lees(b){ var an=b.parentNode.getBoundingClientRect(), r=b.getBoundingClientRect(); var o={a:b.dataset.a,cx:Math.round(b.offsetLeft-an.width/2),y:Math.round(b.offsetTop),h:Math.round(b.offsetHeight)}; if(+b.dataset.z!==2)o.z=+b.dataset.z; if(+b.dataset.d)o.d=+b.dataset.d; if(b.dataset.sp==='1')o.sp=1; return o; }
   function herankeer(p,b){
     var r=b.getBoundingClientRect(), cy=r.top+r.height/2, best=null, bd=1e9;
     ankers(p).forEach(function(a){ var q=a.el.getBoundingClientRect(); if(!q.height) return; var d=cy<q.top?q.top-cy:(cy>q.bottom?cy-q.bottom:0); if(d<bd){bd=d;best=a;} });
     if(!best) return; var q=best.el.getBoundingClientRect();
-    var fg=b.querySelector('.fg'); b.className='fg-vast'; b.removeAttribute('style'); b.style.width=r.width+'px'; b.style.height=r.height+'px';
-    b.dataset.a=best.id; b.style.left='calc(50% + '+Math.round(r.left-q.left-q.width/2)+'px)'; b.style.top=Math.round(r.top-q.top)+'px';
+    var w=b.offsetWidth,h=b.offsetHeight,cx=r.left+r.width/2-q.left,cy2=r.top+r.height/2-q.top; b.className='fg-vast'; b.removeAttribute('style'); b.style.width=w+'px'; b.style.height=h+'px';
+    if(b.dataset.z==null)b.dataset.z=2; b.dataset.a=best.id; b.style.left='calc(50% + '+Math.round(cx-w/2-q.width/2)+'px)'; b.style.top=Math.round(cy2-h/2)+'px'; stijl(b);
     best.el.appendChild(b);
   }
 
