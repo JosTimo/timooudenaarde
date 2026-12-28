@@ -481,16 +481,16 @@ function pg_violen_klantmail( $id ) {
 	}
 	$ah = $vak( $ah, '#d9e4dc', $mist );
 
-	$logo = function_exists( 'get_site_icon_url' ) ? get_site_icon_url( 96 ) : '';
+	$logo = wp_get_attachment_url( 433 ); /* groepslogo als PNG */
 	$html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Je violenbestelling</title></head>'
 		. '<body style="margin:0;padding:0;background:' . $mist . ';">'
 		. '<div style="display:none;max-height:0;overflow:hidden;">Bedankt voor je bestelling! Je bestelnummer is ' . $e( $kenmerk ) . '.</div>'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . $mist . ';"><tr><td align="center" style="padding:24px 12px;">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;">'
-		. '<tr><td style="background:' . $groen . ';padding:22px 26px;">'
-		. '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
-		. ( $logo ? '<td style="padding-right:14px;vertical-align:middle;"><img src="' . esc_url( $logo ) . '" width="48" height="48" alt="" style="display:block;border-radius:50%;background:#ffffff;"></td>' : '' )
-		. '<td style="vertical-align:middle;' . $f . 'font-size:15px;font-weight:bold;color:#ffffff;">Scouting Paulusgroep Maassluis<br><span style="font-weight:normal;color:#cfe0d6;">Violenactie</span></td></tr></table></td></tr>'
+		. '<tr><td style="background:' . $groen . ';padding:16px 26px;">'
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+		. ( $logo ? '<td style="vertical-align:middle;"><img src="' . esc_url( $logo ) . '" width="140" height="81" alt="Scouting Paulusgroep Maassluis" style="display:block;border:0;"></td>' : '<td style="vertical-align:middle;' . $f . 'font-size:16px;font-weight:bold;color:#ffffff;">Scouting Paulusgroep Maassluis</td>' )
+		. '<td align="right" style="vertical-align:middle;' . $f . 'font-size:15px;font-weight:bold;color:#cfe0d6;">Violenactie</td></tr></table></td></tr>'
 		. '<tr><td style="padding:28px 26px 8px;">'
 		. '<h1 style="margin:0 0 10px;' . $f . 'font-size:26px;line-height:1.25;color:' . $groen . ';">Bedankt voor je bestelling, ' . $e( $naam ) . '!</h1>'
 		. '<p style="' . $p . 'margin-bottom:22px;">We hebben je bestelling goed ontvangen. Hieronder staat alles op een rij.</p>'
