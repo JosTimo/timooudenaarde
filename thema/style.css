@@ -1339,8 +1339,20 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 @media (max-width:560px){.violen-held{padding:70px 20px 20px;margin-top:64px}.violen-held img,.violen-held .vs-bloem{top:-48px;width:96px;height:96px}}
 /* Violenactie: bestelformulier (versie 2) */
 .violen-kopknop{margin:26px 0 0}
-.vb{padding:56px 0 30px;background:#fff}
-.vb-kop{max-width:720px;margin-bottom:24px}
+.vb-laag{position:fixed;inset:0;z-index:1000;background:rgba(28,16,46,.62);overflow-y:auto;overscroll-behavior:contain;padding:28px 20px}
+.vb-laag[hidden]{display:none}
+html.vb-open{overflow:hidden}
+.vb-paneel{position:relative;max-width:1180px;margin:0 auto;background:#fff;border-radius:28px;padding:40px 40px 34px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.vb-sluit{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--viool-l);color:var(--viool);font:700 2rem/1 Figtree,sans-serif;cursor:pointer;z-index:3}
+.vb-sluit:hover{background:var(--viool);color:#fff}
+.vb-zijknop{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--viool);color:#fff;border:0;border-radius:18px 0 0 18px;padding:20px 13px;cursor:pointer;box-shadow:-6px 8px 24px rgba(44,26,69,.3);font:800 1.15rem/1 "Baloo 2",sans-serif;transition:padding .15s,background .15s}
+.vb-zijknop span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em}
+.vb-zijknop svg{width:26px;height:26px}
+.vb-zijknop:hover,.vb-zijknop:focus-visible{background:#3d1f6b;padding-right:19px}
+html.vb-open .vb-zijknop{display:none}
+.vb-infoknop{margin:4px 0 22px}
+.vb-mag{font-style:normal;font-weight:400;color:var(--grijs)}
+.vb-kop{max-width:720px;margin-bottom:24px;padding-right:56px}
 .vb-kop h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:0 0 .2em;color:var(--viool)}
 .vb-kop p{margin:0;font-size:1.1rem;color:var(--grijs)}
 .vb-form{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start}
@@ -1378,11 +1390,12 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 .vb-breed{grid-column:1/-1}
 .vb-velden input,.vb-velden select,.vb-velden textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid #c9d6ce;border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
 .vb-velden input:focus,.vb-velden select:focus,.vb-velden textarea:focus,.vb-teller input:focus{outline:3px solid var(--goud);outline-offset:1px}
-.vb-adres{display:none!important}
-.vb-form.bezorgen .vb-adres{display:grid!important}
+.vb-velden.vb-adres{display:none;grid-template-columns:2fr 1fr;margin-top:16px;padding:16px;background:#fff;border-radius:16px;border:2px solid var(--viool)}
+.vb-velden.vb-adres .vb-hint{margin:0;font-weight:700;color:var(--viool)}
+.vb-form.bezorgen .vb-velden.vb-adres{display:grid}
 .vb-lid{background:#fff7e0}
 .vb-lid .vb-hint{margin:0 0 12px}
-.vb-mand{position:sticky;top:calc(var(--kop-h,90px) + 20px);background:#fff;border:2px solid var(--viool-l);border-radius:22px;padding:22px 22px 18px;box-shadow:0 14px 36px rgba(44,26,69,.12)}
+.vb-mand{position:sticky;top:0;background:#fff;border:2px solid var(--viool-l);border-radius:22px;padding:22px 22px 18px;box-shadow:0 14px 36px rgba(44,26,69,.12)}
 .vb-mand h3{margin:0 0 12px;font-size:1.35rem}
 .vb-regels{list-style:none;margin:0;padding:0!important;display:grid;gap:8px}
 .vb-regels li{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:1rem}
@@ -1403,6 +1416,13 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 .vb-ideal{font-size:1.2rem}
 .violen-held .vs-wanneer{display:block;font:800 1.15rem/1.25 "Baloo 2",sans-serif;color:#ffd76a;margin-bottom:4px}
 @media (max-width:960px){
+  .vb-laag{padding:0}
+  .vb-paneel{border-radius:0;min-height:100%;padding:24px 20px 0;box-shadow:none}
+  .vb-sluit{position:sticky;top:10px;float:right;margin:-8px -6px 0 0}
+  .vb-zijknop{top:auto;bottom:16px;right:16px;transform:none;flex-direction:row;border-radius:999px;padding:14px 22px;font-size:1.1rem}
+  .vb-zijknop span{writing-mode:horizontal-tb;transform:none}
+  .vb-zijknop:hover,.vb-zijknop:focus-visible{padding-right:22px}
+  body:has(.violen-beheer) .vb-zijknop{bottom:96px}
   .vb-form{grid-template-columns:1fr}
   .vb-mand{position:sticky;bottom:0;top:auto;z-index:20;border-radius:20px 20px 0 0;margin:0 -20px;padding:14px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;box-shadow:0 -8px 24px rgba(44,26,69,.16)}
   .vb-mand h3,.vb-regels,.vb-wijze,.vb-klein{display:none}
@@ -1416,4 +1436,13 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
   .vb-product img{width:64px;height:64px}
   .vb-teller{grid-column:1/-1;justify-self:end}
   .vb-velden{grid-template-columns:1fr}
+  .vb-velden.vb-adres{grid-template-columns:1fr 110px}
 }
+.vb-overmaken{background:#fff;border:2px solid var(--viool);border-radius:16px;padding:16px 18px;margin:16px 0;text-align:left}
+.vb-overmaken h3{margin:0 0 8px;color:var(--viool)}
+.vb-overmaken dl{display:grid;gap:6px;margin:0}
+.vb-overmaken dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vb-overmaken dt{color:var(--grijs)}
+.vb-overmaken dd{margin:0;font-weight:700}
+.vb-kenmerk dd{background:#ffd76a;padding:0 8px;border-radius:6px}
+.vb-overmaken p{margin:10px 0 0}
