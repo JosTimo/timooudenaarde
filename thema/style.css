@@ -1446,3 +1446,6 @@ html.vb-open .vb-zijknop{display:none}
 .vb-overmaken dd{margin:0;font-weight:700}
 .vb-kenmerk dd{background:#ffd76a;padding:0 8px;border-radius:6px}
 .vb-overmaken p{margin:10px 0 0}
+.vb-geenfoto{width:88px;height:88px;border-radius:12px;background:var(--viool-l);color:var(--viool);display:grid;place-items:center;align-content:center;gap:2px;font-size:.75rem;font-weight:700;text-align:center}
+.vb-geenfoto svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media (max-width:560px){.vb-geenfoto{width:64px;height:64px}.vb-geenfoto svg{width:26px;height:26px}}

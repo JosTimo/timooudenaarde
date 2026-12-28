@@ -191,9 +191,9 @@ function pg_violen_mail() { $m = pg_violen_veld( 'mail' ); return is_email( $m )
 function pg_violen_toonmail() { $m = pg_violen_veld( 'mail' ); return is_email( $m ) ? $m : 'scoutingviolen@gmail.com'; }
 function pg_violen_producten() {
 	return array(
-		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 421 ),
-		'paars'   => array( 'Hangzak, paars', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 422 ),
-		'gemengd' => array( 'Hangzak, gemengde kleuren', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 422 ),
+		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 0 ),
+		'paars'   => array( 'Hangzak, paars', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 425 ),
+		'gemengd' => array( 'Hangzak, gemengde kleuren', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 426 ),
 	);
 }
 function pg_violen_speltakken() { return array( 'Bevers', 'Welpenjongens', 'Welpenmeiden', 'Scouts', 'Explorers', 'Stam of leiding' ); }
@@ -489,7 +489,7 @@ add_shortcode( 'pg_violen', function () {
           <div class="vb-producten">
 <?php foreach ( $prod as $k => $p ) : $b = pg_violen_bedrag( $p[2] ); $img = wp_get_attachment_image_url( $p[3], 'medium' ); ?>
             <div class="vb-product" data-naam="<?php echo esc_attr( $p[0] ); ?>">
-              <?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy" class="<?php echo 'paars' === $k ? 'vb-rechts' : ( 'gemengd' === $k ? 'vb-links' : '' ); ?>"><?php endif; ?>
+              <?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php else : ?><span class="vb-geenfoto" aria-hidden="true"><svg><use href="#m-viool"/></svg>Foto volgt</span><?php endif; ?>
               <div class="vb-info"><strong><?php echo esc_html( $p[0] ); ?></strong><span><?php echo esc_html( $p[1] ); ?></span><b class="vb-prijs"><?php echo null === $b ? 'Prijs volgt' : esc_html( pg_violen_euro( $b ) ); ?></b></div>
               <div class="vb-teller" role="group" aria-label="Aantal <?php echo esc_attr( $p[0] ); ?>">
                 <button type="button" class="vb-min" aria-label="Eén minder">−</button>
