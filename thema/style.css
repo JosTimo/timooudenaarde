@@ -1454,3 +1454,11 @@ html.vb-open .vb-zijknop{display:none}
 
 /* Violen: tray-foto iets lager uitsnijden (bovenin staat de schuur) */
 img[src*="violen-tray"]{object-position:50% 90%}
+
+/* Violen: productfoto groter bekijken */
+.vb-vergroot{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;line-height:0}
+.vb-vergroot:focus-visible{outline:3px solid var(--viool);outline-offset:2px}
+.vb-groot{position:fixed;inset:0;z-index:100000;background:rgba(12,20,17,.86);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.vb-groot[hidden]{display:none}
+.vb-groot img{max-width:min(92vw,1100px);max-height:86vh;width:auto;height:auto;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);background:#fff}
+.vb-groot-dicht{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--viool);font-size:30px;line-height:1;cursor:pointer}

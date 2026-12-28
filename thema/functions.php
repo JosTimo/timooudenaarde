@@ -191,9 +191,9 @@ function pg_violen_mail() { $m = pg_violen_veld( 'mail' ); return is_email( $m )
 function pg_violen_toonmail() { $m = pg_violen_veld( 'mail' ); return is_email( $m ) ? $m : 'scoutingviolen@gmail.com'; }
 function pg_violen_producten() {
 	return array(
-		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 449 ),
-		'paars'   => array( 'Hangzak, paars', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 441 ),
-		'gemengd' => array( 'Hangzak, gemengde kleuren', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 448 ),
+		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 449, 445 ),
+		'paars'   => array( 'Hangzak, paars', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 441, 441 ),
+		'gemengd' => array( 'Hangzak, gemengde kleuren', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 448, 446 ),
 	);
 }
 function pg_violen_speltakken() { return array( 'Bevers', 'Welpenjongens', 'Welpenmeiden', 'Scouts', 'Explorers', 'Stam of leiding' ); }
@@ -619,7 +619,7 @@ add_shortcode( 'pg_violen', function () {
           <div class="vb-producten">
 <?php foreach ( $prod as $k => $p ) : $b = pg_violen_bedrag( $p[2] ); $img = wp_get_attachment_image_url( $p[3], 'medium' ); ?>
             <div class="vb-product" data-naam="<?php echo esc_attr( $p[0] ); ?>">
-              <?php if ( $img ) : ?><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"><?php else : ?><span class="vb-geenfoto" aria-hidden="true"><svg><use href="#m-viool"/></svg>Foto volgt</span><?php endif; ?>
+              <?php if ( $img ) : $groot = wp_get_attachment_image_url( ! empty( $p[4] ) ? $p[4] : $p[3], 'large' ); ?><button type="button" class="vb-vergroot" data-groot="<?php echo esc_url( $groot ); ?>" aria-label="Foto van <?php echo esc_attr( $p[0] ); ?> groter bekijken"><img src="<?php echo esc_url( $img ); ?>" alt="" loading="lazy"></button><?php else : ?><span class="vb-geenfoto" aria-hidden="true"><svg><use href="#m-viool"/></svg>Foto volgt</span><?php endif; ?>
               <div class="vb-info"><strong><?php echo esc_html( $p[0] ); ?></strong><span><?php echo esc_html( $p[1] ); ?></span><b class="vb-prijs"><?php echo null === $b ? 'Prijs volgt' : esc_html( pg_violen_euro( $b ) ); ?></b></div>
               <div class="vb-teller" role="group" aria-label="Aantal <?php echo esc_attr( $p[0] ); ?>">
                 <button type="button" class="vb-min" aria-label="Eén minder">−</button>
@@ -703,7 +703,10 @@ add_shortcode( 'pg_violen', function () {
 function open(){terug=document.activeElement;l.hidden=false;h.classList.add('vb-open');var e=l.querySelector('.vb-plus,.vb-sluit');if(e)e.focus({preventScroll:true});}
 function dicht(){l.hidden=true;h.classList.remove('vb-open');if(location.hash==='#bestellen')history.replaceState(null,'',location.pathname+location.search.replace(/([?&])(besteld|fout)=[^&]*&?/g,'$1').replace(/[?&]$/,''));if(terug&&terug.focus)terug.focus();}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-vb-open],a[href$="#bestellen"]');if(a&&!l.contains(a)){e.preventDefault();open();return;}if(e.target.closest('[data-vb-dicht]')||e.target===l){e.preventDefault();dicht();}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!l.hidden)dicht();});
+var g=document.createElement('div');g.className='vb-groot';g.hidden=true;g.setAttribute('role','dialog');g.setAttribute('aria-label','Foto');var gi=document.createElement('img');gi.alt='';var gx=document.createElement('button');gx.type='button';gx.className='vb-groot-dicht';gx.setAttribute('aria-label','Foto sluiten');gx.textContent='\u00d7';g.append(gi,gx);l.append(g);var gt=null;
+function gdicht(){g.hidden=true;gi.removeAttribute('src');if(gt)gt.focus();}
+l.addEventListener('click',function(e){var v=e.target.closest('.vb-vergroot');if(v){e.preventDefault();e.stopPropagation();gt=v;gi.src=v.dataset.groot;gi.alt=v.getAttribute('aria-label').replace(' groter bekijken','');g.hidden=false;gx.focus();return;}if(!g.hidden&&g.contains(e.target)){e.preventDefault();e.stopPropagation();gdicht();}},true);
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!g.hidden){gdicht();return;}if(!l.hidden)dicht();});
 if(location.hash==='#bestellen'||/[?&](besteld|fout)=/.test(location.search))open();})();
 </script>
 <?php endif; ?>
