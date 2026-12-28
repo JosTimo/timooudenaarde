@@ -369,6 +369,9 @@ add_action( 'admin_post_pg_violen_csv', function () {
 	exit;
 } );
 
+/* Violenpagina niet laten bewaren door de cache, zodat wijzigingen meteen te zien zijn */
+add_action( 'template_redirect', function () { if ( is_page( 'violenactie' ) ) { nocache_headers(); } }, 1 );
+
 /* Bestelling naar de Google Sheet sturen */
 function pg_violen_naar_sheet( $id ) {
 	$url = pg_violen_veld( 'sheet' );
@@ -541,16 +544,16 @@ add_shortcode( 'pg_violen', function () {
           </div>
           <div class="vb-velden vb-adres">
             <p class="vb-breed vb-hint">Waar mogen we de violen bezorgen?</p>
-            <label>Straatnaam <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="straat" autocomplete="address-line1" placeholder="Bijvoorbeeld: Lange Boonestraat"></label>
-            <label>Huisnummer <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="huisnr" autocomplete="address-line2" placeholder="12a"></label>
+            <label><span>Straatnaam <b class="vb-ster" aria-hidden="true">*</b></span><input type="text" name="straat" autocomplete="address-line1" placeholder="Bijvoorbeeld: Lange Boonestraat"></label>
+            <label><span>Huisnummer <b class="vb-ster" aria-hidden="true">*</b></span><input type="text" name="huisnr" autocomplete="address-line2" placeholder="12a"></label>
           </div>
         </fieldset>
         <fieldset class="vb-stap"><legend><span class="vb-nr">3</span>Je gegevens</legend>
           <div class="vb-velden">
-            <label>Naam <b class="vb-ster" aria-hidden="true">*</b><input type="text" name="naam" required autocomplete="name"></label>
-            <label>E-mailadres <b class="vb-ster" aria-hidden="true">*</b><input type="email" name="email" required autocomplete="email"></label>
+            <label><span>Naam <b class="vb-ster" aria-hidden="true">*</b></span><input type="text" name="naam" required autocomplete="name"></label>
+            <label><span>E-mailadres <b class="vb-ster" aria-hidden="true">*</b></span><input type="email" name="email" required autocomplete="email"></label>
             <p class="vb-breed vb-hint">Je krijgt een mail met je bestelling. Zo kunnen we je ook bereiken als er iets is. Velden met een <b class="vb-ster">*</b> moet je invullen.</p>
-            <label class="vb-breed">Opmerking <em class="vb-mag">(mag je leeg laten)</em> <textarea name="opmerking" rows="2" placeholder="Bijvoorbeeld: zet ze achter het hek"></textarea></label>
+            <label class="vb-breed"><span>Opmerking <em class="vb-mag">(mag je leeg laten)</em></span><textarea name="opmerking" rows="2" placeholder="Bijvoorbeeld: zet ze achter het hek"></textarea></label>
           </div>
         </fieldset>
         <fieldset class="vb-stap"><legend><span class="vb-nr">4</span>Betalen</legend>
