@@ -134,10 +134,11 @@
     var el=maak(naam), r=verhouding(naam), h=v.h, w=Math.round(h*r);
     var box=document.createElement('div'); box.className='fg-vast'; box.dataset.naam=naam; box.dataset.a=v.a;
     box.style.width=w+'px'; box.style.height=h+'px'; box.style.left='calc(50% + '+v.cx+'px)'; box.style.top=v.y+'px';
-    box.dataset.z=v.z||2; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
-    box.appendChild(el); an.appendChild(box); zichtbaar(box); return true;
+    box.dataset.z=v.z||1; box.dataset.d=v.d||0; box.dataset.sp=v.sp?1:0; stijl(box);
+    box.appendChild(el); an.appendChild(box); stijl(box); zichtbaar(box); return true;
   }
-  function stijl(b){ b.style.zIndex=b.dataset.z||2; var d=+b.dataset.d||0, sp=b.dataset.sp==='1'; b.style.transform=(d||sp)?'rotate('+d+'deg) scaleX('+(sp?-1:1)+')':''; }
+  var LAAG={'-1':-1,'1':2,'2':6,'3':45};
+  function stijl(b){ var z=b.dataset.z||1; b.style.zIndex=LAAG[z]||2; if(b.parentNode&&b.parentNode.classList) b.parentNode.classList.toggle('fg-iso',!!b.parentNode.querySelector('.fg-vast[data-z="-1"]')); var d=+b.dataset.d||0, sp=b.dataset.sp==='1'; b.style.transform=(d||sp)?'rotate('+d+'deg) scaleX('+(sp?-1:1)+')':''; }
   function plaats(p,id){
     if(!p) return;
     var set=SETS[id]; if(!set) return;
@@ -179,14 +180,14 @@
       pan.innerHTML='<b>Figuren neerzetten</b><span class="fg-pn"></span><label>Grootte <input type="range" data-s="h" min="60" max="420" step="2"></label><label>Draaien <input type="range" data-s="d" min="-180" max="180" step="1"></label><div><button type="button" data-k="voor">Naar voren</button> <button type="button" data-k="achter">Naar achteren</button> <button type="button" data-k="sp">Spiegelen</button></div><span class="fg-pl"></span><div><button type="button" data-k="kop">Kopieer de plekken</button> <button type="button" data-k="wis">Alles terug</button></div><span class="fg-pm" role="status"></span>';
       document.body.appendChild(pan); }
     var sel=null, sl=pan.querySelector('[data-s=h]'), sd=pan.querySelector('[data-s=d]');
-    function laag(){ if(!sel) return; var z=+sel.dataset.z; pan.querySelector('.fg-pl').textContent=z<0?'Staat achter de tekst':'Staat voor de tekst (laag '+z+')'; }
+    function laag(){ if(!sel) return; var z=+sel.dataset.z; pan.querySelector('.fg-pl').textContent={'-1':'Staat achter de tekst','1':'Staat voor de tekst','2':'Staat voor de andere dieren','3':'Staat overal voor, ook voor de das'}[z]; }
     sd.oninput=function(){ if(!sel) return; sel.dataset.d=sd.value; stijl(sel); bewaar(); };
     function kies(b){ [].forEach.call(p.querySelectorAll('.fg-vast.fg-kies'),function(x){x.classList.remove('fg-kies');}); sel=b; if(b){b.classList.add('fg-kies'); sl.value=b.offsetHeight; sd.value=b.dataset.d||0; pan.querySelector('.fg-pn').textContent=NAAM[b.dataset.naam]||b.dataset.naam; laag();} }
     function bewaar(){ var o={}; [].forEach.call(p.querySelectorAll('.fg-vast'),function(b){ o[b.dataset.naam]=lees(b); }); try{localStorage.setItem('pg-vast-'+id,JSON.stringify(o));}catch(e){} return o; }
     sl.oninput=function(){ if(!sel) return; var r=verhouding(sel.dataset.naam), h=+sl.value, bot=sel.offsetTop+sel.offsetHeight; sel.style.height=h+'px'; sel.style.width=Math.round(h*r)+'px'; sel.style.top=(bot-h)+'px'; bewaar(); };
     pan.onclick=function(e){ var k=e.target.getAttribute('data-k'); if(!k) return; var m=pan.querySelector('.fg-pm');
       if(k==='kop'){ var t='Figuren '+id+'\n'+JSON.stringify(bewaar()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='Gekopieerd. Plak het in de chat.';},function(){window.prompt('Kopieer deze tekst:',t);}); }
-      if(sel&&(k==='voor'||k==='achter')){ var z=+sel.dataset.z||2; z=k==='voor'?(z<0?1:Math.min(9,z+1)):(z<=1?-1:z-1); sel.dataset.z=z; stijl(sel); laag(); bewaar(); }
+      if(sel&&(k==='voor'||k==='achter')){ var z=+sel.dataset.z||1; z=k==='voor'?(z<0?1:Math.min(3,z+1)):(z<=1?-1:z-1); sel.dataset.z=z; stijl(sel); laag(); bewaar(); }
       if(sel&&k==='sp'){ sel.dataset.sp=sel.dataset.sp==='1'?0:1; stijl(sel); bewaar(); }
       if(k==='wis'){ try{localStorage.removeItem('pg-vast-'+id);}catch(x){} location.reload(); } };
     var sleep=null;
@@ -196,14 +197,14 @@
     p.addEventListener('pointerup',los); p.addEventListener('pointercancel',los);
     bewaar();
   }
-  function lees(b){ var an=b.parentNode.getBoundingClientRect(), r=b.getBoundingClientRect(); var o={a:b.dataset.a,cx:Math.round(b.offsetLeft-an.width/2),y:Math.round(b.offsetTop),h:Math.round(b.offsetHeight)}; if(+b.dataset.z!==2)o.z=+b.dataset.z; if(+b.dataset.d)o.d=+b.dataset.d; if(b.dataset.sp==='1')o.sp=1; return o; }
+  function lees(b){ var an=b.parentNode.getBoundingClientRect(), r=b.getBoundingClientRect(); var o={a:b.dataset.a,cx:Math.round(b.offsetLeft-an.width/2),y:Math.round(b.offsetTop),h:Math.round(b.offsetHeight)}; if(+b.dataset.z!==1)o.z=+b.dataset.z; if(+b.dataset.d)o.d=+b.dataset.d; if(b.dataset.sp==='1')o.sp=1; return o; }
   function herankeer(p,b){
     var r=b.getBoundingClientRect(), cy=r.top+r.height/2, best=null, bd=1e9;
     ankers(p).forEach(function(a){ var q=a.el.getBoundingClientRect(); if(!q.height) return; var d=cy<q.top?q.top-cy:(cy>q.bottom?cy-q.bottom:0); if(d<bd){bd=d;best=a;} });
     if(!best) return; var q=best.el.getBoundingClientRect();
     var w=b.offsetWidth,h=b.offsetHeight,cx=r.left+r.width/2-q.left,cy2=r.top+r.height/2-q.top; b.className='fg-vast'; b.removeAttribute('style'); b.style.width=w+'px'; b.style.height=h+'px';
-    if(b.dataset.z==null)b.dataset.z=2; b.dataset.a=best.id; b.style.left='calc(50% + '+Math.round(cx-w/2-q.width/2)+'px)'; b.style.top=Math.round(cy2-h/2)+'px'; stijl(b);
-    best.el.appendChild(b);
+    if(b.dataset.z==null)b.dataset.z=1; b.dataset.a=best.id; b.style.left='calc(50% + '+Math.round(cx-w/2-q.width/2)+'px)'; b.style.top=Math.round(cy2-h/2)+'px';
+    var oudA=b.parentNode; best.el.appendChild(b); stijl(b); if(oudA&&oudA.classList) oudA.classList.toggle('fg-iso',!!oudA.querySelector('.fg-vast[data-z="-1"]'));
   }
 
   /* De welp bij de welpenwet: klikbaar */
