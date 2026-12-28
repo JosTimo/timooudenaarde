@@ -476,7 +476,7 @@ add_shortcode( 'pg_violen', function () {
 <?php else : ?>
     <div class="vb-kop">
       <h2 id="vb-titel">Bestel je violen</h2>
-      <p>Kies wat je wilt, vul je gegevens in en klaar. <?php echo isset( pg_violen_betaalwijzen()['ideal'] ) ? 'Je kunt direct met iDEAL betalen, of bij het afhalen of bezorgen.' : 'Je betaalt pas bij het afhalen of bezorgen.'; ?></p>
+      <p>Kies wat je wilt, vul je gegevens in en klaar. <?php $bwz = pg_violen_betaalwijzen(); echo isset( $bwz['ideal'] ) ? 'Je kunt direct met iDEAL betalen, of bij het afhalen of bezorgen.' : ( isset( $bwz['vooraf'] ) ? 'Je kunt vooraf overmaken, of betalen bij het afhalen of bezorgen.' : 'Je betaalt pas bij het afhalen of bezorgen.' ); ?></p>
     </div>
 <?php if ( ! empty( $_GET['fout'] ) ) : ?>
     <p class="violen-fout" role="alert">Er ging iets mis. Vul je naam in, je telefoonnummer of e-mailadres, en bij bezorgen je straatnaam en huisnummer. Kies ook minstens één product.</p>
@@ -599,7 +599,7 @@ if(location.hash==='#bestellen'||/[?&](besteld|fout)=/.test(location.search))ope
       <ol class="stappen">
         <li><strong>Bestel je violen</strong>Bestel op deze pagina, mail naar <a href="mailto:<?php echo $mail; ?>"><?php echo $mail; ?></a>, of bestel bij een van onze leden als die bij je aanbelt. Dat kan tot en met <?php echo $vul( 'einde' ); ?>.</li>
         <li><strong>Afhalen of laten bezorgen</strong>Haal je violen op bij ons clubhuis aan de Vlaardingsedijk 9, of laat ze thuis bezorgen. We bezorgen alleen in Maassluis.</li>
-        <li><strong>Betalen</strong><?php echo isset( pg_violen_betaalwijzen()['ideal'] ) ? 'Betaal direct met iDEAL, of ' : 'Je betaalt '; ?>contant of met pin bij het afhalen, of contant bij het bezorgen.</li>
+        <li><strong>Betalen</strong><?php $bwz = pg_violen_betaalwijzen(); echo isset( $bwz['ideal'] ) ? 'Betaal direct met iDEAL, of ' : ( isset( $bwz['vooraf'] ) ? 'Maak het bedrag vooraf over met je bestelnummer in de omschrijving, of betaal ' : 'Je betaalt ' ); ?>contant of met pin bij het afhalen, of contant bij het bezorgen.</li>
       </ol>
 <?php if ( 'open' === $stand ) : ?>
       <p class="vb-infoknop"><button type="button" class="knop knop-viool" data-vb-open>Violen bestellen</button></p>

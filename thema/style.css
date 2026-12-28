@@ -1345,9 +1345,9 @@ html.vb-open{overflow:hidden}
 .vb-paneel{position:relative;max-width:1180px;margin:0 auto;background:#fff;border-radius:28px;padding:40px 40px 34px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .vb-sluit{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--viool-l);color:var(--viool);font:700 2rem/1 Figtree,sans-serif;cursor:pointer;z-index:3}
 .vb-sluit:hover{background:var(--viool);color:#fff}
-.vb-zijknop{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--viool);color:#fff;border:0;border-radius:18px 0 0 18px;padding:20px 13px;cursor:pointer;box-shadow:-6px 8px 24px rgba(44,26,69,.3);font:800 1.15rem/1 "Baloo 2",sans-serif;transition:padding .15s,background .15s}
+.vb-zijknop{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--viool);color:#fff;border:0;border-radius:18px 0 0 18px;padding:22px 15px;cursor:pointer;box-shadow:-6px 8px 24px rgba(44,26,69,.3);font:800 1.25rem/1 "Baloo 2",sans-serif;transition:padding .15s,background .15s}
 .vb-zijknop span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em}
-.vb-zijknop svg{width:26px;height:26px}
+.vb-zijknop svg{width:28px;height:28px;fill:#f5c6ea}
 .vb-zijknop:hover,.vb-zijknop:focus-visible{background:#3d1f6b;padding-right:19px}
 html.vb-open .vb-zijknop{display:none}
 .vb-infoknop{margin:4px 0 22px}
