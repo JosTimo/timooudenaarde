@@ -394,13 +394,114 @@ add_action( 'template_redirect', function () {
 	pg_violen_naar_sheet( $id );
 	wp_mail( pg_violen_mail(), 'Violenbestelling van ' . $naam, $tekst . "\nAlle bestellingen: " . admin_url( 'edit.php?post_type=pg_bestelling' ) );
 	if ( $mail ) {
-		$wanneer = 'bezorgen' === $wijze ? pg_violen_veld( 'bezorgen' ) : pg_violen_veld( 'afhalen' );
-		$ideal = 'ideal' === $bt ? "\nNog niet betaald? Betaal hier met iDEAL: " . pg_violen_veld( 'ideal' ) . "\nZet in de omschrijving: {$r['kenmerk']}\n" : '';
-		if ( 'vooraf' === $bt ) { $ideal = "\nMaak " . ( 'Prijs volgt' === $r['totaal'] ? 'het bedrag' : $r['totaal'] ) . ' over naar ' . pg_violen_veld( 'rekening' ) . " t.n.v. Scouting Paulusgroep.\nZet in de omschrijving: {$r['kenmerk']}\nDan weten wij dat jij betaald hebt.\n"; }
-		wp_mail( $mail, 'Je violenbestelling bij Scouting Paulusgroep', "Hallo $naam,\n\nBedankt voor je bestelling! Dit hebben we genoteerd:\n\nBestelnummer: {$r['kenmerk']}\n{$r['producten']}\nTotaal: {$r['totaal']}\n{$r['wijze']}" . ( $wanneer ? ": $wanneer" : '' ) . "\nBetalen: {$r['betalen']}\n$ideal\nKlopt er iets niet? Mail ons op " . pg_violen_toonmail() . ".\n\nGroeten,\nScouting Paulusgroep Maassluis", array( 'Reply-To: ' . pg_violen_toonmail() ) );
+		$km = pg_violen_klantmail( $id );
+		wp_mail( $mail, $km['onderwerp'], $km['html'], array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . pg_violen_toonmail() ) );
 	}
 	wp_safe_redirect( add_query_arg( 'besteld', $id, $terug ) . '#bestellen' ); exit;
 }, 0 );
+
+/* Mail aan de klant na een violenbestelling (opgemaakt) */
+function pg_violen_klantmail( $id ) {
+	$m = function ( $k ) use ( $id ) { return (string) get_post_meta( $id, $k, true ); };
+	$e = function ( $t ) { return esc_html( $t ); };
+	$r = pg_violen_regels( $id );
+	$bezorgen = 'bezorgen' === $m( 'wijze' );
+	$code = $m( 'betaalcode' );
+	$naam = $r['naam'];
+	$kenmerk = $r['kenmerk'];
+	$totaal = 'Prijs volgt' === $r['totaal'] ? '' : $r['totaal'];
+	$einde = pg_violen_veld( 'einde' );
+	$afhalen = pg_violen_veld( 'afhalen' );
+	$wanneer = $bezorgen ? pg_violen_veld( 'bezorgen' ) : $afhalen;
+	$rek = pg_violen_veld( 'rekening' );
+	$mail = pg_violen_toonmail();
+	$groen = '#123f33'; $viool = '#4f2a86'; $violl = '#efe8f8'; $mist = '#eef4ee'; $inkt = '#1c2622'; $grijs = '#53635d';
+	$f = "font-family:Arial,Helvetica,sans-serif;";
+	$h2 = "margin:0 0 12px;{$f}font-size:19px;line-height:1.3;color:$groen;";
+	$p = "margin:0 0 10px;{$f}font-size:16px;line-height:1.5;color:$inkt;";
+	$klein = "margin:0;{$f}font-size:14px;line-height:1.5;color:$grijs;";
+	$vak = function ( $inhoud, $rand = '#d9e4dc', $achter = '#ffffff' ) {
+		return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:0 0 18px;"><tr><td style="padding:20px 22px;background:' . $achter . ';border:2px solid ' . $rand . ';border-radius:12px;">' . $inhoud . '</td></tr></table>';
+	};
+	$rij = function ( $l, $w, $vet = false ) use ( $f, $inkt, $grijs ) {
+		return '<tr><td style="padding:6px 0;' . $f . 'font-size:15px;color:' . $grijs . ';vertical-align:top;width:42%;">' . $l . '</td><td style="padding:6px 0;' . $f . 'font-size:16px;color:' . $inkt . ';vertical-align:top;' . ( $vet ? 'font-weight:bold;' : '' ) . '">' . $w . '</td></tr>';
+	};
+
+	/* Bestelling */
+	$regels = '';
+	foreach ( pg_violen_producten() as $k => $pr ) {
+		$a = (int) $m( 'aantal_' . $k ); if ( ! $a ) { continue; }
+		$b = pg_violen_bedrag( $pr[2] );
+		$regels .= '<tr><td style="padding:8px 0;border-bottom:1px solid #e3ebe5;' . $f . 'font-size:16px;color:' . $inkt . ';">' . $a . ' × ' . $e( $pr[0] ) . '</td><td align="right" style="padding:8px 0;border-bottom:1px solid #e3ebe5;' . $f . 'font-size:16px;color:' . $inkt . ';white-space:nowrap;">' . ( null === $b ? '' : $e( pg_violen_euro( $a * $b ) ) ) . '</td></tr>';
+	}
+	$regels .= '<tr><td style="padding:10px 0 0;' . $f . 'font-size:16px;font-weight:bold;color:' . $inkt . ';">Totaal</td><td align="right" style="padding:10px 0 0;' . $f . 'font-size:18px;font-weight:bold;color:' . $inkt . ';white-space:nowrap;">' . $e( $totaal ? $totaal : 'volgt nog' ) . '</td></tr>';
+	$best = '<h2 style="' . $h2 . '">Je bestelling</h2><p style="' . $klein . 'margin-bottom:10px;">Bestelnummer: <strong style="color:' . $inkt . ';">' . $e( $kenmerk ) . '</strong></p>'
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $regels . '</table>'
+		. ( $r['lid'] ? '<p style="' . $klein . 'margin-top:12px;">Verkocht door: ' . $e( $r['lid'] ) . '</p>' : '' )
+		. ( $r['opmerking'] ? '<p style="' . $klein . 'margin-top:6px;">Je opmerking: ' . $e( $r['opmerking'] ) . '</p>' : '' );
+
+	/* Betalen */
+	$later = $bezorgen ? 'contant bij het bezorgen (graag met gepast geld)' : 'met pin of contant bij het afhalen';
+	if ( 'vooraf' === $code && $rek ) {
+		$betaal = '<h2 style="' . $h2 . 'color:' . $viool . ';">Zo betaal je</h2>'
+			. '<p style="' . $p . '">Maak het bedrag over' . ( $einde ? ' vóór of op <strong>' . $e( $einde ) . '</strong>' : '' ) . ':</p>'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+			. $rij( 'Bedrag', $e( $totaal ? $totaal : 'volgt nog' ), true )
+			. $rij( 'Rekeningnummer', $e( $rek ), true )
+			. $rij( 'Ten name van', 'Scouting Paulusgroep' )
+			. '</table>'
+			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 12px;"><tr><td style="padding:14px 16px;background:#ffffff;border:2px dashed ' . $viool . ';border-radius:10px;">'
+			. '<p style="margin:0 0 4px;' . $f . 'font-size:14px;color:' . $grijs . ';">Zet dit in de omschrijving:</p>'
+			. '<p style="margin:0;' . $f . 'font-size:24px;font-weight:bold;letter-spacing:.5px;color:' . $viool . ';">' . $e( $kenmerk ) . '</p></td></tr></table>'
+			. '<p style="' . $p . '">Zo weten wij dat jij betaald hebt.</p>'
+			. '<p style="' . $klein . '">Lukt het niet om op tijd over te maken? Dan kun je ook ' . ( $bezorgen ? 'contant betalen bij het bezorgen (graag met gepast geld)' : 'met pin of contant betalen bij het afhalen' ) . '.</p>';
+		$betaal = $vak( $betaal, $viool, $violl );
+	} elseif ( 'ideal' === $code && pg_violen_veld( 'ideal' ) ) {
+		$betaal = $vak( '<h2 style="' . $h2 . 'color:' . $viool . ';">Zo betaal je</h2><p style="' . $p . '"><a href="' . esc_url( pg_violen_veld( 'ideal' ) ) . '" style="display:inline-block;padding:12px 20px;background:' . $viool . ';color:#ffffff;border-radius:8px;text-decoration:none;font-weight:bold;">Betaal met iDEAL</a></p><p style="' . $p . 'margin:0;">Zet <strong>' . $e( $kenmerk ) . '</strong> in de omschrijving.</p>', $viool, $violl );
+	} else {
+		$betaal = $vak( '<h2 style="' . $h2 . 'color:' . $viool . ';">Betalen</h2><p style="' . $p . 'margin:0;">Je betaalt ' . $later . '.</p>', $viool, $violl );
+	}
+
+	/* Afhalen of bezorgen */
+	if ( $bezorgen ) {
+		$adres = trim( $m( 'straat' ) . ' ' . $m( 'huisnr' ) ); if ( ! $adres ) { $adres = $r['adres']; }
+		$ah = '<h2 style="' . $h2 . '">Bezorgen</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+			. $rij( 'Adres', $e( $adres ) . ', Maassluis' )
+			. $rij( 'Wanneer', $e( $wanneer ? $wanneer : 'volgt nog' ) )
+			. '</table>';
+		if ( 'vooraf' === $code ) {
+			$ah .= '<p style="' . $p . 'margin-top:12px;"><strong>Heb je vooraf betaald en ben je niet thuis?</strong> Dan zetten we de violen bij je voor de deur.</p>';
+		}
+		$ah .= '<p style="' . $p . ( 'vooraf' === $code ? '' : 'margin-top:12px;' ) . '"><strong>Nog niet betaald en doet niemand open?</strong> Dan doen we een briefje in de bus en proberen we het later nog een keer. Lukt dat ook niet? Dan kun je de violen zelf ophalen bij het clubhuis' . ( $afhalen ? ' (' . $e( $afhalen ) . ')' : '' ) . '.</p>';
+	} else {
+		$ah = '<h2 style="' . $h2 . '">Afhalen</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+			. $rij( 'Waar', 'Clubhuis de Aalkeet<br>Vlaardingsedijk 9, Maassluis' )
+			. $rij( 'Wanneer', $e( $wanneer ? $wanneer : 'volgt nog' ) )
+			. '</table><p style="' . $klein . 'margin-top:12px;">Noem bij het afhalen je naam of je bestelnummer (' . $e( $kenmerk ) . ').</p>';
+	}
+	$ah = $vak( $ah, '#d9e4dc', $mist );
+
+	$logo = function_exists( 'get_site_icon_url' ) ? get_site_icon_url( 96 ) : '';
+	$html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Je violenbestelling</title></head>'
+		. '<body style="margin:0;padding:0;background:' . $mist . ';">'
+		. '<div style="display:none;max-height:0;overflow:hidden;">Bedankt voor je bestelling! Je bestelnummer is ' . $e( $kenmerk ) . '.</div>'
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . $mist . ';"><tr><td align="center" style="padding:24px 12px;">'
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;">'
+		. '<tr><td style="background:' . $groen . ';padding:22px 26px;">'
+		. '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+		. ( $logo ? '<td style="padding-right:14px;vertical-align:middle;"><img src="' . esc_url( $logo ) . '" width="48" height="48" alt="" style="display:block;border-radius:50%;background:#ffffff;"></td>' : '' )
+		. '<td style="vertical-align:middle;' . $f . 'font-size:15px;font-weight:bold;color:#ffffff;">Scouting Paulusgroep Maassluis<br><span style="font-weight:normal;color:#cfe0d6;">Violenactie</span></td></tr></table></td></tr>'
+		. '<tr><td style="padding:28px 26px 8px;">'
+		. '<h1 style="margin:0 0 10px;' . $f . 'font-size:26px;line-height:1.25;color:' . $groen . ';">Bedankt voor je bestelling, ' . $e( $naam ) . '!</h1>'
+		. '<p style="' . $p . 'margin-bottom:22px;">We hebben je bestelling goed ontvangen. Hieronder staat alles op een rij.</p>'
+		. $vak( $best ) . $betaal . $ah
+		. '<p style="' . $p . '">Klopt er iets niet? Beantwoord deze mail of mail ons op <a href="mailto:' . esc_attr( $mail ) . '" style="color:#13604d;">' . $e( $mail ) . '</a>.</p>'
+		. '<p style="' . $p . 'margin-bottom:24px;">Bedankt dat je de scouting steunt!<br>Groeten,<br><strong>Scouting Paulusgroep Maassluis</strong></p>'
+		. '</td></tr>'
+		. '<tr><td style="background:' . $mist . ';padding:14px 26px;' . $f . 'font-size:13px;color:' . $grijs . ';text-align:center;"><a href="https://paulusscout.nl/violenactie/" style="color:#53635d;">paulusscout.nl/violenactie</a></td></tr>'
+		. '</table></td></tr></table></body></html>';
+	return array( 'onderwerp' => 'Je violenbestelling ' . $kenmerk, 'html' => $html );
+}
 
 /* Buiten de actie: niet in Google */
 add_action( 'wp_head', function () {
