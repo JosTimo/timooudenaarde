@@ -191,7 +191,7 @@ function pg_violen_mail() { $m = pg_violen_veld( 'mail' ); return is_email( $m )
 function pg_violen_toonmail() { $m = pg_violen_veld( 'mail' ); return is_email( $m ) ? $m : 'scoutingviolen@gmail.com'; }
 function pg_violen_producten() {
 	return array(
-		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 440 ),
+		'tray'    => array( 'Traytje met 18 potjes', 'Potmaat 9 cm, gemengde kleuren door elkaar', pg_violen_veld( 'prijs_tray' ), 443 ),
 		'paars'   => array( 'Hangzak, paars', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 441 ),
 		'gemengd' => array( 'Hangzak, gemengde kleuren', 'Vol met violen, om aan de muur of het hek te hangen', pg_violen_veld( 'prijs_hangzak' ), 442 ),
 	);
