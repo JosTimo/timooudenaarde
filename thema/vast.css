@@ -1,0 +1,9 @@
+/* Vaste plekken voor de figuren (pg-figuren.js VAST) en de plaatsmodus (?plaats) */
+.fg-vast{position:absolute;z-index:2}
+@media (max-width:959px){.fg-vast{display:none!important}}
+.fg-vast.fg-kies{outline:2px dashed #f4b62a;outline-offset:3px}
+#fg-paneel{position:fixed;left:16px;bottom:16px;z-index:9999;background:#fff;color:#17261f;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;display:grid;gap:8px;font:15px/1.4 system-ui,sans-serif;width:260px}
+#fg-paneel button{font:600 14px system-ui,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid #0f3b2c;background:#fff;color:#17261f;cursor:pointer}
+#fg-paneel button[data-k=kop]{background:#f4b62a;border-color:#f4b62a}
+#fg-paneel input{width:100%;accent-color:#0f3b2c}
+body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
