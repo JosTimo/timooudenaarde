@@ -488,11 +488,11 @@ function pg_violen_menu( $html ) {
 		$foto = pg_violen_foto( 1, 'medium_large' );
 		$einde = pg_violen_veld( 'einde' );
 		$tekst = $open ? ( 'Bestel nu je violen' . ( $einde ? ', dat kan tot en met ' . esc_html( $einde ) : '' ) . '. We bezorgen ze thuis in Maassluis, of je haalt ze op bij het clubhuis.' ) : 'Binnenkort kun je weer violen bij ons bestellen. Met de opbrengst houden we het kamp en de contributie betaalbaar.';
-		$blok = '<section class="violen-strook" aria-label="Violenactie"><div class="wrap">'
-			. ( $foto ? '<img src="' . esc_url( $foto ) . '" alt="" loading="lazy">' : '<svg class="vs-bloem" aria-hidden="true"><use href="#m-viool"/></svg>' )
-			. '<div><p class="vs-label">Violenactie ' . (int) pg_violen_jaar() . '</p><h2>Fleur je tuin op met onze violen</h2><p>' . $tekst . '</p></div>'
-			. '<a class="knop knop-goud" href="#/violenactie">' . ( $open ? 'Violen bestellen' : 'Meer over de actie' ) . '</a></div></section>';
-		$html = preg_replace( '#<section class="sectie" id="speltakken"#', $blok . "\n  " . '$0', $html, 1 );
+		$blok = '<aside class="violen-held" aria-label="Violenactie">'
+			. ( $foto ? '<img src="' . esc_url( $foto ) . '" alt="">' : '<svg class="vs-bloem" aria-hidden="true"><use href="#m-viool"/></svg>' )
+			. '<p class="vs-label">Violenactie ' . (int) pg_violen_jaar() . '</p><h2>Fleur je tuin op met onze violen</h2><p>' . $tekst . '</p>'
+			. '<a class="knop knop-goud" href="#/violenactie">' . ( $open ? 'Violen bestellen' : 'Meer over de actie' ) . '</a></aside>';
+		$html = preg_replace( '#<p class="sinds">#', $blok . "\n    " . '$0', $html, 1 );
 	}
 	return $html;
 }

@@ -1326,3 +1326,14 @@ body:has(#fg-paneel) .fg-vast{cursor:grab;touch-action:none}
 .violen-beheer a[aria-current]{color:#fff;font-weight:800;text-decoration-thickness:3px}
 .hoofdnav>ul>li>a,.sub-knop{white-space:nowrap}
 @media (min-width:961px) and (max-width:1279px){.nav-violen .nv-extra{display:none}}
+/* Violenactie in de grote foto op de homepage */
+.violen-held{position:absolute;z-index:3;right:max(20px,calc((100% - 1160px)/2));bottom:120px;width:330px;background:rgba(79,42,134,.93);color:#fff;border-radius:24px;padding:62px 24px 24px;box-shadow:0 18px 40px rgba(20,8,40,.35);text-align:center}
+.violen-held img,.violen-held .vs-bloem{position:absolute;left:50%;top:-52px;transform:translateX(-50%);width:104px;height:104px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 18px rgba(20,8,40,.3)}
+.violen-held .vs-bloem{padding:16px;background:var(--viool);fill:none;stroke:#fff;stroke-width:1.6;box-sizing:border-box}
+.violen-held .vs-label{font:800 .85rem/1 "Baloo 2",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#f5c6ea;margin:0 0 6px}
+.violen-held h2{color:#fff;font-size:1.55rem;line-height:1.1;margin:0 0 .35em}
+.violen-held p{margin:0 0 16px;color:#efe8f8;font-size:1rem}
+.violen-held .knop{width:100%;justify-content:center;box-sizing:border-box}
+@media (max-width:1100px){.violen-held{position:relative;right:auto;bottom:auto;width:auto;max-width:520px;margin:20px 20px 110px;justify-self:start;text-align:left;padding:22px 22px 22px 138px}.violen-held img,.violen-held .vs-bloem{left:22px;top:22px;transform:none}.violen-held .knop{width:auto}}
+@media (min-width:1101px){.held:has(.violen-held) h1{max-width:7.6em}.held:has(.violen-held) p.intro{max-width:28em}}
+@media (max-width:560px){.violen-held{padding:70px 20px 20px;margin-top:64px}.violen-held img,.violen-held .vs-bloem{top:-48px;width:96px;height:96px}}
