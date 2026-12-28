@@ -155,7 +155,7 @@
     var tk=document.querySelector('[data-pagina]:not([hidden]) .tekst');
     var ar=an&&an.getBoundingClientRect();
     if(z&&ar&&tk){ var zr=z.getBoundingClientRect(), tr=tk.getBoundingClientRect(), bot=ar.top+b.offsetTop+b.offsetHeight;
-      var zl=zr.left-ar.left; if(zr.left>tr.right-10 && bot>tr.top+20 && l+w>zl-6) l=Math.max(-40,zl-6-w); }
+      var zl=zr.left-ar.left, mag=Math.max(0,BASIS/2+cx+w-(BASIS+50)); if(zr.left>tr.right-10 && bot>tr.top+20 && l+w>zl-6+mag) l=Math.max(-40,zl-6+mag-w); }
     if(ar){ var maxl=document.documentElement.clientWidth-ar.left-w-6; if(l>maxl) l=maxl; }
     b.style.left=l+'px';
   }
